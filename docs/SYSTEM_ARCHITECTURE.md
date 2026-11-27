@@ -21,9 +21,10 @@ browsers provide a microphone, speech recognition and GPS without any API key.
 └───────────────┬────────────────────────────────────────────────────────────┘
                 │ same origin: JSON over /api, plus static files
 ┌─ Container ───▼────────────────────────────────────────────────────────────┐
-│ server/app.ts          routing, reporter header, rate limit, headers       │
+│ server/app.ts          routing, reporter header, request limits, headers   │
 │ server/http.ts         body limits, errors, security headers               │
-│ server/repository.ts   all SQL; ticket IDs; idempotency                    │
+│ server/media.ts        photo checks and metadata removal                   │
+│ server/repository.ts   all SQL; ticket IDs; idempotency; storage limits    │
 │ server/static.ts       exported app with fallback to index.html            │
 │ shared/                types, validation, keyword rules, samples           │
 │ /data/bolonagrik.db    SQLite (WAL), on a named Docker volume              │
@@ -48,8 +49,9 @@ step and no runtime npm dependencies.
 4. **Locate.** GPS values and accuracy are stored exactly as the device reports them. Text location is
    independent of GPS. Changing the place clears its confirmation.
 5. **Submit.** The app posts the draft with a `clientRequestId` created when the draft began.
-6. **Store.** The server validates every field again, checks photo file signatures, derives the
-   department from the category, generates a ticket ID and inserts one row.
+6. **Store.** The server validates every field again. For a photo it checks the file signature and
+   structure and removes metadata. It derives the department from the category, refuses the report if
+   storage is full, generates a ticket ID and inserts one row, including the three confirmations.
 7. **Confirm.** The success screen reads the ticket back with `GET` before showing it, then clears
    the draft.
 
@@ -129,12 +131,12 @@ older versions.
 
 ## API
 
-All complaint routes require an `X-Reporter-Id` UUID header.
+All complaint routes require an `X-Reporter-Id` UUID header. Requests other than the health check are limited per client address.
 
 | Method and path | Result |
 | --- | --- |
-| `GET /api/health` | `200 {status, database}`; used by the container health check |
-| `POST /api/complaints` | `201` new ticket; `200` same request replayed; `409` request ID reused with different content; `422` field errors; `413`, `415`, `429` |
+| `GET /api/health` | `200 {status, database, writable}`, or `503` when reports cannot be stored; used by the container health check |
+| `POST /api/complaints` | `201` new ticket; `200` same request replayed; `409` request ID reused with different content; `422` field errors; `400`, `413`, `415`, `429`, `507` storage full |
 | `GET /api/complaints?limit=&cursor=` | Newest first, `limit` 1–50, cursor pagination |
 | `GET /api/complaints/:ticketId` | One complaint, or `404` |
 | `GET /api/complaints/:ticketId/evidence` | The stored photo, or `404` |
@@ -142,7 +144,8 @@ All complaint routes require an `X-Reporter-Id` UUID header.
 ## Data model
 
 One table, `complaints`: ticket ID (unique), hashed reporter ID, client request ID, payload hash,
-creation time, status, the validated record as JSON, and the optional photo.
+creation time, status, the validated record as JSON, and the optional photo. The record holds the
+confirmations and their server time, which the API does not return.
 
 - `UNIQUE (reporter_hash, client_request_id)` makes creation idempotent.
 - Index `(reporter_hash, seq DESC)` serves the paginated list.
