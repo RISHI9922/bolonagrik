@@ -5,21 +5,35 @@ Only tests that were actually run are listed as passed. Date of the runs: **27 N
 Environment: macOS 26.5.2 on Apple silicon, Node 26.13.1, Docker 29.9.3, Google Chrome 158 on the
 host, Chromium 156 (Debian) in the test container. The application image uses Node 24.
 
-## Clean-copy checks of these files
+## Release candidate checks (27 November 2026, late evening)
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Docker build from scratch, empty environment, no environment file | `docker compose build --no-cache --pull` | Built in 33 s |
-| Start | `docker compose up -d` (on port 8096 for this check) | Healthy |
-| Install, type check, lint, Expo Doctor | `npm ci`, `npm run typecheck`, `npm run lint`, `npx expo-doctor` | Passed; 20/20 |
-| Unit and API tests | `npm test` | 189/189 passed |
-| Browser journey with its own server | `npm run test:e2e` | 21/21 passed |
-| Same against the built image, two runs | `E2E_BASE_URL=… npm run test:e2e` | 20 passed, 1 skipped each (it restarts a test-owned server) |
-| Same plus recording, Linux Chromium | `npm run test:e2e:docker` | 32/32 passed |
+| Docker build from a fresh clone, no cache, empty environment, no environment file | `docker compose build --no-cache` | Built and healthy (base images were already on the machine) |
+| Type check, lint | `npm run typecheck`, `npm run lint` | Passed |
+| Unit and API tests, Node 26 on the host | `npm test` | 216/216 passed |
+| Same tests on the container's Node 24 | `node --test "server/test/*.test.ts"` | 216/216 passed |
+| Browser journey, recording, offline, Linux Chromium | `npm run test:e2e:docker` | 32/32 passed |
 | Layout audit, 15 sizes and settings | `npm run qa:visual` | 180 captures: no sideways scroll, clipping, overlap, uneven edges, targets under 48 or microphone out of view |
-| Colour check | `node e2e/monochrome.mjs` on those captures | 0 of 180 have coloured pixels |
-| Contrast, names and keyboard, built image | Custom script, 153 captures | 0 contrast failures in 2,392 text items; no unnamed controls; full report by keyboard, including Space |
-| Pitch deck | `npm run pitch:pdf` | 9 pages, no missing images or overflowing slides |
+| Browser-made JPEG, PNG and WebP through the server's photo cleaning | Script in the browser | Stored pictures decode to identical pixels |
+| Security probes on a throwaway container | Custom scripts | See below |
+
+The 27 regression tests in [hardening.test.ts](../server/test/hardening.test.ts) cover the defects
+fixed on this date. The first 26 failed on the previous code. The last covers a fault introduced and
+caught during this work.
+
+| Probe | Before | After |
+| --- | --- | --- |
+| Disk full (3 MB volume): photo report / health | 500 / 200 | 507 / 503, saved reports still listed |
+| 200 MB request body | Read to the end, then 413 | Refused early, 413 |
+| Request target `//` | 500 | 400 |
+| Photo metadata and damaged JPEG sent directly | Stored unchanged | Removed; damaged file refused |
+| 700 quick reads from one address | All answered | Limited after 600 |
+| 500 half-sent requests | Held; health answered | Health answered; closed after about 15 s |
+| Stop with an upload open | Waited the whole grace period | Exit 0 in 5 s |
+
+Not repeated for this candidate: Expo Doctor, the contrast and keyboard audit, the colour check,
+performance measurements and the pitch deck build.
 
 Behaviour compared with the previous version, same scripted scenarios: no difference in recording
 again over corrected text, switching to typing, leaving and returning, reload, double submit, browser
@@ -75,6 +89,8 @@ Use Google Chrome with internet access. Record the result of each row.
 - **API** ([api.test.ts](../server/test/api.test.ts)): creation, idempotent retry, conflicting reuse,
   isolation between browsers, pagination, validation, malformed and oversized bodies, hostile text,
   photos, path traversal, log privacy, persistence, rate limit.
+- **Hardening** ([hardening.test.ts](../server/test/hardening.test.ts)): storage limits and health,
+  photo cleaning, consent record, request limits, shutdown, random IDs, container limits.
 - **On-phone storage** ([local-repository.test.ts](../server/test/local-repository.test.ts)) and
   **microphone level** ([level.test.ts](../server/test/level.test.ts)), run in Node.
 - **Journey** ([flow.test.mjs](../e2e/flow.test.mjs)), **voice**
