@@ -5,7 +5,7 @@ Only tests that were actually run are listed as passed. Date of the runs: **27 N
 Environment: macOS 26.5.2 on Apple silicon, Node 26.13.1, Docker 29.9.3, Google Chrome 158 on the
 host, Chromium 156 (Debian) in the test container. The application image uses Node 24.
 
-## Release candidate checks (27 November 2026, late evening)
+## Release candidate checks (27 November, repeated 28 November 2026)
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -16,6 +16,9 @@ host, Chromium 156 (Debian) in the test container. The application image uses No
 | Browser journey, recording, offline, Linux Chromium | `npm run test:e2e:docker` | 32/32 passed |
 | Layout audit, 15 sizes and settings | `npm run qa:visual` | 180 captures: no sideways scroll, clipping, overlap, uneven edges, targets under 48 or microphone out of view |
 | Browser-made JPEG, PNG and WebP through the server's photo cleaning | Script in the browser | Stored pictures decode to identical pixels |
+| Dependency checks (28 November) | `npx expo-doctor`, `npm audit` | 20/20; 3 moderate, none high |
+| Saved report after a container restart; consent record in the database (28 November) | Script against the running container | Report readable; three confirmations and time stored, not returned by the API |
+| Pitch deck (28 November) | `npm run pitch:pdf` | 9 pages, 0.67 MB, text selectable, no coloured pixels, no overflow |
 | Security probes on a throwaway container | Custom scripts | See below |
 
 The 27 regression tests in [hardening.test.ts](../server/test/hardening.test.ts) cover the defects
@@ -32,8 +35,8 @@ caught during this work.
 | 500 half-sent requests | Held; health answered | Health answered; closed after about 15 s |
 | Stop with an upload open | Waited the whole grace period | Exit 0 in 5 s |
 
-Not repeated for this candidate: Expo Doctor, the contrast and keyboard audit, the colour check,
-performance measurements and the pitch deck build.
+Not repeated for this candidate: the contrast and keyboard audit, the app colour check and
+performance measurements.
 
 Behaviour compared with the previous version, same scripted scenarios: no difference in recording
 again over corrected text, switching to typing, leaving and returning, reload, double submit, browser

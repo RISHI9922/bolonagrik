@@ -21,10 +21,21 @@ try {
     ...Array.from(document.querySelectorAll('section'))
       .map((slide, index) => (slide.scrollHeight > slide.clientHeight ? `slide ${index + 1} overflows` : ''))
       .filter(Boolean),
+    // Content must end above the source notes and footer rather than run underneath them.
+    ...Array.from(document.querySelectorAll('section')).flatMap((slide, index) => {
+      const limit = Math.min(
+        ...Array.from(slide.querySelectorAll('.sources, footer'), (el) => el.getBoundingClientRect().top),
+      );
+      const body = Array.from(slide.children).filter((el) => !el.matches('.sources, footer'));
+      const bottom = Math.max(...body.map((el) => el.getBoundingClientRect().bottom));
+      return bottom > limit - 4 ? [`slide ${index + 1} content reaches the footer by ${Math.round(bottom - limit + 4)}px`] : [];
+    }),
   ]);
+  const slides = await page.locator('section').count();
+  if (slides > 9) problems.push(`${slides} slides; the limit is nine`);
   if (problems.length) throw new Error(problems.join(', '));
 
-  await page.pdf({ path: output, printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: output, printBackground: true, preferCSSPageSize: true, tagged: true });
   console.log(`Wrote ${output}`);
 } finally {
   await browser.close();
