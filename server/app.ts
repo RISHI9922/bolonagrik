@@ -2,8 +2,10 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
+import type { Evidence } from '../shared/complaint.ts';
 import { UUID_PATTERN, matchesImageSignature, validateComplaintInput } from '../shared/validation.ts';
 import { HttpError, SECURITY_HEADERS, createRateLimiter, readJson, sendJson } from './http.ts';
+import { sanitizeImage } from './media.ts';
 import { TICKET_PATTERN } from './repository.ts';
 import type { Repository } from './repository.ts';
 import { serveStatic } from './static.ts';
@@ -32,6 +34,20 @@ function reporterId(req: IncomingMessage): string {
   return value.toLowerCase();
 }
 
+/** Refuses a photo that is not what it claims to be, and stores only the cleaned picture. */
+function checkedEvidence(evidence: Evidence | null): Evidence | null {
+  if (!evidence) return null;
+  const refuse = (reason: string) =>
+    new HttpError(422, 'invalid_complaint', 'Some details need correcting.', { evidence: reason });
+  const bytes = Buffer.from(evidence.base64, 'base64');
+  if (!matchesImageSignature(bytes, evidence.mimeType)) {
+    throw refuse('The file is not the image type it claims to be.');
+  }
+  const cleaned = sanitizeImage(bytes, evidence.mimeType);
+  if (!cleaned) throw refuse('The photo file is damaged or incomplete.');
+  return { mimeType: evidence.mimeType, base64: cleaned.toString('base64') };
+}
+
 export function createApp(options: AppOptions) {
   const { repository, log = () => {} } = options;
   const submissions = createRateLimiter(options.submitLimit, 60_000);
@@ -55,16 +71,10 @@ export function createApp(options: AppOptions) {
       if (!result.ok) {
         throw new HttpError(422, 'invalid_complaint', 'Some details need correcting.', result.errors);
       }
-      const { evidence } = result.value;
-      if (
-        evidence &&
-        !matchesImageSignature(Buffer.from(evidence.base64, 'base64'), evidence.mimeType)
-      ) {
-        throw new HttpError(422, 'invalid_complaint', 'Some details need correcting.', {
-          evidence: 'The file is not the image type it claims to be.',
-        });
-      }
-      const saved = repository.create(reporter, result.value);
+      const saved = repository.create(reporter, {
+        ...result.value,
+        evidence: checkedEvidence(result.value.evidence),
+      });
       if (saved.outcome === 'conflict') {
         throw new HttpError(
           409,
