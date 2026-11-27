@@ -11,6 +11,9 @@ services:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     environment:
       SUBMIT_LIMIT_PER_MINUTE: ${SUBMIT_LIMIT_PER_MINUTE:-30}
+      # New reports are refused beyond this database size, or when the disk is nearly full.
+      MAX_STORAGE_MB: ${MAX_STORAGE_MB:-512}
+      MIN_FREE_MB: ${MIN_FREE_MB:-64}
     volumes:
       - complaints:/data
     read_only: true

@@ -1,6 +1,6 @@
 /** All SQL lives here. Every query is parameterised and scoped to one reporter. */
 import { createHash, randomInt } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, statfsSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -54,8 +54,9 @@ interface Row {
 const COLUMNS = 'seq, ticket_id, created_at, status, record_json, evidence_type, payload_hash';
 
 function toComplaint(row: Row): Complaint {
+  const { consent: _kept, ...record } = JSON.parse(row.record_json);
   return {
-    ...JSON.parse(row.record_json),
+    ...record,
     ticketId: row.ticket_id,
     createdAt: row.created_at,
     status: row.status,
@@ -63,7 +64,32 @@ function toComplaint(row: Row): Complaint {
   };
 }
 
-export function openRepository(file: string, now: () => Date = () => new Date()) {
+export interface StorageLimits {
+  /** Largest size the database may grow to. */
+  maxBytes?: number;
+  /** Free disk space that must remain for new reports to be accepted. */
+  minFreeBytes?: number;
+}
+
+/** A report could not be stored because there is no room. Saved reports remain readable. */
+export class StorageFullError extends Error {
+  constructor() {
+    super('No storage space for new reports.');
+    this.name = 'StorageFullError';
+  }
+}
+
+const SQLITE_FULL = 13;
+/** Room for a text report and its index entries. */
+const SMALL_REPORT_BYTES = 16_384;
+/** How long health stays degraded after a report was refused for lack of room. */
+const REFUSAL_MEMORY_MS = 60_000;
+
+export function openRepository(
+  file: string,
+  now: () => Date = () => new Date(),
+  { maxBytes = 512 * 1024 * 1024, minFreeBytes = 64 * 1024 * 1024 }: StorageLimits = {},
+) {
   if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA busy_timeout = 3000;');
@@ -87,11 +113,29 @@ export function openRepository(file: string, now: () => Date = () => new Date())
      VALUES (?, ?, ?, ?, ?, 'recorded', ?, ?, ?)`,
   );
 
+  const pageCount = db.prepare('PRAGMA page_count');
+  const pageSize = db.prepare('PRAGMA page_size').get()!.page_size as number;
+  let refusedAt = -Infinity;
+
+  function hasRoom(bytes: number): boolean {
+    if ((pageCount.get()!.page_count as number) * pageSize + bytes > maxBytes) return false;
+    if (file === ':memory:') return true;
+    const disk = statfsSync(dirname(file));
+    return disk.bavail * disk.bsize >= minFreeBytes;
+  }
+
+  function refuse(): never {
+    refusedAt = Date.now();
+    throw new StorageFullError();
+  }
+
+  const ping = () => db.prepare('SELECT 1 AS ok').get()?.ok === 1;
+
   return {
     create(reporterId: string, input: ComplaintInput): CreateResult {
       const reporter = sha256(reporterId);
       const payloadHash = sha256(JSON.stringify(input));
-      const { clientRequestId, evidence, consent: _consent, ...fields } = input;
+      const { clientRequestId, evidence, consent, ...fields } = input;
 
       const existing = findByRequest.get(reporter, clientRequestId) as unknown as Row | undefined;
       if (existing) {
@@ -100,8 +144,15 @@ export function openRepository(file: string, now: () => Date = () => new Date())
           : { outcome: 'conflict', ticketId: existing.ticket_id };
       }
 
-      const record = JSON.stringify({ ...fields, department: DEPARTMENTS[fields.category] });
       const created = now();
+      // What the citizen confirmed, kept with the report. It is not returned by the API.
+      const record = JSON.stringify({
+        ...fields,
+        department: DEPARTMENTS[fields.category],
+        consent: { ...consent, receivedAt: created.toISOString() },
+      });
+      const photo = evidence ? Buffer.from(evidence.base64, 'base64') : null;
+      if (!hasRoom(SMALL_REPORT_BYTES + Buffer.byteLength(record) + (photo?.length ?? 0))) refuse();
       for (let attempt = 0; ; attempt += 1) {
         const ticketId = newTicketId(created);
         try {
@@ -113,10 +164,11 @@ export function openRepository(file: string, now: () => Date = () => new Date())
             created.toISOString(),
             record,
             evidence?.mimeType ?? null,
-            evidence ? Buffer.from(evidence.base64, 'base64') : null,
+            photo,
           );
           return { outcome: 'created', complaint: this.get(reporterId, ticketId)! };
         } catch (error) {
+          if ((error as { errcode?: number }).errcode === SQLITE_FULL) refuse();
           // Retry only the (very unlikely) ticket ID collision.
           if (attempt >= 4 || !String(error).includes('complaints.ticket_id')) throw error;
         }
@@ -150,8 +202,13 @@ export function openRepository(file: string, now: () => Date = () => new Date())
         : null;
     },
 
-    ping(): boolean {
-      return db.prepare('SELECT 1 AS ok').get()?.ok === 1;
+    ping,
+
+    /** Readable and able to accept another report are reported separately. */
+    health(): { database: boolean; writable: boolean } {
+      const database = ping();
+      const recentlyRefused = Date.now() - refusedAt < REFUSAL_MEMORY_MS;
+      return { database, writable: database && !recentlyRefused && hasRoom(SMALL_REPORT_BYTES) };
     },
 
     close() {
