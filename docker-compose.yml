@@ -1,11 +1,11 @@
 # One command starts everything: docker compose up --build
 # No API keys or environment file are needed.
-name: bolonagrik-web
+name: bolonagrik-voice
 
 services:
   app:
     build: .
-    image: bolonagrik-web:local
+    image: bolonagrik-voice:local
     ports:
       # Local machine only. Browsers allow the microphone and GPS on localhost.
       - "127.0.0.1:${APP_PORT:-8080}:8080"
