@@ -121,7 +121,8 @@ export function openRepository(
     if ((pageCount.get()!.page_count as number) * pageSize + bytes > maxBytes) return false;
     if (file === ':memory:') return true;
     const disk = statfsSync(dirname(file));
-    return disk.bavail * disk.bsize >= minFreeBytes;
+    // A write passes through the log as well as the database, so allow for it twice.
+    return disk.bavail * disk.bsize >= minFreeBytes + 2 * bytes;
   }
 
   function refuse(): never {

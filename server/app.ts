@@ -31,9 +31,15 @@ export interface AppOptions {
 }
 
 const MAX_BODY_BYTES = 2_200_000;
-const MAX_CONNECTIONS = 256;
+/**
+ * A high ceiling that protects memory. A low one would let a few hundred idle connections lock
+ * everyone out; limiting them per person needs a proxy in front.
+ */
+const MAX_CONNECTIONS = 1024;
 const HEADERS_TIMEOUT_MS = 10_000;
 const REQUEST_TIMEOUT_MS = 30_000;
+/** How often Node looks for requests that have run out of time. Its default is 30 seconds. */
+const TIMEOUT_CHECK_MS = 5000;
 
 /** Paths only, without ticket numbers and never long: transcripts, places and IDs stay out. */
 const loggable = (pathname: string) =>
@@ -149,7 +155,7 @@ export function createApp(options: AppOptions) {
     throw new HttpError(404, 'not_found', 'Unknown API route.');
   }
 
-  const server = createServer(async (req, res) => {
+  const server = createServer({ connectionsCheckingInterval: TIMEOUT_CHECK_MS }, async (req, res) => {
     const started = Date.now();
     let pathname = '/';
     res.on('finish', () => {
