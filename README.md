@@ -7,6 +7,11 @@ types what is wrong, checks the words and the place, and gets a saved ticket.
 
 > **Demonstration prototype.** Reports are stored only in this application's local database. They are
 > not sent to any government office, and the project has no municipal partnership or endorsement.
+>
+> **There is no sign-in.** Complaint history is tied to a random identifier stored in the browser, not
+> to an authenticated user account. Anyone using the same browser, or holding that identifier, can read
+> those complaints. This is not production-grade authorisation or complete data isolation. Please enter
+> only made-up details when you try it.
 
 Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2 (civic services).
 

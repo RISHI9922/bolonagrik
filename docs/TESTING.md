@@ -90,7 +90,7 @@ Use Google Chrome with internet access. Record the result of each row.
   languages and romanised Hindi, whole-word matching, negation, plurals, ambiguity, severity,
   landmarks.
 - **API** ([api.test.ts](../server/test/api.test.ts)): creation, idempotent retry, conflicting reuse,
-  isolation between browsers, pagination, validation, malformed and oversized bodies, hostile text,
+  separation by browser identifier, pagination, validation, malformed and oversized bodies, hostile text,
   photos, path traversal, log privacy, persistence, rate limit.
 - **Hardening** ([hardening.test.ts](../server/test/hardening.test.ts)): storage limits and health,
   photo cleaning, consent record, request limits, shutdown, random IDs, container limits.
