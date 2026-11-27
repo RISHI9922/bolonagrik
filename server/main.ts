@@ -22,7 +22,10 @@ const databaseFile = join(resolve(root, process.env.DATA_DIR || 'data'), 'bolona
 
 let repository: Repository;
 try {
-  repository = openRepository(databaseFile);
+  repository = openRepository(databaseFile, undefined, {
+    maxBytes: readInteger('MAX_STORAGE_MB', 512, 1_000_000) * 1024 * 1024,
+    minFreeBytes: readInteger('MIN_FREE_MB', 64, 1_000_000) * 1024 * 1024,
+  });
 } catch (error) {
   console.error(`Startup failed: cannot open the database at ${databaseFile}.`);
   console.error(error instanceof Error ? error.message : error);

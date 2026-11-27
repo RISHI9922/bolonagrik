@@ -6,7 +6,7 @@ import type { Evidence } from '../shared/complaint.ts';
 import { UUID_PATTERN, matchesImageSignature, validateComplaintInput } from '../shared/validation.ts';
 import { HttpError, SECURITY_HEADERS, createRateLimiter, readJson, sendJson } from './http.ts';
 import { sanitizeImage } from './media.ts';
-import { TICKET_PATTERN } from './repository.ts';
+import { StorageFullError, TICKET_PATTERN } from './repository.ts';
 import type { Repository } from './repository.ts';
 import { serveStatic } from './static.ts';
 
@@ -56,8 +56,9 @@ export function createApp(options: AppOptions) {
     const { pathname } = url;
 
     if (pathname === '/api/health' && req.method === 'GET') {
-      const database = repository.ping();
-      return sendJson(res, database ? 200 : 503, { status: database ? 'ok' : 'degraded', database });
+      const { database, writable } = repository.health();
+      const healthy = database && writable;
+      return sendJson(res, healthy ? 200 : 503, { status: healthy ? 'ok' : 'degraded', database, writable });
     }
 
     if (pathname === '/api/complaints' && req.method === 'POST') {
@@ -152,6 +153,12 @@ export function createApp(options: AppOptions) {
       }
     } catch (error) {
       if (res.headersSent) return void res.destroy();
+      if (error instanceof StorageFullError) {
+        log(`storage full: a report was refused`);
+        return sendJson(res, 507, {
+          error: { code: 'storage_full', message: 'The server has no room for new reports.' },
+        });
+      }
       if (error instanceof HttpError) {
         sendJson(res, error.status, {
           error: { code: error.code, message: error.message, details: error.details },

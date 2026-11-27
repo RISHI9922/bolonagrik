@@ -73,7 +73,7 @@ describe('complaint API', () => {
   it('reports health without credentials', async () => {
     const response = await get('/api/health');
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { status: 'ok', database: true });
+    assert.deepEqual(await response.json(), { status: 'ok', database: true, writable: true });
   });
 
   it('saves a complaint and returns a unique ticket', async () => {
