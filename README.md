@@ -76,8 +76,9 @@ Everything works without credentials.
 
 ## Voice support and its limits
 
-Speech-to-text uses the browser's built-in Web Speech API. In Chrome, audio is sent to a Google
-service for recognition. The app cannot control its accuracy, availability or languages.
+Speech-to-text uses the browser's built-in Web Speech API. The browser decides where recognition runs,
+and audio may be sent to its maker's server (for Chrome, Google). The app cannot control its accuracy,
+availability or languages.
 
 **Accuracy is not production-ready.** In our own small test (one speaker, a quiet room, six
 recordings, 27 November 2026) Chrome made errors in English and Bengali; for example "pothole" was
