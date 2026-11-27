@@ -1,0 +1,25 @@
+# What is NOT sent to Expo's build service. This file replaces .gitignore for EAS.
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+/data/
+*.db
+*.db-*
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.p8
+*.p12
+test-results/
+docs/
+e2e/
+landing/
+.claude/
+.vscode/
+.DS_Store

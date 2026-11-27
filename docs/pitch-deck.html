@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BoloNagrik pitch deck</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url('../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'); }
+  @font-face { font-family: Inter; font-weight: 600; src: url('../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'); }
+  @font-face { font-family: Manrope; font-weight: 700; src: url('../node_modules/@expo-google-fonts/manrope/700Bold/Manrope_700Bold.ttf'); }
+  @font-face { font-family: Deva; src: url('../node_modules/@expo-google-fonts/noto-sans-devanagari/400Regular/NotoSansDevanagari_400Regular.ttf'); }
+  @font-face { font-family: Beng; src: url('../node_modules/@expo-google-fonts/noto-sans-bengali/400Regular/NotoSansBengali_400Regular.ttf'); }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, Deva, Beng, sans-serif; color: #0A0A0A; background: #fff; font-size: 21px; line-height: 1.45; }
+  section { width: 1280px; height: 720px; padding: 56px 72px; position: relative; overflow: hidden; break-after: page; }
+  h1, h2 { font-family: Manrope, Deva, Beng, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { font-size: 76px; line-height: 1.1; }
+  h2 { font-size: 40px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 3px solid #0A0A0A; }
+  ul, ol { padding-left: 26px; }
+  li { margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 19px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-bottom: 1px solid #D4D4D4; }
+  th { font-weight: 600; color: #404040; }
+  b, strong { font-weight: 600; }
+  a { color: #0A0A0A; }
+  .muted { color: #404040; }
+  .note { margin-top: 22px; padding: 14px 18px; background: #F5F5F5; border-left: 4px solid #0A0A0A; font-size: 18px; }
+  .dense table { font-size: 16px; }
+  .dense th, .dense td { padding-top: 8px; padding-bottom: 8px; }
+  .dense .note { margin-top: 16px; font-size: 16px; }
+  .sources { position: absolute; left: 72px; right: 72px; bottom: 28px; font-size: 13px; color: #404040; }
+  .page { position: absolute; right: 32px; bottom: 24px; font-size: 14px; color: #404040; }
+  .split { display: flex; gap: 48px; }
+  .split > div { flex: 1; }
+  .phones { display: flex; gap: 28px; justify-content: center; }
+  figure { text-align: center; font-size: 16px; color: #404040; }
+  figure img { height: 436px; border: 1px solid #A3A3A3; border-radius: 12px; display: block; margin-bottom: 10px; }
+  .cover { background: #0A0A0A; color: #fff; display: flex; align-items: center; justify-content: space-between; }
+  .cover .muted { color: #D4D4D4; }
+  .cover img { height: 600px; border-radius: 18px; }
+  code { font-family: ui-monospace, Menlo, monospace; background: #F0F0F0; padding: 2px 8px; border-radius: 4px; font-size: 0.9em; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <h1>BoloNagrik</h1>
+    <p style="font-size:38px;margin-top:18px">Your Voice. Your City.</p>
+    <p style="font-size:32px" class="muted">आपकी आवाज़, आपका शहर</p>
+    <p style="margin-top:42px">Voice-first civic complaint reporting</p>
+    <p class="muted">Working prototype · Scaler × Wispr Flow, Round 2<br>Public infrastructure and civic services</p>
+  </div>
+  <img src="screenshots/home.png" alt="BoloNagrik home screen">
+</section>
+
+<section>
+  <h2>The problem</h2>
+  <ul style="font-size:27px;max-width:1000px">
+    <li>Residents see potholes, garbage, dead streetlights, leaks and blocked drains first.</li>
+    <li>Form-based reporting asks them to type, pick categories and know the right department.</li>
+    <li>That is hardest for people with limited digital literacy, people who find typing difficult and people most comfortable speaking a regional language.</li>
+    <li><b>Our answer:</b> say it, check it, save it.</li>
+  </ul>
+  <p class="note">This is our hypothesis. We have not yet run user research; the pilot is designed to test it.</p>
+  <span class="page">2</span>
+</section>
+
+<section class="dense">
+  <h2>Who has it, and how many</h2>
+  <table>
+    <tr><th style="width:42%">Measure</th><th style="width:34%">Figure</th><th>Type</th></tr>
+    <tr><td>Urban population of India, 2024</td><td><b>about 535 million</b></td><td>Published [1]</td></tr>
+    <tr><td>Urban internet subscriptions, June 2026</td><td><b>666.09 million</b> subscriptions, not unique people</td><td>Published [2]</td></tr>
+    <tr><td>First language: Hindi / Bengali, Census 2011</td><td><b>528 million / 97 million</b> (the Hindi group covers many mother tongues; Hindi alone is about 322 million)</td><td>Published [3]</td></tr>
+    <tr><td>Urban residents in the Hindi or Bengali language groups</td><td><b>roughly 275 million</b></td><td><b>Our estimate:</b> 535 M × 51.66%. Assumes the national share holds in cities and mixes 2011 with 2024 data. An upper bound on reach, not a user forecast.</td></tr>
+  </table>
+  <p class="note">Target users: residents of Indian cities and towns, especially those who prefer speaking to typing. The government's Swachhata-MoHUA app (5 million+ Google Play downloads [4]) already routes sanitation complaints; we test a speech-first front end across more civic problems, not a replacement.</p>
+  <p class="sources">
+    [1] <a href="https://tradingeconomics.com/india/urban-population-wb-data.html">tradingeconomics.com/india/urban-population-wb-data.html</a> (World Bank data) ·
+    [2] <a href="https://trai.gov.in/sites/default/files/2026-10/PR_No135of2026.pdf">TRAI press release 135/2026</a> ·
+    [3] <a href="https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers_in_India">Census 2011 language table (Wikipedia)</a> ·
+    [4] <a href="https://play.google.com/store/apps/details?id=com.ichangemycity.swachhbharat&amp;hl=en_IN">Google Play listing</a>
+  </p>
+  <span class="page">3</span>
+</section>
+
+<section>
+  <h2>Speak, check, confirm, get a ticket</h2>
+  <div class="phones">
+    <figure><img src="screenshots/recording.png" alt=""><figcaption>1. Say it</figcaption></figure>
+    <figure><img src="screenshots/transcript.png" alt=""><figcaption>2. Check your words</figcaption></figure>
+    <figure><img src="screenshots/details.png" alt=""><figcaption>3. Check suggestions</figcaption></figure>
+    <figure><img src="screenshots/ticket.png" alt=""><figcaption>4. Saved ticket</figcaption></figure>
+  </div>
+  <p class="sources">Screens from automated tests: synthetic microphone and scripted speech results.</p>
+  <span class="page">4</span>
+</section>
+
+<section>
+  <h2>What works today</h2>
+  <div class="split">
+    <div>
+      <ul>
+        <li>Real microphone recording, an orb that moves with the measured level, and playback</li>
+        <li>Browser speech-to-text requested in <code>en-IN</code>, <code>hi-IN</code>, <code>bn-IN</code> where supported</li>
+        <li>Original transcript preserved; citizen edits a copy</li>
+        <li>Category, severity and landmark suggestions that show their reasons</li>
+        <li>GPS or typed location, optional photo, explicit consent</li>
+        <li>Tickets stored in SQLite; retries never duplicate</li>
+        <li>One command, no API keys: <code>docker compose up --build</code></li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Not yet true</b></p>
+      <ul class="muted">
+        <li>Speech recognition is not accurate enough yet: errors in our small English and Bengali test</li>
+        <li>No government office receives reports</li>
+        <li>No sign-in; demonstration storage only</li>
+        <li>Android saving on the phone is written but not verified on a device</li>
+        <li>Hindi and Bengali text awaits native review</li>
+      </ul>
+    </div>
+  </div>
+  <span class="page">5</span>
+</section>
+
+<section>
+  <h2>Voice tools, models and dependencies</h2>
+  <table>
+    <tr><th style="width:22%">Part</th><th>What is used</th><th style="width:20%">Outside service</th><th style="width:12%">Key / fee</th></tr>
+    <tr><td>Speech-to-text</td><td>Browser Web Speech API (Chrome uses Google's service)</td><td>Yes</td><td>None</td></tr>
+    <tr><td>Recording</td><td>Browser MediaRecorder</td><td>No</td><td>None</td></tr>
+    <tr><td>Understanding</td><td>Our keyword rules in English, Hindi and Bengali. <b>No AI model.</b></td><td>No</td><td>None</td></tr>
+    <tr><td>Location</td><td>Device GPS through the browser</td><td>Device / browser</td><td>None</td></tr>
+    <tr><td>Platform</td><td>Expo, React Native Web, Node, SQLite, Docker</td><td>No</td><td>None</td></tr>
+    <tr><td>Wispr Flow</td><td>The hackathon's voice-driven development tool. <b>No Wispr Flow SDK or API is part of the app.</b></td><td>—</td><td>—</td></tr>
+  </table>
+  <span class="page">6</span>
+</section>
+
+<section>
+  <h2>If a service gets expensive or disappears</h2>
+  <table>
+    <tr><th style="width:22%">Dependency</th><th style="width:36%">Today</th><th>Later</th></tr>
+    <tr><td>Browser speech</td><td>Typing, editing and playback still work; the app explains why</td><td>Swap the engine behind one interface. We tried three Whisper sizes on six clips: none was better across languages. Compare Indian-language and paid engines on more audio and cost</td></tr>
+    <tr><td>GPS</td><td>Typed address and landmark</td><td>Optional map picker</td></tr>
+    <tr><td>Our server</td><td>Draft stays in the browser; retry is safe</td><td>Offline queue, managed hosting</td></tr>
+    <tr><td>Database vendor</td><td>None: a local SQLite file</td><td>PostgreSQL behind the same data layer</td></tr>
+    <tr><td>AI model</td><td>Not used, so nothing to lose</td><td>Keep rules as the fallback if a model is added</td></tr>
+  </table>
+  <p class="note">Running the prototype costs no API fees. For scale: one hosted Indian speech API lists ₹0.49 a minute before tax (Sarvam, 27 Nov 2026). Hosting is not yet chosen.</p>
+  <span class="page">7</span>
+</section>
+
+<section>
+  <h2>Launch plan and user acquisition</h2>
+  <ol style="font-size:24px">
+    <li><b>Weeks 1–2, usability:</b> 10–15 people, including people who rarely type. Measure recognition errors and unaided completion.</li>
+    <li><b>Weeks 3–6, one neighbourhood:</b> invite residents through a welfare association, college volunteers or a local NGO. Targets: 30 active testers, 80% of started reports finished, median under 90 seconds.</li>
+    <li><b>Weeks 7–10, one willing partner:</b> take consented reports to a ward office, learn what they need, integrate only with permission.</li>
+    <li><b>Acquisition:</b> QR posters at community spots, volunteer demonstrations, word of mouth from followed-up reports. No paid marketing in the pilot.</li>
+  </ol>
+  <p class="note">A plan with targets we would set. No organisation has committed to it. Before real users: sign-in, HTTPS, consent and deletion, and a security review.</p>
+  <span class="page">8</span>
+</section>
+
+<section>
+  <h2>Next</h2>
+  <ul style="font-size:30px">
+    <li>Improve speech accuracy and measure it with more speakers</li>
+    <li>Native-speaker review of Hindi and Bengali</li>
+    <li>Test on low-cost Android phones</li>
+    <li>Pilot, then decide on server-side speech and understanding</li>
+  </ul>
+  <p style="margin-top:80px;font-size:40px;font-family:Manrope, Deva;font-weight:700">बोलिए। जाँचिए। दर्ज कीजिए।</p>
+  <p class="muted" style="font-size:24px">Speak. Check. Report.</p>
+  <span class="page">9</span>
+</section>
+
+</body>
+</html>
