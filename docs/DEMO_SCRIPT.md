@@ -1,12 +1,13 @@
 # Demo script (2 min 45 s, hard limit 3 min)
 
-Narration is **AI generated** (Kokoro, voice `af_heart`) and says so. Updated 28 November 2026.
+Narration is **AI generated** (Kokoro, voice `af_heart`). Updated 28 November 2026.
 
-**Recorded demo:** the submitted video uses AI-generated speech for the complaint too (Kokoro, Hindi
-voice `hf_alpha`), disclosed on screen. A script drove this app in Google Chrome, blocked the
-microphone, and gave the generated audio track to the app and to Chrome's speech recogniser. The words
-shown are what Chrome returned. It does not demonstrate accuracy with human speakers. The table below is
-the sequence for demonstrating by hand with your own voice.
+**Recorded demo:** the prepared video uses AI-generated speech for the complaint too (Kokoro, Hindi
+voice `hf_alpha`). This is disclosed in the video's description, not on screen or in the narration. A
+script drove this web app in Google Chrome, blocked the microphone, and gave the generated audio track
+to the app and to Chrome's speech recogniser. The words shown are what Chrome returned. It does not
+demonstrate accuracy with human speakers. The table below is the sequence for demonstrating by hand
+with your own voice.
 
 ## Before recording
 
