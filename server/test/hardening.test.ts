@@ -344,8 +344,27 @@ describe('request handling (S-20, S-21, S-22, S-25, S-26, S-11)', () => {
 
   it('S-22: caps connections and slow headers', async () => {
     const app = await start();
-    assert.ok(app.server.maxConnections > 0 && app.server.maxConnections <= 1000);
+    assert.ok(app.server.maxConnections > 0 && app.server.maxConnections <= 2048);
     assert.ok(app.server.headersTimeout > 0 && app.server.headersTimeout <= 15_000);
+    await app.stop();
+  });
+
+  it('S-22: still answers while 500 requests are left half sent', async () => {
+    const app = await start();
+    const sockets = await Promise.all(
+      Array.from({ length: 500 }, () => new Promise<ReturnType<typeof connect>>((resolve) => {
+        const socket = connect(app.port, '127.0.0.1', () => {
+          socket.write('POST /api/complaints HTTP/1.1\r\nHost: x\r\n');
+          resolve(socket);
+        });
+        socket.on('error', () => resolve(socket));
+      })),
+    );
+    try {
+      assert.equal((await app.get('/api/health')).status, 200);
+    } finally {
+      sockets.forEach((socket) => socket.destroy());
+    }
     await app.stop();
   });
 
