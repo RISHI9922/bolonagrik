@@ -6,6 +6,12 @@ APP_PORT=8080
 
 # Complaint submissions allowed per client address per minute
 SUBMIT_LIMIT_PER_MINUTE=30
+# Other API requests allowed per client address per minute
+READ_LIMIT_PER_MINUTE=600
+
+# New reports are refused beyond this database size, or with less free disk space than this
+MAX_STORAGE_MB=512
+MIN_FREE_MB=64
 
 # --- Running the server without Docker (set these in your shell) ---
 # PORT=8080

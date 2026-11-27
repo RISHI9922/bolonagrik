@@ -198,6 +198,9 @@ Compose default.
 | --- | --- | --- |
 | `APP_PORT` | `8080` | Port Docker Compose opens on your machine |
 | `SUBMIT_LIMIT_PER_MINUTE` | `30` | Submissions allowed per client address per minute |
+| `READ_LIMIT_PER_MINUTE` | `600` | Other API requests allowed per client address per minute |
+| `MAX_STORAGE_MB` | `512` | Database size beyond which new reports are refused |
+| `MIN_FREE_MB` | `64` | Free disk space needed to accept a new report |
 | `PORT`, `HOST` | `8080`, `127.0.0.1` | Server bind address outside Docker |
 | `DATA_DIR` | `data` | Folder for the SQLite file |
 | `STATIC_DIR` | `dist` | Exported web app to serve |
