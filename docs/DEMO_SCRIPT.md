@@ -12,7 +12,9 @@ is a real person's voice. Updated 28 November 2026.
    screen.
 3. Use a phone-sized view: DevTools → device toolbar → 390 × 844.
 4. Rehearse once: allow the microphone, check that Hindi words appear, then close every private window.
-5. Quiet room. Have a photo of a road ready, with no faces or number plates.
+5. Quiet room. **Use only made-up details:** a synthetic or identifier-free picture, a fictional area
+   such as "Ward 12, Demo Nagar", and no real names or numbers. Do not use current location on camera;
+   it would publish your real position.
 
 ## Screen and speech sequence
 
@@ -24,9 +26,9 @@ is a real person's voice. Updated 28 November 2026.
 | 0:35–0:50 | Tap the microphone, speak, tap to stop | *No narration. Your voice:* **"नेहरू रोड सिग्नल के पास बड़ा गड्ढा है, यहाँ दुर्घटना हो सकती है"** |
 | 0:50–1:15 | Transcript: after the narration, play a moment of audio; correct any wrong word | These are the recognised words, and they are kept as the original. Speech recognition makes mistakes, so you can correct your copy, or type instead. |
 | 1:15–1:35 | Confirm text. Details screen | Simple keyword rules suggest a category, severity and landmark, and show the words behind the category and severity. These are suggestions. You decide. |
-| 1:35–1:55 | Continue. Type the area, or use current location; tick confirm; continue | Type the place, or use your device's location, which shows the accuracy your device reports. Then confirm it. |
-| 1:55–2:15 | Review: add the photo, tick consent, **Submit complaint** | Check everything once. Add a photo if you like; hidden details such as camera location are removed. Give consent, and submit. |
-| 2:15–2:30 | Ticket → **View complaint** → back → **My complaints** | You get a ticket, saved in a local database. This is a demonstration. No government office has received it. |
+| 1:35–1:55 | Continue. Type **Ward 12, Demo Nagar**; tick confirm; continue | Type the place, or use your device's location, which shows the accuracy your device reports. Then confirm it. |
+| 1:55–2:15 | Review: add the synthetic picture, tick consent, **Submit complaint** | Check everything once. Add a photo if you like; hidden details such as camera location are removed. Give consent, and submit. |
+| 2:15–2:30 | Ticket → **View complaint** → back → **My complaints** | You get a ticket, saved in a local database. History is tied to this browser, not to an account. This is a demonstration; no government office has received it. |
 | 2:30–2:45 | **Report** tab | It starts with one Docker command and needs no secret keys. Next: better speech accuracy, tested with more speakers. |
 
 ## Honesty rules

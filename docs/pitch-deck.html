@@ -161,7 +161,7 @@
   <div style="display:grid;grid-template-columns:1.25fr 44px 1.1fr 44px 0.8fr;align-items:stretch">
     <div class="box"><h3>In the browser</h3>
       <p>Expo and React Native Web</p>
-      <ul><li>Microphone and playback; audio stays in memory</li><li>Keyword suggestions run here</li><li>Unsent report kept for the browser session</li><li>Random ID separates one browser's reports</li></ul></div>
+      <ul><li>Microphone and playback; audio stays in memory</li><li>Keyword suggestions run here</li><li>Unsent report kept for the browser session</li><li>History follows a browser ID, not an account</li></ul></div>
     <p class="arrow">↔</p>
     <div class="box"><h3>Node server in Docker</h3>
       <p>No npm packages at run time</p>
@@ -227,7 +227,7 @@
     <div class="rule">
       <h3>Limitations &nbsp;<span class="tag open">OPEN</span></h3>
       <ul class="small">
-        <li>No sign-in: whoever has a browser's ID can read its reports</li>
+        <li>No sign-in or full data isolation: whoever has a browser's ID can read its reports</li>
         <li>No HTTPS; runs on this computer only</li>
         <li>No encryption at rest, deletion or retention rules</li>
         <li>Abuse can still exhaust the limits</li>
