@@ -1,6 +1,6 @@
 /**
  * The reporter ID is what protects a citizen's complaints, so it must come from
- * a secure random source, which the Android JavaScript engine lacks by default.
+ * a secure random source, which the phone JavaScript engine lacks by default.
  */
 import { randomUUID } from 'expo-crypto';
 

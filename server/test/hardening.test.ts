@@ -395,7 +395,7 @@ describe('shutdown (S-23)', () => {
     });
     const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'server/main.ts'], {
       cwd: root,
-      env: { PATH: process.env.PATH, PORT: String(port), DATA_DIR: join(dir, 'shutdown'), STATIC_DIR: staticDir },
+      env: { NODE_ENV: 'test', PATH: process.env.PATH, PORT: String(port), DATA_DIR: join(dir, 'shutdown'), STATIC_DIR: staticDir },
     });
     cleanups.push(() => child.kill('SIGKILL'));
     await new Promise<void>((resolve) => child.stdout.on('data', (d) => String(d).includes('listening') && resolve()));

@@ -251,9 +251,11 @@ describe('ticket IDs', () => {
     // 20:00 UTC on 26 November is already 27 November in India.
     assert.match(newTicketId(new Date('2026-11-26T20:00:00Z')), /^BN-20261127-/);
   });
-  it('does not repeat in a large sample', () => {
+  it('rarely repeats in a large sample', () => {
     const now = new Date();
     const ids = new Set(Array.from({ length: 5000 }, () => newTicketId(now)));
-    assert.equal(ids.size, 5000);
+    // Six random characters give about a 1.2% chance of one repeat among 5,000, which the
+    // server handles by drawing again. Three repeats would be about one run in four million.
+    assert.ok(ids.size >= 4998, `${5000 - ids.size} repeats`);
   });
 });
