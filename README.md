@@ -25,7 +25,7 @@ Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C`, or `docker 
 
 - The first build downloads the Node base image and packages, so it needs an internet connection.
 - If port 8080 is busy, choose another: `APP_PORT=9090 docker compose up --build`.
-- Tickets persist in the `bolonagrik-web_complaints` Docker volume across restarts. Adding `-v` to
+- Tickets persist in the `bolonagrik-voice_complaints` Docker volume across restarts. Adding `-v` to
   `down` would permanently delete them.
 - Use `localhost`, not your computer's network address: browsers only allow the microphone and GPS
   on `localhost` or HTTPS. The port is published on this machine only.
