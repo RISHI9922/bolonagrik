@@ -7,7 +7,7 @@ certification and must not be used to collect real citizens' data on a public se
 
 | Data | Where it goes |
 | --- | --- |
-| Voice audio, speech recognition | Handled by the browser. Chrome sends audio to Google's speech service. The app cannot control that vendor's retention. |
+| Voice audio, speech recognition | Handled by the browser, which decides where recognition runs; audio may be sent to its maker's server (for Chrome, Google). The app does not require on-device recognition and cannot control that vendor's retention. |
 | Voice recording (playback) | Browser memory only. Never uploaded or saved; gone after a refresh. |
 | Transcript, details, location | Browser `sessionStorage` while drafting; the local SQLite database after submit. |
 | Photo | Re-encoded in the browser, then cleaned again by the server (metadata, comments and appended data removed) and stored in the database. |

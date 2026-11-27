@@ -1,42 +1,43 @@
-# Demo script (target 2 min 45 s, hard limit 3 min)
+# Demo script (2 min 45 s, hard limit 3 min)
+
+Narration is **AI generated** (Kokoro, voice `af_heart`) and says so. The complaint spoken into the app
+is a real person's voice. Updated 28 November 2026.
 
 ## Before recording
 
 1. In the project folder run `docker compose up --build`. Do **not** add `-v` to any command: it
    deletes saved complaints.
-2. Open http://localhost:8080 in a **new private (Incognito) window** of Google Chrome, with an
-   internet connection (Chrome's speech recognition needs it). A private window starts with an empty
-   complaint list and shows the first-launch language screen.
-3. Use a phone-sized view: DevTools → device toolbar → 390 × 844. Then close the DevTools panel if it
-   is visible in the recording.
-4. Rehearse once: allow the microphone, check that Hindi words appear, then close every private
-   window and open a new one.
+2. Open http://localhost:8080 in a **new private window** of Google Chrome, with an internet
+   connection. A private window starts with an empty complaint list and the first-launch language
+   screen.
+3. Use a phone-sized view: DevTools → device toolbar → 390 × 844.
+4. Rehearse once: allow the microphone, check that Hindi words appear, then close every private window.
 5. Quiet room. Have a photo of a road ready, with no faces or number plates.
-6. Record the screen with your microphone audio, so viewers hear what you say to the app.
 
 ## Screen and speech sequence
 
-| Time | Do | Say |
+| Time | Do | Narration |
 | --- | --- | --- |
-| 0:00–0:15 | First-launch screen: leave **English**, tap **Continue** | "Reporting a broken road often means typing into a long form. BoloNagrik lets you say it. Your voice, your city." |
-| 0:15–0:25 | Home: tap **हिन्दी** in the switch | "It works in English, Hindi and Bengali. I'll use Hindi." |
-| 0:25–0:35 | Tap the orb, then tap it again | "The microphone stays off until I tap it." |
-| 0:35–0:50 | Wait one second, speak, pause, tap the orb to stop. The orb swells with your voice | To the app: **"नेहरू रोड सिग्नल के पास बड़ा गड्ढा है, यहाँ दुर्घटना हो सकती है"** |
-| 0:50–1:15 | Transcript: play one second of audio; correct any wrong word | "This is what was recognised, and it is kept as the original. Speech recognition makes mistakes, so I can correct my copy, or type instead." |
-| 1:15–1:35 | Confirm text. Details screen | "Simple keyword rules suggest category, severity and landmark, and show which words caused them. These are suggestions; I decide." |
-| 1:35–1:55 | Continue. Type the area, or use current location; tick confirm; continue | "I type the place or use GPS, which shows the accuracy my device reports. Nothing is guessed." |
-| 1:55–2:15 | Review: add the photo, tick consent, **Submit complaint** | "One last check, an optional photo, my consent, and I submit." |
-| 2:15–2:30 | Ticket → **View complaint** → back → **My complaints** tab | "A ticket, saved in a local database. This is a demonstration: no government office has received it." |
-| 2:30–2:45 | **Report** tab | "It starts with one Docker command and needs no keys. Next: better speech accuracy, tested with more speakers, and a small neighbourhood pilot." |
+| 0:00–0:15 | First-launch screen: leave **English**, tap **Continue** | Reporting a broken road can mean typing into a long form. BoloNagrik lets you say it. Your voice, your city. This narration is AI generated. |
+| 0:15–0:25 | Home: tap **हिन्दी** | The app is offered in English, Hindi and Bengali. Here, we will use Hindi. |
+| 0:25–0:35 | Tap the orb; the recording screen opens, microphone off | The microphone stays off until you tap it. |
+| 0:35–0:50 | Tap the microphone, speak, tap to stop | *No narration. Your voice:* **"नेहरू रोड सिग्नल के पास बड़ा गड्ढा है, यहाँ दुर्घटना हो सकती है"** |
+| 0:50–1:15 | Transcript: after the narration, play a moment of audio; correct any wrong word | These are the recognised words, and they are kept as the original. Speech recognition makes mistakes, so you can correct your copy, or type instead. |
+| 1:15–1:35 | Confirm text. Details screen | Simple keyword rules suggest a category, severity and landmark, and show the words behind the category and severity. These are suggestions. You decide. |
+| 1:35–1:55 | Continue. Type the area, or use current location; tick confirm; continue | Type the place, or use your device's location, which shows the accuracy your device reports. Then confirm it. |
+| 1:55–2:15 | Review: add the photo, tick consent, **Submit complaint** | Check everything once. Add a photo if you like; hidden details such as camera location are removed. Give consent, and submit. |
+| 2:15–2:30 | Ticket → **View complaint** → back → **My complaints** | You get a ticket, saved in a local database. This is a demonstration. No government office has received it. |
+| 2:30–2:45 | **Report** tab | It starts with one Docker command and needs no secret keys. Next: better speech accuracy, tested with more speakers. |
 
-## If something goes wrong while recording
+## Honesty rules
 
-- **Wrong words:** correct them on screen and say so. That is part of the product.
-- **No words appear:** check the connection and the language, then record again. Do not edit the video
-  to make it look as if it worked.
-- **Speech recognition unavailable:** use **Try a sample (demo)** and say aloud that it is a
-  prewritten sample, not live recognition.
-- **Microphone blocked:** click the icon in Chrome's address bar and allow it.
+- **Wrong words:** correct them on screen. That is part of the product. Do not cut, speed up or
+  replace the part between speaking and the transcript.
+- **No words appear:** check the connection and language, then record the whole take again, or show the
+  typing fallback and say aloud that recognition failed.
+- **Speech recognition unavailable:** use **Try a sample (demo)** and say it is a prewritten sample.
+- **Microphone blocked:** allow it from Chrome's address bar.
+- If the recognised words differ from the script, the suggestions may differ too. Show what happens.
 
 ## Evidence of voice-driven development
 

@@ -8,9 +8,11 @@ types what is wrong, checks the words and the place, and gets a saved ticket.
 > **Demonstration prototype.** Reports are stored only in this application's local database. They are
 > not sent to any government office, and the project has no municipal partnership or endorsement.
 
-Built for the Scaler × Wispr Flow "Build for Bharat" hackathon, Round 2 (civic services).
+Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2 (civic services).
 
 ![Home, recording, review and ticket screens](docs/screenshots/overview.png)
+
+*Screens captured by automated tests with a synthetic microphone and scripted speech results.*
 
 ## Start it
 
