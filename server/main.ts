@@ -15,6 +15,8 @@ function readInteger(name: string, fallback: number, max: number): number {
   return value;
 }
 
+const SHUTDOWN_GRACE_MS = 5000;
+
 const root = resolve(import.meta.dirname, '..');
 const port = readInteger('PORT', 8080, 65535);
 const host = process.env.HOST || '127.0.0.1';
@@ -37,11 +39,10 @@ const server = createApp({
   repository,
   staticDir: resolve(root, process.env.STATIC_DIR || 'dist'),
   submitLimit: readInteger('SUBMIT_LIMIT_PER_MINUTE', 30, 10_000),
+  readLimit: readInteger('READ_LIMIT_PER_MINUTE', 600, 100_000),
   corsOrigin: process.env.DEV_CORS_ORIGIN || undefined,
   log: (line) => console.log(`${new Date().toISOString()} ${line}`),
 });
-server.requestTimeout = 30_000;
-
 server.on('error', (error) => {
   console.error(`Startup failed: cannot listen on ${host}:${port}. ${error.message}`);
   process.exit(1);
@@ -58,6 +59,8 @@ function shutdown() {
     process.exit(0);
   });
   server.closeIdleConnections();
+  // A slow upload must not hold the process open until it is killed.
+  setTimeout(() => server.closeAllConnections(), SHUTDOWN_GRACE_MS).unref();
 }
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
