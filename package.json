@@ -1,0 +1,58 @@
+{
+  "name": "bolonagrik",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/manrope": "^0.4.3",
+    "@expo-google-fonts/noto-sans-bengali": "^0.4.4",
+    "@expo-google-fonts/noto-sans-devanagari": "^0.4.2",
+    "expo": "~58.1.0",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.33",
+    "expo-speech-recognition": "58.0.1",
+    "expo-splash-screen": "~58.0.15",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "expo-symbols": "~58.0.5",
+    "expo-web-browser": "~58.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "playwright-core": "^1.65.1",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "build:web": "expo export --platform web",
+    "server": "node --disable-warning=ExperimentalWarning server/main.ts",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"server/test/*.test.ts\"",
+    "test:e2e": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=90000 e2e/flow.test.mjs e2e/offline.test.mjs e2e/experience.test.mjs",
+    "pitch:pdf": "node scripts/build-pitch-pdf.mjs",
+    "test:e2e:docker": "npm run build:web && docker build -q -t bolonagrik-e2e e2e && mkdir -p test-results && docker run --rm --init -v \"$PWD\":/repo:ro -v \"$PWD/test-results\":/repo/test-results bolonagrik-e2e",
+    "qa:visual": "npm run build:web && node --disable-warning=ExperimentalWarning e2e/visual.mjs"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

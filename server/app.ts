@@ -1,0 +1,157 @@
+/** The HTTP application: a small JSON API plus the static web build. */
+import { createServer } from 'node:http';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+import { UUID_PATTERN, matchesImageSignature, validateComplaintInput } from '../shared/validation.ts';
+import { HttpError, SECURITY_HEADERS, createRateLimiter, readJson, sendJson } from './http.ts';
+import { TICKET_PATTERN } from './repository.ts';
+import type { Repository } from './repository.ts';
+import { serveStatic } from './static.ts';
+
+export interface AppOptions {
+  repository: Repository;
+  staticDir: string;
+  /** Complaint submissions allowed per client address per minute. */
+  submitLimit: number;
+  /** Only for local development, where Expo serves the app from another port. */
+  corsOrigin?: string;
+  log?: (line: string) => void;
+}
+
+const MAX_BODY_BYTES = 2_200_000;
+
+/**
+ * There are no accounts. Each browser holds a random ID that only lets it read
+ * back its own complaints. This separates reviewers; it is not authentication.
+ */
+function reporterId(req: IncomingMessage): string {
+  const value = req.headers['x-reporter-id'];
+  if (typeof value !== 'string' || !UUID_PATTERN.test(value)) {
+    throw new HttpError(400, 'missing_reporter', 'The X-Reporter-Id header must be a UUID.');
+  }
+  return value.toLowerCase();
+}
+
+export function createApp(options: AppOptions) {
+  const { repository, log = () => {} } = options;
+  const submissions = createRateLimiter(options.submitLimit, 60_000);
+
+  async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
+    const { pathname } = url;
+
+    if (pathname === '/api/health' && req.method === 'GET') {
+      const database = repository.ping();
+      return sendJson(res, database ? 200 : 503, { status: database ? 'ok' : 'degraded', database });
+    }
+
+    if (pathname === '/api/complaints' && req.method === 'POST') {
+      const reporter = reporterId(req);
+      const wait = submissions.check(req.socket.remoteAddress ?? 'unknown');
+      if (wait > 0) {
+        res.setHeader('Retry-After', String(wait));
+        throw new HttpError(429, 'rate_limited', `Too many submissions. Try again in ${wait} seconds.`);
+      }
+      const result = validateComplaintInput(await readJson(req, MAX_BODY_BYTES));
+      if (!result.ok) {
+        throw new HttpError(422, 'invalid_complaint', 'Some details need correcting.', result.errors);
+      }
+      const { evidence } = result.value;
+      if (
+        evidence &&
+        !matchesImageSignature(Buffer.from(evidence.base64, 'base64'), evidence.mimeType)
+      ) {
+        throw new HttpError(422, 'invalid_complaint', 'Some details need correcting.', {
+          evidence: 'The file is not the image type it claims to be.',
+        });
+      }
+      const saved = repository.create(reporter, result.value);
+      if (saved.outcome === 'conflict') {
+        throw new HttpError(
+          409,
+          'already_submitted',
+          `This report was already saved as ${saved.ticketId}.`,
+          { ticketId: saved.ticketId },
+        );
+      }
+      return sendJson(res, saved.outcome === 'created' ? 201 : 200, saved.complaint);
+    }
+
+    if (pathname === '/api/complaints' && req.method === 'GET') {
+      const limit = Math.trunc(Number(url.searchParams.get('limit') ?? 20));
+      const cursor = url.searchParams.get('cursor');
+      if (!(limit >= 1 && limit <= 50) || (cursor !== null && !/^\d{1,15}$/.test(cursor))) {
+        throw new HttpError(400, 'invalid_query', 'Use limit 1-50 and a cursor from a previous page.');
+      }
+      const page = repository.list(reporterId(req), limit, cursor === null ? null : Number(cursor));
+      return sendJson(res, 200, page);
+    }
+
+    const match = pathname.match(/^\/api\/complaints\/([^/]+)(\/evidence)?$/);
+    if (match && req.method === 'GET') {
+      const reporter = reporterId(req);
+      const [, ticketId = '', wantsEvidence] = match;
+      if (TICKET_PATTERN.test(ticketId)) {
+        if (wantsEvidence) {
+          const photo = repository.evidence(reporter, ticketId);
+          if (photo) {
+            res.writeHead(200, {
+              'Content-Type': photo.mimeType,
+              'Content-Length': photo.bytes.byteLength,
+              'Cache-Control': 'no-store',
+            });
+            return res.end(photo.bytes);
+          }
+        } else {
+          const complaint = repository.get(reporter, ticketId);
+          if (complaint) return sendJson(res, 200, complaint);
+        }
+      }
+      throw new HttpError(404, 'not_found', 'No such complaint on this device.');
+    }
+
+    throw new HttpError(404, 'not_found', 'Unknown API route.');
+  }
+
+  return createServer(async (req, res) => {
+    const started = Date.now();
+    let pathname = '/';
+    res.on('finish', () => {
+      // Paths only: transcripts, locations and reporter IDs are never logged.
+      if (pathname !== '/api/health') {
+        log(`${req.method} ${pathname} ${res.statusCode} ${Date.now() - started}ms`);
+      }
+    });
+    try {
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+      const url = new URL(req.url ?? '/', 'http://localhost');
+      pathname = url.pathname;
+
+      if (options.corsOrigin && req.headers.origin === options.corsOrigin) {
+        res.setHeader('Access-Control-Allow-Origin', options.corsOrigin);
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Reporter-Id');
+        res.setHeader('Vary', 'Origin');
+        if (req.method === 'OPTIONS') return void res.writeHead(204).end();
+      }
+
+      if (pathname === '/api' || pathname.startsWith('/api/')) {
+        await api(req, res, url);
+      } else if (req.method === 'GET' || req.method === 'HEAD') {
+        await serveStatic(options.staticDir, pathname, req, res);
+      } else {
+        throw new HttpError(405, 'method_not_allowed', 'Method not allowed.');
+      }
+    } catch (error) {
+      if (res.headersSent) return void res.destroy();
+      if (error instanceof HttpError) {
+        sendJson(res, error.status, {
+          error: { code: error.code, message: error.message, details: error.details },
+        });
+      } else {
+        log(`error ${pathname}: ${error instanceof Error ? error.message : 'unknown'}`);
+        sendJson(res, 500, {
+          error: { code: 'internal', message: 'The server could not complete the request.' },
+        });
+      }
+    }
+  });
+}
