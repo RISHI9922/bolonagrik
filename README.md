@@ -198,9 +198,8 @@ What was run, and the results: [docs/TESTING.md](docs/TESTING.md).
 
 ## Configuration
 
-No variable is required. Placeholders are in
-[docs/environment-template.txt](docs/environment-template.txt); copy it to `.env` to change a Docker
-Compose default.
+No variable is required. Placeholders are in [.env.example](.env.example); copy it to `.env` to
+change a Docker Compose default.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
