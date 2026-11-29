@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>BoloNagrik app icon</title>
+  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+  <g transform="translate(54.108 54.108) scale(1.57882)">
+  <path fill="#FFFFFF" d="M48 232V108a84 84 0 0 1 84-84h30v28h-30a56 56 0 0 0-56 56v124Z"/>
+  <path fill="#FFFFFF" d="M156 24h22a50 50 0 0 1 0 100 50 50 0 0 1-22-5l-34.64 20 12.64-35a50 50 0 0 1 22-80Z"/>
+  <path fill="#FFFFFF" d="M28 216h68v16H28Z"/>
+  </g>
+</svg>

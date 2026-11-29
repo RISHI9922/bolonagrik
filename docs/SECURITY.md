@@ -19,7 +19,10 @@ No analytics, advertising, external fonts or third-party scripts are loaded. The
 policy allows network requests to the app's own origin only. (The browser's speech service is called
 by the browser itself, outside that policy.)
 
-## Android preview 1.2.2 (GitHub release; not verified on a physical phone)
+## Android preview 1.2.2 (GitHub release; public preview)
+
+Developer-tested on a physical Android device, with additional automated emulator regression testing.
+The privacy checks below were made on the package and an emulator, not on the phone.
 
 - Built from the `android-1.2.2` branch. Permissions: microphone, camera, fine and coarse location.
   No internet or storage permission. Backup is off. Not debuggable.

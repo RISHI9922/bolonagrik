@@ -96,11 +96,12 @@ message and can be retried; the draft stays in `sessionStorage`. A submission wi
 reported as *not confirmed as saved* and can be retried safely. There is no service worker, offline
 queue or offline reload.
 
-## Android: local-first (not verified on a device)
+## Older Android code on the main branch (1.1.0)
 
 This describes the older Android code on the main branch (version 1.1.0); its speech library writes
-recognised words to the system log ([security notes](SECURITY.md)). The published Android preview is
-built from the `android-1.2.2` branch.
+recognised words to the system log ([security notes](SECURITY.md)). This older code was not tested on
+a device. The published Android preview, 1.2.2, is a different version built from the `android-1.2.2`
+branch and developer-tested on a phone ([testing](TESTING.md#physical-device-after-release)).
 
 Metro picks `*.android.ts` over the default file, so the web build contains none of this.
 

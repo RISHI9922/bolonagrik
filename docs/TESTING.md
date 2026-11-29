@@ -72,7 +72,8 @@ The unit and browser tests again used packages copied from the author's working 
 ## Android preview 1.2.2 (29 November 2026)
 
 Package built by Expo (build `edece32e-b8e9-4d4a-a9a6-d2202b6b7c08`) from the `android-1.2.2`
-branch. These results are separate from the web app's. No physical phone was used.
+branch. These results are separate from the web app's. The pre-release checks in this table used no
+physical phone.
 
 | Check | Result |
 | --- | --- |
@@ -85,6 +86,13 @@ branch. These results are separate from the web app's. No physical phone was use
 | Temporary audio files after stop, cancel, leaving, force-stop, restart | Empty |
 | GPS position | Not verified: the emulator has no Google Play services |
 | Speech recognition by a real service, accuracy | Not verified |
+
+### Physical device (after release)
+
+Follow-up, 29 November 2026, after publication: the developer downloaded the public APK, installed it
+on a physical Android phone and tested the app, which ran reasonably well. The phone model, Android
+version and per-feature results are not recorded here. It was a developer smoke test, not a formal
+accuracy or compatibility benchmark.
 
 ## Real voice, one person
 
@@ -157,7 +165,8 @@ device. Voice tests therefore run in the Linux container, and `npm run test:e2e`
 ## Not tested
 
 - Speech accuracy beyond the few recordings above
-- Android: no APK of this version, nothing on a physical device, no phone frame rate
+- Android code on the main branch (1.1.0): no APK built or tested; the published preview is 1.2.2 (above)
+- Phone frame rate, and Android compatibility across devices
 - iOS, Safari, Firefox, Edge
 - The 90-second automatic stop
 - Screen readers

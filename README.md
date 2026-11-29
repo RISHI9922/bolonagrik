@@ -1,78 +1,170 @@
-# BoloNagrik · बोलो नागरिक
+<p align="center">
+  <img src="docs/images/logo.svg" width="104" height="104" alt="BoloNagrik logo">
+</p>
 
-**Your Voice. Your City. · आपकी आवाज़, आपका शहर**
+<h1 align="center">BoloNagrik</h1>
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
-![Node 24](https://img.shields.io/badge/Node-24-111111)
-![Expo SDK 58](https://img.shields.io/badge/Expo_SDK-58-111111)
-![TypeScript](https://img.shields.io/badge/TypeScript-6-111111)
-![Docker Compose](https://img.shields.io/badge/Docker-Compose-111111)
+<p align="center">
+  <strong lang="hi">बोलो नागरिक</strong>
+</p>
 
-BoloNagrik is a voice-first app for reporting public infrastructure problems in India. A person
-speaks or types what is wrong in English, Hindi or Bengali, checks the words and the place, and saves
-the report. It runs as a web app with one Docker command and no API key, and is also available as an
-Android preview.
+<p align="center">
+  <strong>Your Voice. Your City.</strong>
+</p>
 
-[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-111111?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)
-[![View pitch deck](https://img.shields.io/badge/View-Pitch_Deck-e0a22f?style=for-the-badge)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf)
+<p align="center">
+  A multilingual, voice-first civic reporting platform for India.<br>
+  Speak or type a local problem, check every word, and save the report.
+</p>
 
-**Pitch deck (12 slides, PDF):** [view on GitHub](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) · [download](https://raw.githubusercontent.com/RISHI9922/bolonagrik/main/docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) ·
-[photo credits](docs/pitch-deck/PHOTO_CREDITS.md)
+<p align="center">
+  <a href="https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2"><img src="https://img.shields.io/badge/Android-1.2.2_preview-111111" alt="Android 1.2.2 preview"></a>
+  <img src="https://img.shields.io/badge/Android-7.0%2B-111111" alt="Android 7.0 or newer">
+  <img src="https://img.shields.io/badge/Docker-Compose-111111" alt="Docker Compose">
+  <img src="https://img.shields.io/badge/Expo_SDK-58-111111" alt="Expo SDK 58">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="MIT license"></a>
+</p>
 
-## Try BoloNagrik on Android
+<p align="center">
+  <img src="docs/images/android/home.png" width="156" alt="Home screen: report by voice, in English, Hindi or Bengali">
+  <img src="docs/images/android/voice.png" width="156" alt="Voice reporting: words appear while recording">
+  <img src="docs/images/android/transcript.png" width="156" alt="Transcript review: the original words are kept">
+  <img src="docs/images/android/details.png" width="156" alt="Complaint details: suggested category and severity">
+  <img src="docs/images/android/saved.png" width="156" alt="Saved ticket on the phone">
+</p>
 
-| | |
+<p align="center">
+  <sub>Android 1.2.2 on an emulator: home, voice, transcript, details and saved ticket. The spoken words in these captures come from a scripted test service.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk">
+    <img src="https://img.shields.io/badge/Download-Android_APK-181717?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Android APK">
+  </a>
+</p>
+
+<p align="center">
+  <strong>Version 1.2.2</strong> · about 99.7 MB · Android 7.0 or newer<br>
+  Developer-tested on a physical Android device, with additional automated emulator regression testing.<br>
+  Released as a public preview.
+</p>
+
+<p align="center">
+  <strong>English</strong> · <strong lang="hi">हिन्दी</strong> · <strong lang="bn">বাংলা</strong>
+</p>
+
+<p align="center">
+  <a href="docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf"><img src="https://img.shields.io/badge/View-Pitch_Deck-e0a22f?style=for-the-badge" alt="View pitch deck"></a>
+</p>
+
+<p align="center">
+  <a href="#download-and-installation">Install on Android</a> ·
+  <a href="https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2">Release notes</a> ·
+  <a href="https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2">Android source</a> ·
+  <a href="#run-the-web-application">Run the web app</a>
+</p>
+
+## About BoloNagrik
+
+Potholes, uncollected garbage, dead streetlights, leaks and blocked drains are noticed first by the
+people who live beside them. Our starting hypothesis, not yet tested with users, is that typed forms
+put some of those people off. BoloNagrik makes speaking the first choice and keeps the person in
+control: nothing is rewritten or saved without their confirmation.
+
+It is available as a **web app** that runs with one Docker command, and as an **Android preview** that
+keeps reports on the phone. It is a demonstration prototype: **reports are not delivered to any
+government office**.
+
+## Key features
+
+| Feature | What it does |
 | --- | --- |
-| Version | 1.2.2 (code 6), **preview** |
-| Size | 99,677,418 bytes (about 99.7 MB) |
-| Android | 7.0 (API 24) or newer |
-| Tested | Automated tests and an Android 16 emulator with a scripted speech service. **Not verified on a physical phone** |
-| Links | [Direct download](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk) · [Release notes](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2) · [Source](https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2) |
+| Voice or typing | The microphone opens only after a tap; typing is always available |
+| Original words kept | The recognised text stays unchanged; you edit a separate copy |
+| Explained suggestions | Keyword rules suggest category, severity and landmark, and show why; change anything |
+| Location | Device position, or a typed address and landmark |
+| Photo evidence | One photo on the web; up to three from camera or gallery on Android |
+| Consent and history | Review before saving; a reference and a list of your reports |
+| Place suggestions (Android) | "Did you mean …?" for places you confirmed before; nothing changes without a tap |
 
-**Install:** open the download link on the phone, open the file, and allow installation when Android
-asks (switch that off again afterwards). To upgrade, choose **Update**; do not uninstall first, which
-deletes saved reports.
+Covered problems: roads, garbage, streetlights, water supply, drainage and other public property.
 
-**Verify the file** (optional), on a computer:
+## How it works
+
+```mermaid
+flowchart LR
+  speak["1. Speak<br/>or type"] --> review["2. Review<br/>correct the words"]
+  review --> confirm["3. Confirm<br/>details, place, photo, consent"]
+  confirm --> save["4. Save<br/>reference and history"]
+```
+
+1. **Speak.** Choose a language and tap the microphone.
+2. **Review.** Compare your editable copy with the original transcript.
+3. **Confirm.** Check the suggestions and the place, add a photo if you wish, and consent.
+4. **Save.** The web app stores the report in its database (`BN-` reference); Android stores it on the
+   phone (`LOCAL-` reference).
+
+## Multilingual experience
+
+<p align="center">
+  <img src="docs/images/android/transcript.png" width="220" alt="English transcript review">
+  <img src="docs/images/android/language-hindi.png" width="220" alt="Hindi transcript review">
+  <img src="docs/images/android/language-bengali.png" width="220" alt="Bengali transcript review">
+</p>
+
+<p align="center"><sub>English, Hindi and Bengali on Android 1.2.2 (emulator, scripted text).</sub></p>
+
+- The interface and speech recognition follow the language you choose (`en-IN`, `hi-IN`, `bn-IN`);
+  nothing is auto-detected.
+- Switching language keeps your report. Every recognised word can be corrected.
+- Suggestions work in all three languages, including some romanised Hindi and Bengali words.
+- Other scheduled Indian languages are listed in the app but cannot yet be selected.
+
+Recognition makes mistakes and its accuracy has not been formally measured. In one small web test (one
+speaker, six recordings, 27 November 2026) Chrome made errors in English and Bengali, for example
+writing "pothole" as "portal".
+
+## Download and installation
+
+**[Download BoloNagrik.apk](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)**
+· [Release page](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2)
+
+1. Open the download link on your Android phone, then open the file.
+2. When Android asks, allow that app to install apps. Switch the permission off afterwards. Android may
+   warn about apps from outside the Play Store.
+3. **Upgrading:** choose **Update**. Do not uninstall the existing app first, which deletes saved
+   reports and photos.
+
+With a computer and USB debugging: `adb install -r BoloNagrik.apk`.
+
+**Verify the download** (optional). On macOS or Linux:
 
 ```bash
 shasum -a 256 BoloNagrik.apk
 ```
 
-The result must be `2f3dd98955af7310c324a59e530dbe7908e4256f617079d71481d70a9435853b`.
+The result must be `2f3dd98955af7310c324a59e530dbe7908e4256f617079d71481d70a9435853b`. On Windows use
+`certutil -hashfile BoloNagrik.apk SHA256`.
 
-Reports stay on the phone; the app has no internet permission and sends nothing to any government
-office. Speaking uses the phone's speech recognition service, which may send audio to its provider.
-
-**Known problems in this preview:** a place saved in English letters can be offered for Hindi or
-Bengali speech (choose *Keep my words*); if the speech service never answers, the message wrongly
-blames its microphone permission; and finding your location needs Google Play services. More in the
-[release notes](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2).
-
-> **Demonstration prototype.** Reports are stored by the app (in its own database, or on your phone).
-> They are not sent to any government office, and there is no municipal partnership or endorsement.
-> There is **no sign-in**, so please enter only made-up details.
-
-[Android download](#try-bolonagrik-on-android) · [Run on the web](#run-bolonagrik-on-the-web) · [Screenshots](#screenshots) ·
-[Architecture](#system-architecture) · [Pitch deck (PDF)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) ·
-[Security](docs/SECURITY.md) · [Testing](docs/TESTING.md)
-
-## Run BoloNagrik on the web
-
-| You need | For |
+| | |
 | --- | --- |
-| [Docker](https://docs.docker.com/get-docker/) with Compose v2, and Git | Running the app |
-| Google Chrome, a microphone and internet access | Speaking a report |
-| Internet access on the first build | Downloading the Node image and packages |
+| Package | `com.bolonagrik.app`, version 1.2.2, version code 6, 99,677,418 bytes |
+| Permissions | Microphone, camera, location (asked when used). No internet or storage permission |
+| Source | [`android-v1.2.2`](https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2), with build instructions |
 
-No API key, account or environment file is needed.
+The Android code on the `main` branch is an older version (1.1.0) that writes recognised words to the
+system log. Build Android only from the release source.
+
+## Run the web application
+
+You need [Docker](https://docs.docker.com/get-docker/) with Compose v2 and Git. Speaking a report also
+needs Google Chrome, a microphone and internet access. No API key, account or environment file is
+required; the first build downloads the Node image and packages.
 
 ```bash
 git clone https://github.com/RISHI9922/bolonagrik.git
-```
-
-```bash
-cd bolonagrik && docker compose up --build
+cd bolonagrik
+docker compose up --build
 ```
 
 Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C` or `docker compose down`.
@@ -80,10 +172,32 @@ Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C` or `docker c
 - If port 8080 is busy: `APP_PORT=9090 docker compose up --build`.
 - Tickets persist in the `bolonagrik-voice_complaints` Docker volume. Adding `-v` to `down` would
   permanently delete them.
-- Use `localhost`, not your computer's network address: browsers allow the microphone and GPS only on
-  `localhost` or HTTPS. The port is published on your machine only.
+- Use `localhost`, not your computer's network address: browsers allow the microphone and location only
+  on `localhost` or HTTPS. The port is published on your machine only.
 
-### Local development
+<details>
+<summary><strong>Environment variables</strong></summary>
+
+No variable is required. Placeholders are in [.env.example](.env.example); copy it to `.env` to change
+a Docker Compose default.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `APP_PORT` | `8080` | Port Docker Compose opens on your machine |
+| `SUBMIT_LIMIT_PER_MINUTE` | `30` | Submissions allowed per client address per minute |
+| `READ_LIMIT_PER_MINUTE` | `600` | Other API requests allowed per client address per minute |
+| `MAX_STORAGE_MB` | `512` | Database size beyond which new reports are refused |
+| `MIN_FREE_MB` | `64` | Free disk space needed to accept a new report |
+| `PORT`, `HOST` | `8080`, `127.0.0.1` | Server bind address outside Docker |
+| `DATA_DIR` | `data` | Folder for the SQLite file |
+| `STATIC_DIR` | `dist` | Exported web app to serve |
+| `DEV_CORS_ORIGIN` | unset | Allow the Expo dev server to call the API |
+| `EXPO_PUBLIC_API_URL` | empty | API address built into the app. Public: never a secret |
+
+</details>
+
+<details>
+<summary><strong>Local development</strong></summary>
 
 Needs Node 24 or newer.
 
@@ -105,7 +219,7 @@ DEV_CORS_ORIGIN=http://localhost:8081 npm run server
 EXPO_PUBLIC_API_URL=http://localhost:8080 npm run web
 ```
 
-Checks:
+Checks (`test:e2e:docker` runs the browser tests, including recording, in a Linux Chromium container):
 
 ```bash
 npm run typecheck && npm run lint && npm test
@@ -115,114 +229,31 @@ npm run typecheck && npm run lint && npm test
 npm run test:e2e:docker
 ```
 
-`npm run test:e2e` runs the browser journey in your installed Chrome (build the web app first);
-`test:e2e:docker` also covers recording, in a Linux Chromium container.
-
-## Why
-
-Reporting a pothole or an uncollected garbage pile often means finding the right app and filling in a
-long form, usually by typing. We think this is hard for people who find typing difficult or prefer to
-speak their own language. This is our starting hypothesis; we have not yet done user research.
-
-BoloNagrik makes speaking the first choice, keeps the steps few and keeps the person in control:
-nothing is rewritten or submitted without their confirmation.
-
-## Screenshots
-
-![Home, recording, review and ticket screens](docs/screenshots/overview.png)
-
-| Record | Check your words | Check the details | Ticket |
-| --- | --- | --- | --- |
-| ![Recording in Hindi](docs/screenshots/recording.png) | ![Transcript with the original kept](docs/screenshots/transcript.png) | ![Suggested category and severity](docs/screenshots/details.png) | ![Saved ticket](docs/screenshots/ticket.png) |
-
-*Web app, captured by automated tests with a synthetic microphone and scripted speech results.*
-
-## Core capabilities
-
-| Capability | How it works |
-| --- | --- |
-| Report by voice | The microphone opens only after a tap; an ink orb follows the measured sound level; 90-second limit |
-| Keep the original | Recognised words are stored unchanged; the person edits a copy |
-| Explained suggestions | Keyword rules suggest category, severity, landmark and department, show the matched words, and can be changed |
-| Location | Device GPS with its reported accuracy, and/or a typed address and landmark |
-| Photo evidence | Optional; metadata is removed before storage |
-| Consent | Everything is shown once more and must be confirmed before saving |
-| Reliable submission | A ticket appears only after the report is stored and read back; retrying never creates a second one |
-| Complaint history | List and detail view for reports made from the same browser |
-| Three languages | English, हिन्दी and বাংলা interface; switching language keeps the report |
-| Try without a microphone | Typing, or a prepared sample sentence that is labelled as a sample on screen and on the ticket |
-
-The scope is roads, garbage, streetlights, water supply, drainage and other public property.
-
-## Multilingual speech intelligence
-
-Speech becomes text with the platform's own recogniser. BoloNagrik handles the session around it and
-reads the confirmed text with rules.
-
-| Layer | Web app | What BoloNagrik adds |
-| --- | --- | --- |
-| Recognition | Browser Web Speech API (`en-IN`, `hi-IN`, `bn-IN`) | Restarts after pauses with a loop guard and keeps unfinished words |
-| Language choice | The person picks the language; nothing is auto-detected | Language switch on every reporting step |
-| Understanding | Whole-word keyword rules in English, Hindi and Bengali, including some romanised Hindi and Bengali words | Narrow negation rules, severity hints and a landmark copied word for word |
-| Fallback | Typing | Never fills in or replaces words that were not recognised |
-
-The app contains **no AI model** of its own: understanding is done by
-[keyword rules](shared/understanding.ts).
-
-**Recognition accuracy is not production-ready.** In our own small test (one speaker, a quiet room,
-six recordings, 27 November 2026) Chrome made errors in English and Bengali; for example "pothole"
-was written as "portal". The sample is far too small to give an accuracy figure. Always check the
-text, correct it, or type instead.
-
-| Environment | Speech-to-text | What has been checked |
-| --- | --- | --- |
-| Google Chrome on a Mac | Works, with errors (above) | A few real recordings by one person |
-| Chromium in a Linux container | Scripted stand-in | Automated tests with a synthetic microphone |
-| Chrome on Android, Edge, Safari | Not checked | Nothing |
-| Firefox | Not available; typing | Nothing |
-| Android app | Phone's speech service | **Not verified on a phone** |
-
-The other scheduled Indian languages are listed in the app as planned and cannot be selected
-([registry](shared/languages.ts)).
-
-## Android app
-
-The Android preview is a separate application, built from the [`android-1.2.2` source](https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2). It
-shares the report steps, validation and keyword rules with the web app and replaces the platform parts.
-
-| Concern | Docker web app | Android preview 1.2.2 |
-| --- | --- | --- |
-| Speech | Browser Web Speech API; playback of the recording | Phone's speech recognition service; audio is not saved |
-| Storage | Node server and SQLite in Docker | SQLite and photo files in private app storage; no server, no sync |
-| Location and photos | Device location; one photo | GPS or typed; up to three photos from camera or gallery |
-| Extras | | Place suggestions you confirm; optional civic-words test setting, off by default |
-
-> The Android code still present on the `main` branch is the older 1.1.0 version, which writes
-> recognised words to the system log. Build Android from the release source instead.
+</details>
 
 ## System architecture
 
-### Web app (the submitted release)
+### Web app
 
 ```mermaid
 flowchart TB
   subgraph browser["Browser web app"]
     mic(["Microphone, after a tap"])
-    rec["MediaRecorder and level meter<br/>audio stays in memory"]
+    rec["Recording and level meter<br/>audio stays in memory"]
     speech["Web Speech API"]
     typed["Typing or labelled sample"]
-    draft["Draft in session storage<br/>original text and edited copy"]
-    rules["Keyword rules from shared/<br/>category, severity, landmark"]
-    extras["Optional GPS and photo<br/>typed address and landmark"]
+    draft["Draft<br/>original and edited copy"]
+    rules["Shared keyword rules"]
+    extras["Location and photo<br/>or typed address"]
     review["Review and consent"]
-    ticket["Ticket and My complaints"]
+    ticket["Ticket and history"]
   end
   vendor["Browser vendor's speech service<br/>Google, for Chrome"]
   subgraph container["Docker, Node 24"]
-    api["HTTP API<br/>validation and request limits"]
-    media["Photo check and metadata removal"]
-    repo["Repository<br/>ticket ID, duplicate protection"]
-    db[("SQLite file on a Docker volume")]
+    api["HTTP API<br/>validation and limits"]
+    media["Photo metadata removal"]
+    repo["Repository<br/>duplicate protection"]
+    db[("SQLite on a Docker volume")]
   end
 
   mic --> rec
@@ -230,29 +261,16 @@ flowchart TB
   speech <-->|audio and text| vendor
   speech --> draft
   typed --> draft
-  draft --> rules
-  rules --> review
+  draft --> rules --> review
   extras --> review
-  review -->|"POST /api/complaints with browser ID"| api
-  api --> media
-  media --> repo
+  review -->|"POST report with browser ID"| api
+  api --> media --> repo
   api -->|no photo| repo
   repo <--> db
-  api -->|"GET: read back, list"| ticket
+  api -->|"read back and list"| ticket
 ```
 
-The same container serves the exported web app. `shared/` is imported by both the browser code and the
-server, so both validate with the same rules.
-
-| If this fails | What happens |
-| --- | --- |
-| Speech recognition is missing or fails | A message; typing works |
-| Microphone is blocked | A message; typing works |
-| Location is denied or unavailable | The address and landmark are typed |
-| The server cannot be reached | The draft is kept; retrying cannot create a duplicate |
-| Storage limit is reached | New reports are refused; saved reports stay readable |
-
-### Android preview 1.2.2
+### Android 1.2.2
 
 ```mermaid
 flowchart TB
@@ -261,11 +279,12 @@ flowchart TB
     session["Speech session in the app"]
     service["Phone's speech recognition service"]
     typed["Typing or labelled sample"]
-    draft["Draft: original words and edited copy"]
-    help["Keyword rules and place suggestions"]
-    extras["GPS, camera and gallery (optional)"]
+    draft["Draft<br/>original and edited copy"]
+    help["Keyword rules<br/>and place suggestions"]
+    extras["GPS, camera, gallery<br/>or typed address"]
     review["Review and consent"]
-    db[("SQLite and photo files in private app storage")]
+    db[("SQLite and photo files<br/>in private app storage")]
+    history["Local reference and history"]
   end
   provider["Speech provider's servers<br/>if the phone's service uses them"]
 
@@ -276,150 +295,125 @@ flowchart TB
   typed --> draft
   draft --> help --> review
   extras --> review
-  review --> db
+  review --> db --> history
 ```
 
-Details, API and data model: [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md).
+File-level detail, API and data model: [system architecture](docs/SYSTEM_ARCHITECTURE.md).
 
 ## Technology stack
 
 | Area | Choice |
 | --- | --- |
-| App | Expo SDK 58, Expo Router, React 19, React Native 0.88, React Native Web, TypeScript |
-| Server | Node 24 with its built-in HTTP server and SQLite (`node:sqlite`); no runtime npm packages |
-| Packaging | Multi-stage Docker build on `node:24-alpine`, Docker Compose |
-| Tests | `node:test`; `playwright-core` driving Chrome or Chromium |
-| Fonts | Inter, Manrope, Noto Sans Devanagari, Noto Sans Bengali, bundled with the app |
+| Apps | Expo SDK 58, Expo Router, React 19, React Native 0.88, React Native Web, TypeScript |
+| Web server | Node 24 built-in HTTP server and SQLite (`node:sqlite`); no runtime npm packages |
+| Android | `expo-speech-recognition`, `expo-sqlite`, `expo-location`, `expo-image-picker` |
+| Understanding | Our keyword rules in [`shared/`](shared/); no AI model in the app |
+| Packaging | Docker Compose on `node:24-alpine`; Android package built with Expo's build service |
+| Tests | `node:test` and `playwright-core` |
 
-```
-shared/   types, validation, keyword rules, demo samples (app and server)
-server/   HTTP API, SQLite repository, static files, tests
-src/      app/ (screens), components/, state/, voice/, platform/, api/, local/, i18n/, theme/
-e2e/      browser tests
-docs/     architecture, security, testing, demo script, pitch deck
-```
+## Engineering and verification
 
-### Dependencies, cost and contingency
+Results as of 29 November 2026. Software tests show how the apps behave, not how well speech is
+recognised.
 
-| Part | Used for | If it fails, changes or starts charging |
-| --- | --- | --- |
-| Browser's Web Speech API (in Chrome, Google's service) | Speech to text | Typing remains and saved reports are unaffected. Another recogniser would need a code change, a privacy review and testing |
-| Browser microphone and `MediaRecorder` | Recording and playback | Typing remains |
-| Browser location | Optional GPS position | The address and landmark are typed |
-| Expo, React Native Web, React | The web app | Open-source packages pinned in `package-lock.json`, built into the image |
-| Node 24 with built-in SQLite | Server and storage | Open source; also runs without Docker |
-| Docker and the `node:24-alpine` image | Build and run | Needed again only to rebuild |
-
-The default demo uses no paid API, key or hosted service. Public hosting is not set up and may cost
-money.
-
-## Security and privacy
-
-- Speech recognition is handled by the browser or phone, which may send audio to its provider.
-- The app does not upload or store voice recordings. Browser playback audio lives in memory only.
-- The server stores only a SHA-256 hash of the random browser ID. Logs hold no transcripts, places,
-  photos or IDs.
-- Server-side validation, prepared SQL statements, request and storage limits, security headers and a
-  content security policy.
-- The container runs as a non-root user with a read-only filesystem and no Linux capabilities, and
-  listens on your machine only.
-- No analytics, advertising or third-party scripts. The repository contains no secrets.
-
-**Not protected:** there is no authentication or authorisation, so complaint history is tied to a
-browser identifier and this is not complete data isolation. There is no HTTPS, encryption at rest,
-retention or deletion process, moderation or independent security review. Do not use it to collect
-real citizens' data. Full notes: [docs/SECURITY.md](docs/SECURITY.md).
-
-## Verified engineering results
-
-### Web app
-
-29 November 2026, on a fresh clone of this public repository at commit `5705bf8`. Application code is
-unchanged since `f73c7b6`; later commits change documentation only.
-
-| Check | Result |
+| Web app | Result |
 | --- | --- |
-| `docker compose build --no-cache` with no environment file, then start | Healthy; runs as a non-root user |
-| Submit, repeat submit, read back, restart the container | Saved once, text intact after restart; another browser ID gets 404; refused without consent |
-| `npm test` | 216 of 216 |
-| `npm run test:e2e:docker` (Linux Chromium, synthetic microphone, scripted speech) | 32 of 32 |
-| Type check and lint | Pass |
+| Unit and API tests | 216 of 216 |
+| Browser tests (Linux Chromium, synthetic microphone, scripted speech) | 32 of 32 |
+| Fresh public clone, Docker build without cache, no keys | Healthy; a report survives a restart |
 
-The tests ran with packages copied from the author's working folder; the Docker build installed its
-own. **Not verified:** recognition accuracy for people, real GPS, browsers other than desktop Chrome,
-Android devices, screen readers, load, and independent security review. Records:
-[docs/TESTING.md](docs/TESTING.md).
-
-### Android preview 1.2.2
-
-29 November 2026. Results are separate from the web app's.
-
-| Check | Result |
+| Android 1.2.2 | Result |
 | --- | --- |
-| Unit tests and browser tests of the Android source | 313 of 313; 32 of 32 |
-| Package | Signature (same key as 1.2.1), version, size, permissions, not debuggable, backup off |
-| Compiled code | No transcript message reaches the system log |
-| Audio and photo files (emulator) | Temporary audio files stayed empty; no photo copies in the cache; saved photos carry no Exif block |
-| Emulator, scripted speech service | Upgrade from 1.2.1 kept reports, photo and draft; no spoken marker in the log; screen walk in three languages |
-| Public download | Signed-out download matches the released checksum |
-| Physical phone, speech accuracy, GPS position | **Not verified** |
+| Unit tests, and browser tests of shared screens | 313 of 313; 32 of 32 |
+| Package | Signed with the same key as 1.2.1; not debuggable; app code matches the published source |
+| Emulator regression | Upgrade kept reports, photo and draft; three-language screen walk; permission denial and typed fallback |
+| Simulated speech on the emulator | Late and unfinished words kept; no spoken words in the system log; temporary audio files empty |
+| Physical device | Developer smoke test of the public APK, reported to run reasonably well |
 
-## Environment configuration
+**Not formally verified:** speech recognition accuracy, compatibility across phones and Android
+versions, GPS positioning, screen readers, load, and independent security review. The physical-device
+test was not a per-feature or accuracy benchmark. Records: [testing](docs/TESTING.md).
 
-No variable is required. Placeholders are in [.env.example](.env.example); copy it to `.env` to
-change a Docker Compose default.
+## Voice dependencies and resilience
 
-| Variable | Default | Purpose |
+| Dependency | Used for | If it fails, changes or starts charging |
 | --- | --- | --- |
-| `APP_PORT` | `8080` | Port Docker Compose opens on your machine |
-| `SUBMIT_LIMIT_PER_MINUTE` | `30` | Submissions allowed per client address per minute |
-| `READ_LIMIT_PER_MINUTE` | `600` | Other API requests allowed per client address per minute |
-| `MAX_STORAGE_MB` | `512` | Database size beyond which new reports are refused |
-| `MIN_FREE_MB` | `64` | Free disk space needed to accept a new report |
-| `PORT`, `HOST` | `8080`, `127.0.0.1` | Server bind address outside Docker |
-| `DATA_DIR` | `data` | Folder for the SQLite file |
-| `STATIC_DIR` | `dist` | Exported web app to serve |
-| `DEV_CORS_ORIGIN` | unset | Allow the Expo dev server to call the API |
-| `EXPO_PUBLIC_API_URL` | empty | API address built into the app. Public: never a secret |
+| Browser speech service (Google in Chrome) | Web speech to text | Typing remains; saved reports are unaffected |
+| Phone speech recognition service | Android speech to text | Typing remains; saved reports stay on the phone |
+| Google Play services | Android location | The address and landmark are typed |
+| Expo, React Native, Node, Docker | Building and running the apps | Open-source packages are pinned; no paid service is required |
+
+A replacement recogniser or public hosting would need a budget, a privacy review and testing. The apps
+never fill in words that were not recognised. A microphone or location refusal leads to a message and a
+typed alternative. On the web, a failed submission keeps the draft and a retry cannot create a
+duplicate.
+
+## Privacy and security
+
+- Speech audio may be sent to the browser's or phone's speech provider. Neither app stores or uploads a
+  recording of its own.
+- **Web:** no sign-in. History is tied to a random ID kept in the browser, so anyone with that browser
+  or ID can read those reports; this is not authorisation or full data isolation. There is no HTTPS.
+  The container runs as a non-root, read-only service published on your machine only.
+- **Android:** no internet permission and backup off. Reports and photos stay in private app storage,
+  without encryption by the app; uninstalling deletes them.
+- Server-side validation, prepared SQL statements, photo metadata removal and request limits.
+
+Use made-up details. Full notes: [security and privacy](docs/SECURITY.md).
 
 ## Known limitations
 
-- Speech recognition makes errors. The speech language follows the interface language.
-- No sign-in. Anyone using the same browser, or holding its ID, can read those reports. Clearing site
-  data loses access to them.
-- Reports go nowhere beyond the local database; status stays *Recorded (demo)*.
-- Keyword suggestions match only listed words, so unfamiliar or misheard words get *Other*. Negation
-  handling is narrow: a sentence saying something works can still be suggested as that problem, and a
-  report with several problems gets one category. Please check the details screen.
-- Not an offline app: submitting, My complaints and reloading need the app server.
-- Files are served without compression, so the first load is slow on a weak connection.
-- Landmark extraction is a simple pattern match. No map and no reverse geocoding.
-- Hindi and Bengali text has not been reviewed by native speakers.
-- The app icon and splash screen are still the Expo template artwork.
-- A photo is dropped if the page is refreshed before submitting; the voice recording is never saved.
-- Single server instance.
+**Both apps**
 
-## Roadmap
+- Reports go nowhere beyond the app's own storage; no government office receives them.
+- Speech recognition makes mistakes. Keyword suggestions match only listed words, give one category per
+  report, and can misread a sentence saying something works.
+- Hindi and Bengali wording has not been reviewed by native speakers.
+- No independent security review.
 
-Planned, **not built or not yet released**:
+**Android 1.2.2**
 
-1. Physical-phone verification of the Android preview and fixes for its known problems.
-2. Speech accuracy measured with consenting speakers in each language.
-3. Native-speaker review of Hindi and Bengali text, and screen-reader testing.
-4. A small neighbourhood pilot.
-5. Sign-in, HTTPS hosting, managed storage, backups and monitoring.
-6. Evaluation of other Indian-language recognition options; none is integrated or tested here.
-7. Routing to a real authority through an agreed integration.
+- A place saved in English letters can be suggested for Hindi or Bengali speech, or the reverse, and
+  may join a Bengali ending to it. Choose **Keep my words** or **Undo**.
+- If the speech service never answers, the message wrongly says it is not allowed to listen.
+- Words spoken while recognition restarts can be lost; final words can take up to 6 seconds after Stop.
+- Location needs Google Play services.
+- Place suggestions use the 10 newest saved reports. Light theme only. The speech library leaves empty
+  temporary files in the app's cache.
 
-More detail: [production direction](docs/SYSTEM_ARCHITECTURE.md#production-direction-not-built).
+**Web app**
 
-## Licence and acknowledgements
+- Not an offline app, and files are served uncompressed, so the first load is slow on weak connections.
+- A photo is lost if the page is refreshed before submitting. Landmark detection is a simple pattern.
+- The web icon and splash are template artwork. Single server instance.
 
-MIT: see [LICENSE](LICENSE). Libraries and fonts keep their own licences:
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Pitch deck (PDF)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) | Problem, product, market, architecture, evidence and plan · [photo credits](docs/pitch-deck/PHOTO_CREDITS.md) |
+| [System architecture](docs/SYSTEM_ARCHITECTURE.md) | Components, API, data model and proposed production direction |
+| [Testing](docs/TESTING.md) | What was run, results and what was not tested |
+| [Security and privacy](docs/SECURITY.md) | Data flows, controls and open risks |
+| [Demo script](docs/DEMO_SCRIPT.md) | How to demonstrate the web app |
+| [Web app screens](docs/screenshots/overview.png) | Home, recording, review and ticket in the web app (scripted speech) |
+| [Android release notes](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2) | Download, changes, permissions and limitations |
+
+Next steps, not built: formal speech accuracy measurement with consenting speakers, native-speaker
+review, a small neighbourhood pilot, sign-in and HTTPS, and integration with an authority only by
+agreement.
+
+## Acknowledgements
 
 - Started from the Expo starter template, whose configuration files were adapted.
-- Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2 (civic services).
+- Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2 (civic services). The apps
+  contain no Wispr Flow SDK or API.
 - Development was AI-assisted: the code, tests and documents were written with an AI coding assistant
   (Claude Code) under the author's direction.
 - Voices in the demonstration video are synthetic, made with the Kokoro text-to-speech model.
+
+## Licence
+
+MIT: see [LICENSE](LICENSE). Libraries and fonts keep their own licences:
+[third-party notices](THIRD_PARTY_NOTICES.md). Photographs in the pitch deck keep their licences:
+[photo credits](docs/pitch-deck/PHOTO_CREDITS.md).
