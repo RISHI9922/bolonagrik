@@ -8,9 +8,12 @@ is on the [`main` branch](https://github.com/RISHI9922/bolonagrik/tree/main) and
 > **Demonstration prototype.** Reports stay on the phone. They are not sent to any government office,
 > and there is no municipal partnership or endorsement.
 >
-> **Preview:** checked by automated tests and on an Android emulator with a scripted speech service.
-> It has **not been verified on a physical phone**. Download it from the
+> **Public preview:** developer-tested on a physical Android device, with additional automated emulator
+> regression testing. Download it from the
 > [`android-v1.2.2` release](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2).
+>
+> Follow-up, 29 November 2026, after publication: the developer installed the public APK on a phone and
+> it ran reasonably well. This was a smoke test, not a formal accuracy or compatibility benchmark.
 
 ## What it does
 
@@ -93,7 +96,7 @@ package, not only the source.
 - A place saved in English letters can be suggested for Bengali or Hindi speech, with a Bengali ending
   attached to the English spelling. Nothing changes without a tap, and Undo restores your words.
 - When the speech service never answers, the message wrongly blames its microphone permission.
-- Speech recognition makes mistakes, and its accuracy has not been measured on phones.
+- Speech recognition makes mistakes. Accuracy and device compatibility are not formally measured.
 - Finding your location uses Google Play services; without them, type the place.
 - Words spoken while recognition restarts after a pause can be lost.
 - Final words can take up to 6 seconds after Stop.
