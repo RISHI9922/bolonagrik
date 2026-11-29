@@ -84,6 +84,9 @@ package, not only the source.
 
 ## Known limitations
 
+- A place saved in English letters can be suggested for Bengali or Hindi speech, with a Bengali ending
+  attached to the English spelling. Nothing changes without a tap, and Undo restores your words.
+- When the speech service never answers, the message wrongly blames its microphone permission.
 - Speech recognition makes mistakes, and its accuracy has not been measured on phones.
 - Words spoken while recognition restarts after a pause can be lost.
 - Final words can take up to 6 seconds after Stop.
