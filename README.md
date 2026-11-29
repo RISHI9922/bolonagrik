@@ -8,17 +8,111 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-111111)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-111111)
 
-BoloNagrik is a voice-first web app for reporting public infrastructure problems in India. A person
-speaks or types what is wrong in English, Hindi or Bengali, checks the words and the place, and gets
-a saved ticket. It starts with one Docker command and needs no API key.
+BoloNagrik is a voice-first app for reporting public infrastructure problems in India. A person
+speaks or types what is wrong in English, Hindi or Bengali, checks the words and the place, and saves
+the report. It runs as a web app with one Docker command and no API key, and is also available as an
+Android preview.
 
-> **Demonstration prototype.** Reports stay in this application's own database. They are not sent to
-> any government office, and there is no municipal partnership or endorsement. There is **no
-> sign-in**, so please enter only made-up details.
+## Try BoloNagrik on Android
 
-[Quick start](#docker-quick-start) · [Screenshots](#screenshots) · [Android](#android-app) ·
+[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-111111?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)
+
+| | |
+| --- | --- |
+| Version | 1.2.2 (code 6), **preview** |
+| Size | 99,677,418 bytes (about 99.7 MB) |
+| Android | 7.0 (API 24) or newer |
+| Tested | Automated tests and an Android 16 emulator with a scripted speech service. **Not verified on a physical phone** |
+| Links | [Direct download](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk) · [Release notes](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2) · [Source](https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2) |
+
+**Install:** open the download link on the phone, open the file, and allow installation when Android
+asks (switch that off again afterwards). To upgrade, choose **Update**; do not uninstall first, which
+deletes saved reports.
+
+**Verify the file** (optional), on a computer:
+
+```bash
+shasum -a 256 BoloNagrik.apk
+```
+
+The result must be `2f3dd98955af7310c324a59e530dbe7908e4256f617079d71481d70a9435853b`.
+
+Reports stay on the phone; the app has no internet permission and sends nothing to any government
+office. Speaking uses the phone's speech recognition service, which may send audio to its provider.
+
+**Known problems in this preview:** a place saved in English letters can be offered for Hindi or
+Bengali speech (choose *Keep my words*); if the speech service never answers, the message wrongly
+blames its microphone permission; and finding your location needs Google Play services. More in the
+[release notes](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2).
+
+> **Demonstration prototype.** Reports are stored by the app (in its own database, or on your phone).
+> They are not sent to any government office, and there is no municipal partnership or endorsement.
+> There is **no sign-in**, so please enter only made-up details.
+
+[Android download](#try-bolonagrik-on-android) · [Run on the web](#run-bolonagrik-on-the-web) · [Screenshots](#screenshots) ·
 [Architecture](#system-architecture) · [Pitch deck (PDF)](docs/BoloNagrik_Pitch_Deck.pdf) ·
 [Security](docs/SECURITY.md) · [Testing](docs/TESTING.md)
+
+## Run BoloNagrik on the web
+
+| You need | For |
+| --- | --- |
+| [Docker](https://docs.docker.com/get-docker/) with Compose v2, and Git | Running the app |
+| Google Chrome, a microphone and internet access | Speaking a report |
+| Internet access on the first build | Downloading the Node image and packages |
+
+No API key, account or environment file is needed.
+
+```bash
+git clone https://github.com/RISHI9922/bolonagrik.git
+```
+
+```bash
+cd bolonagrik && docker compose up --build
+```
+
+Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C` or `docker compose down`.
+
+- If port 8080 is busy: `APP_PORT=9090 docker compose up --build`.
+- Tickets persist in the `bolonagrik-voice_complaints` Docker volume. Adding `-v` to `down` would
+  permanently delete them.
+- Use `localhost`, not your computer's network address: browsers allow the microphone and GPS only on
+  `localhost` or HTTPS. The port is published on your machine only.
+
+### Local development
+
+Needs Node 24 or newer.
+
+```bash
+npm ci
+```
+
+```bash
+npm run build:web && npm run server
+```
+
+For hot reload, run the API and Expo in two terminals:
+
+```bash
+DEV_CORS_ORIGIN=http://localhost:8081 npm run server
+```
+
+```bash
+EXPO_PUBLIC_API_URL=http://localhost:8080 npm run web
+```
+
+Checks:
+
+```bash
+npm run typecheck && npm run lint && npm test
+```
+
+```bash
+npm run test:e2e:docker
+```
+
+`npm run test:e2e` runs the browser journey in your installed Chrome (build the web app first);
+`test:e2e:docker` also covers recording, in a Linux Chromium container.
 
 ## Why
 
@@ -89,93 +183,18 @@ The other scheduled Indian languages are listed in the app as planned and cannot
 
 ## Android app
 
-**No APK download is published yet.** The mandatory, working release of this project is the Docker
-web app.
+The Android preview is a separate application, built from the [`android-1.2.2` source](https://github.com/RISHI9922/bolonagrik/tree/android-v1.2.2). It
+shares the report steps, validation and keyword rules with the web app and replaces the platform parts.
 
-The Android code in this repository (version 1.1.0) shares the screens and rules with the web app
-but replaces the platform parts. It **has not been verified on a physical device**.
-
-| Concern | Docker web app | Android code in this repository |
+| Concern | Docker web app | Android preview 1.2.2 |
 | --- | --- | --- |
-| Shared | Screens, report steps, validation, keyword rules, languages | Same |
-| Speech | Browser Web Speech API; playback of the recording | Phone's speech recognition service through `expo-speech-recognition`; no audio saved |
-| Storage | Node server and SQLite in Docker | SQLite on the phone; no server and no sync |
-| Reference | `BN-YYYYMMDD-XXXXXX` | `LOCAL-YYYYMMDD-XXXXXX` |
-| GPS and photo | Available | Not available |
-| Unfinished report | Browser session storage | Kept on the phone across restarts |
+| Speech | Browser Web Speech API; playback of the recording | Phone's speech recognition service; audio is not saved |
+| Storage | Node server and SQLite in Docker | SQLite and photo files in private app storage; no server, no sync |
+| Location and photos | Device location; one photo | GPS or typed; up to three photos from camera or gallery |
+| Extras | | Place suggestions you confirm; optional civic-words test setting, off by default |
 
-> **Privacy warning for Android builds from this source.** The speech library used (version 58.0.1)
-> writes recognised words to the Android system log. Use such builds only for development, with
-> made-up reports.
-
-To build it you need the Android SDK (platform 37, build tools 37.0.0, NDK 27.1.12297006) and Java
-17, or Expo's cloud build with the `preview` profile in [eas.json](eas.json). Expo Go cannot run the
-speech module. This builds a debug-signed release variant on a connected phone:
-
-```bash
-npx expo run:android --variant release --device
-```
-
-## Docker quick start
-
-| You need | For |
-| --- | --- |
-| [Docker](https://docs.docker.com/get-docker/) with Compose v2, and Git | Running the app |
-| Google Chrome, a microphone and internet access | Speaking a report |
-| Internet access on the first build | Downloading the Node image and packages |
-
-No API key, account or environment file is needed.
-
-```bash
-git clone https://github.com/RISHI9922/bolonagrik.git
-```
-
-```bash
-cd bolonagrik && docker compose up --build
-```
-
-Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C` or `docker compose down`.
-
-- If port 8080 is busy: `APP_PORT=9090 docker compose up --build`.
-- Tickets persist in the `bolonagrik-voice_complaints` Docker volume. Adding `-v` to `down` would
-  permanently delete them.
-- Use `localhost`, not your computer's network address: browsers allow the microphone and GPS only on
-  `localhost` or HTTPS. The port is published on your machine only.
-
-### Local development
-
-Needs Node 24 or newer.
-
-```bash
-npm ci
-```
-
-```bash
-npm run build:web && npm run server
-```
-
-For hot reload, run the API and Expo in two terminals:
-
-```bash
-DEV_CORS_ORIGIN=http://localhost:8081 npm run server
-```
-
-```bash
-EXPO_PUBLIC_API_URL=http://localhost:8080 npm run web
-```
-
-Checks:
-
-```bash
-npm run typecheck && npm run lint && npm test
-```
-
-```bash
-npm run test:e2e:docker
-```
-
-`npm run test:e2e` runs the browser journey in your installed Chrome (build the web app first);
-`test:e2e:docker` also covers recording, in a Linux Chromium container.
+> The Android code still present on the `main` branch is the older 1.1.0 version, which writes
+> recognised words to the system log. Build Android from the release source instead.
 
 ## System architecture
 
@@ -229,34 +248,31 @@ server, so both validate with the same rules.
 | The server cannot be reached | The draft is kept; retrying cannot create a duplicate |
 | Storage limit is reached | New reports are refused; saved reports stay readable |
 
-### Android code in this repository (not verified on a device)
+### Android preview 1.2.2
 
 ```mermaid
 flowchart TB
   subgraph phone["Android phone"]
     mic(["Microphone, after a tap"])
+    session["Speech session in the app"]
     service["Phone's speech recognition service"]
-    session["App: speech session<br/>expo-speech-recognition"]
     typed["Typing or labelled sample"]
-    draft["Draft and language<br/>SQLite key-value store"]
-    rules["Keyword rules from shared/"]
-    review["Review and consent<br/>typed address and landmark"]
-    local["Local repository<br/>same validation, duplicate protection"]
-    db[("SQLite in private app storage")]
-    ticket["LOCAL reference and saved list"]
+    draft["Draft: original words and edited copy"]
+    help["Keyword rules and place suggestions"]
+    extras["GPS, camera and gallery (optional)"]
+    review["Review and consent"]
+    db[("SQLite and photo files in private app storage")]
   end
   provider["Speech provider's servers<br/>if the phone's service uses them"]
 
-  mic --> service
-  session <-->|start and text| service
+  mic --> session
+  session <-->|audio and text| service
   service -.-> provider
   session --> draft
   typed --> draft
-  draft --> rules
-  rules --> review
-  review --> local
-  local <--> db
-  local --> ticket
+  draft --> help --> review
+  extras --> review
+  review --> db
 ```
 
 Details, API and data model: [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md).
@@ -312,6 +328,8 @@ real citizens' data. Full notes: [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Verified engineering results
 
+### Web app
+
 29 November 2026, on a fresh clone of this public repository at commit `5705bf8`. Application code is
 unchanged since `f73c7b6`; later commits change documentation only.
 
@@ -327,6 +345,20 @@ The tests ran with packages copied from the author's working folder; the Docker 
 own. **Not verified:** recognition accuracy for people, real GPS, browsers other than desktop Chrome,
 Android devices, screen readers, load, and independent security review. Records:
 [docs/TESTING.md](docs/TESTING.md).
+
+### Android preview 1.2.2
+
+29 November 2026. Results are separate from the web app's.
+
+| Check | Result |
+| --- | --- |
+| Unit tests and browser tests of the Android source | 313 of 313; 32 of 32 |
+| Package | Signature (same key as 1.2.1), version, size, permissions, not debuggable, backup off |
+| Compiled code | No transcript message reaches the system log |
+| Audio and photo files (emulator) | Temporary audio files stayed empty; no photo copies in the cache; saved photos carry no Exif block |
+| Emulator, scripted speech service | Upgrade from 1.2.1 kept reports, photo and draft; no spoken marker in the log; screen walk in three languages |
+| Public download | Signed-out download matches the released checksum |
+| Physical phone, speech accuracy, GPS position | **Not verified** |
 
 ## Environment configuration
 
@@ -367,7 +399,7 @@ change a Docker Compose default.
 
 Planned, **not built or not yet released**:
 
-1. A verified Android APK release, including the speech-log privacy fix.
+1. Physical-phone verification of the Android preview and fixes for its known problems.
 2. Speech accuracy measured with consenting speakers in each language.
 3. Native-speaker review of Hindi and Bengali text, and screen-reader testing.
 4. A small neighbourhood pilot.

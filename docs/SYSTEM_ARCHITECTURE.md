@@ -98,8 +98,9 @@ queue or offline reload.
 
 ## Android: local-first (not verified on a device)
 
-This describes the code in this repository (version 1.1.0). No APK is published, and its speech
-library writes recognised words to the system log ([security notes](SECURITY.md)).
+This describes the older Android code on the main branch (version 1.1.0); its speech library writes
+recognised words to the system log ([security notes](SECURITY.md)). The published Android preview is
+built from the `android-1.2.2` branch.
 
 Metro picks `*.android.ts` over the default file, so the web build contains none of this.
 

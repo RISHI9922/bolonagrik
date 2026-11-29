@@ -19,9 +19,19 @@ No analytics, advertising, external fonts or third-party scripts are loaded. The
 policy allows network requests to the app's own origin only. (The browser's speech service is called
 by the browser itself, outside that policy.)
 
-## Android code (version 1.1.0; not verified on a device)
+## Android preview 1.2.2 (GitHub release; not verified on a physical phone)
 
-No Android APK is published from this repository.
+- Built from the `android-1.2.2` branch. Permissions: microphone, camera, fine and coarse location.
+  No internet or storage permission. Backup is off. Not debuggable.
+- Reports and photos are stored in the app's private files, not encrypted.
+- The phone's speech service may send audio to its provider. The app records no audio file; the speech
+  library leaves empty temporary files in the app's cache.
+- The library's logging function is emptied at build time. In the released package no transcript
+  message reaches the system log (static check, and a scripted-speech check on an emulator). The
+  phone's own speech app may still log what it hears.
+- Not independently reviewed or certified.
+
+## Android code on the main branch (older version 1.1.0)
 
 - Complaints, the language and an unfinished report are stored in the app's private SQLite files,
   not encrypted. Anyone with the unlocked phone can read them in the app. App backup is disabled, so

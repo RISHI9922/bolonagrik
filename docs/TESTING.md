@@ -69,6 +69,23 @@ Cloned without signing in, after the repository was made public.
 
 The unit and browser tests again used packages copied from the author's working folder.
 
+## Android preview 1.2.2 (29 November 2026)
+
+Package built by Expo (build `edece32e-b8e9-4d4a-a9a6-d2202b6b7c08`) from the `android-1.2.2`
+branch. These results are separate from the web app's. No physical phone was used.
+
+| Check | Result |
+| --- | --- |
+| Unit and browser tests of the Android source | 313/313, 32/32 |
+| App code in the package against the source branch | Same bytecode apart from its two checksums; build fingerprint matches |
+| Signature, version, size, permissions, debuggable, backup | Same key as 1.2.1; code 6; 99,677,418 bytes; microphone, camera, location only; not debuggable; backup off |
+| System log with scripted speech | 1.2.1 wrote the made-up words (4 lines); 1.2.2 wrote none |
+| Upgrade from 1.2.1 on an emulator | 3 reports, 1 photo, draft, language and permissions kept |
+| Screen walk, Android 16 emulator, English, Hindi, Bengali | Camera, gallery, permission denial, typing, saving and history; no crash |
+| Temporary audio files after stop, cancel, leaving, force-stop, restart | Empty |
+| GPS position | Not verified: the emulator has no Google Play services |
+| Speech recognition by a real service, accuracy | Not verified |
+
 ## Real voice, one person
 
 | Check | Result |
