@@ -8,8 +8,9 @@ is on the [`main` branch](https://github.com/RISHI9922/bolonagrik/tree/main) and
 > **Demonstration prototype.** Reports stay on the phone. They are not sent to any government office,
 > and there is no municipal partnership or endorsement.
 >
-> **Release status:** physical-phone testing is not complete. Do not treat this version as released
-> until a GitHub release `android-v1.2.2` exists.
+> **Preview:** checked by automated tests and on an Android emulator with a scripted speech service.
+> It has **not been verified on a physical phone**. Download it from the
+> [`android-v1.2.2` release](https://github.com/RISHI9922/bolonagrik/releases/tag/android-v1.2.2).
 
 ## What it does
 
@@ -56,6 +57,11 @@ recognition; it does not save the audio. Older versions restart recognition afte
 - A speech recognition service on the phone for speaking. Typing works without one.
 
 ## Build
+
+The released APK was built by Expo (build `edece32e-b8e9-4d4a-a9a6-d2202b6b7c08`) from the build
+input of this branch; app source is unchanged by later documentation commits. A rebuild is signed with
+your key and will not be byte-identical, but its JavaScript bytecode should match apart from its two
+checksums.
 
 Needs Node 24. Use Expo's cloud build with the `preview` profile in [eas.json](eas.json), or a local
 build with the Android SDK, NDK and Java 17. Expo Go cannot run the speech module. A fork needs its

@@ -24,4 +24,4 @@ Full licence texts are inside each package in `node_modules` after installation 
 `LICENSE_FONT` for fonts). This list covers the main components, not every transitive dependency.
 
 The Android icon, splash image and logo in `assets/images/` were drawn for this project. The web
-favicon comes from the Expo template.
+favicon and the unused `android-icon-background.png` come from the Expo template.
