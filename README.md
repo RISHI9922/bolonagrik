@@ -19,18 +19,34 @@ Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2 (civ
 
 *Screens captured by automated tests with a synthetic microphone and scripted speech results.*
 
-## Start it
+**Contents:** [Install and start](#install-and-start) · [Problem and solution](#problem-and-solution) ·
+[What it does](#what-it-does) · [Voice support](#voice-support-and-its-limits) ·
+[Dependencies and cost](#voice-tools-models-dependencies-and-cost) ·
+[Architecture](#architecture) · [Verified](#what-has-been-verified) ·
+[Configuration](#configuration) · [Limitations](#known-limitations) ·
+[Pitch deck (PDF)](docs/BoloNagrik_Pitch_Deck.pdf)
 
-You need [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2. No API keys, accounts
-or environment file are needed.
+## Install and start
+
+**You need**
+
+| For | Requirement |
+| --- | --- |
+| Running the app | [Docker](https://docs.docker.com/get-docker/) with Docker Compose v2, and Git |
+| Speaking a report | Google Chrome, a microphone and an internet connection |
+| First build | Internet access, to download the Node base image and packages |
+| API keys or accounts | **None.** No key, sign-up or environment file |
 
 ```bash
-docker compose up --build
+git clone https://github.com/RISHI9922/bolonagrik.git
+```
+
+```bash
+cd bolonagrik && docker compose up --build
 ```
 
 Open **http://localhost:8080** in Google Chrome. Stop with `Ctrl+C`, or `docker compose down`.
 
-- The first build downloads the Node base image and packages, so it needs an internet connection.
 - If port 8080 is busy, choose another: `APP_PORT=9090 docker compose up --build`.
 - Tickets persist in the `bolonagrik-voice_complaints` Docker volume across restarts. Adding `-v` to
   `down` would permanently delete them.
@@ -79,6 +95,14 @@ Everything works without credentials.
 - Complaint understanding is whole-word keyword matching with narrow negation rules
   ([shared/understanding.ts](shared/understanding.ts)). It is **not** an AI model.
 
+## Screens
+
+| Record | Check your words | Check the details | Ticket |
+| --- | --- | --- | --- |
+| ![Recording in Hindi](docs/screenshots/recording.png) | ![Transcript with the original kept](docs/screenshots/transcript.png) | ![Suggested category and severity](docs/screenshots/details.png) | ![Saved ticket](docs/screenshots/ticket.png) |
+
+*Captured by automated tests with a synthetic microphone and scripted speech results.*
+
 ## Voice support and its limits
 
 Speech-to-text uses the browser's built-in Web Speech API. The browser decides where recognition runs,
@@ -103,10 +127,27 @@ were not recognised, and it does not replace words with civic terms.
 
 The speech language follows the interface language: choose বাংলা before speaking Bengali.
 
+## Voice tools, models, dependencies and cost
+
+| Part | Used for | If it fails, changes or starts charging |
+| --- | --- | --- |
+| Browser's Web Speech API (in Chrome, Google's service) | Speech to text | Typing remains. Saved reports are unaffected. Another recogniser would need a code change, a privacy review and testing |
+| Browser `MediaRecorder` and microphone | Recording and playback | Typing remains |
+| Browser location | Optional GPS position | The address and landmark are typed |
+| Expo, React Native Web, React | The web app | Open-source packages pinned in `package-lock.json`, built into the image |
+| Node 24 with built-in SQLite | Server and storage | No run-time npm packages |
+| Docker and the `node:24-alpine` image | Build and run | Needed again only to build; the app can also run with Node 24 directly |
+| Keyword rules (our code) | Category, severity and landmark suggestions | Not a model; the person can change every suggestion |
+
+The application contains **no AI model**. It needs no paid API, key or hosted service. Public hosting is
+not set up and may cost money. The demonstration video's voices are AI generated
+(Kokoro text-to-speech), and the code was written with an AI coding assistant (see below).
+
 ## Android app (local-first, not yet verified on a phone)
 
-The Android app is **not part of this submission** and no APK of this version has been built. An APK
-built from an earlier, server-based version exists only on the author's side and was never verified.
+The Android app is **not part of this submission**, and the Android code in this repository has not
+been verified on a device. Trial builds made from a modified copy of it are not included: their source
+is not in this repository, and the newest has been checked only on an emulator.
 
 On Android, complaints are saved **on the phone only**, in SQLite, with a `LOCAL-` reference. They
 are not sent to anyone, and removing the app deletes them. No server, computer or cable is needed for
@@ -138,6 +179,22 @@ Browser (Expo Router web app)             One container
 
 Android: screens → client.android.ts → local/repository.ts → SQLite on the phone (no server)
 ```
+
+## What has been verified
+
+29 November 2026, on a fresh clone of this repository at commit `f73c7b6`; later commits change
+documentation only.
+
+| Check | Result |
+| --- | --- |
+| `docker compose build --no-cache` with no environment file, then start | Healthy; runs as a non-root user |
+| Submit, repeat submit, read back, restart the container | Saved once, text intact after restart; another browser ID gets 404; refused without consent |
+| `npm test` | 216 of 216 |
+| `npm run test:e2e:docker` (Linux Chromium, synthetic microphone, scripted speech) | 32 of 32 |
+| Type check and lint | Pass |
+
+**Not verified:** recognition accuracy for people, real GPS, browsers other than desktop Chrome,
+Android devices, accessibility with a screen reader, load, and independent security review.
 
 ## Technology
 
@@ -221,7 +278,8 @@ change a Docker Compose default.
   site data loses access to them. This is not a citizen identity system.
 - Complaints go nowhere beyond the local database; status stays *Recorded (demo)*.
 - Keyword suggestions match only listed words, so unfamiliar or misheard words get *Other*. Negation
-  handling is narrow. Please check the details screen.
+  handling is narrow: a sentence saying something works can still be suggested as that problem, and a
+  report with several problems gets one category. Please check the details screen.
 - Not an offline app: submitting, My complaints and reloading need the app server.
 - Files are served without compression, so the first load is slow on a weak connection.
 - Landmark extraction is a simple pattern match. No map and no reverse geocoding.

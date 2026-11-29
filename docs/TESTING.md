@@ -42,6 +42,20 @@ Behaviour compared with the previous version, same scripted scenarios: no differ
 again over corrected text, switching to typing, leaving and returning, reload, double submit, browser
 back, direct addresses, language switching and a blocked microphone.
 
+## Fresh clone from GitHub (29 November 2026, commit `f73c7b6`)
+
+Cloned from the repository into an empty folder; no environment file.
+
+| Check | Result |
+| --- | --- |
+| `docker compose build --no-cache`, then start on another port and project name | Built, healthy |
+| Submit, repeat, read back, restart | One ticket, text intact; 404 for another browser ID; refused without consent |
+| `npm test`, `npm run test:e2e:docker` | 216/216, 32/32 |
+| Type check, lint | Passed |
+
+The unit and browser tests ran with packages copied from the author's working folder, not a new
+`npm ci`; the Docker build installed its own.
+
 ## Real voice, one person
 
 | Check | Result |
