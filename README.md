@@ -13,13 +13,13 @@ speaks or types what is wrong in English, Hindi or Bengali, checks the words and
 the report. It runs as a web app with one Docker command and no API key, and is also available as an
 Android preview.
 
+[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-111111?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)
+[![View pitch deck](https://img.shields.io/badge/View-Pitch_Deck-e0a22f?style=for-the-badge)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf)
+
 **Pitch deck (12 slides, PDF):** [view on GitHub](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) · [download](https://raw.githubusercontent.com/RISHI9922/bolonagrik/main/docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) ·
 [photo credits](docs/pitch-deck/PHOTO_CREDITS.md)
 
 ## Try BoloNagrik on Android
-
-[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-111111?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)
-[![View pitch deck](https://img.shields.io/badge/View-Pitch_Deck-e0a22f?style=for-the-badge)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf)
 
 | | |
 | --- | --- |
