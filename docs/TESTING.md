@@ -56,6 +56,19 @@ Cloned from the repository into an empty folder; no environment file.
 The unit and browser tests ran with packages copied from the author's working folder, not a new
 `npm ci`; the Docker build installed its own.
 
+## Fresh clone of the public repository (29 November 2026, commit `5705bf8`)
+
+Cloned without signing in, after the repository was made public.
+
+| Check | Result |
+| --- | --- |
+| `docker compose build --no-cache`, then start on another port and project name | Built, healthy |
+| Submit, repeat, read back, restart | One ticket, text intact; 404 for another browser ID; refused without consent |
+| `npm test`, `npm run test:e2e:docker` | 216/216, 32/32 |
+| Type check, lint | Passed |
+
+The unit and browser tests again used packages copied from the author's working folder.
+
 ## Real voice, one person
 
 | Check | Result |

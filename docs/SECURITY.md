@@ -19,7 +19,9 @@ No analytics, advertising, external fonts or third-party scripts are loaded. The
 policy allows network requests to the app's own origin only. (The browser's speech service is called
 by the browser itself, outside that policy.)
 
-## Android app (local-first; not verified on a device)
+## Android code (version 1.1.0; not verified on a device)
+
+No Android APK is published from this repository.
 
 - Complaints, the language and an unfinished report are stored in the app's private SQLite files,
   not encrypted. Anyone with the unlocked phone can read them in the app. App backup is disabled, so
@@ -27,8 +29,12 @@ by the browser itself, outside that policy.)
 - The app sends no complaint anywhere and holds no server address.
 - The phone's speech service may send audio to its provider; the app does not request on-device
   recognition and saves no audio.
-- Generated permissions include internet, microphone, vibration, and external storage and overlay
-  entries from the template; review them in the built app before any release.
+- **Known defect:** the speech library (`expo-speech-recognition` 58.0.1) writes recognised words,
+  partial results and recognition hints to the Android system log. This source does not change that.
+  Use builds from it only for development with made-up reports.
+- The generated app manifest declares internet, microphone and vibration permissions and removes the
+  template's external storage and overlay entries (checked 29 November 2026 by generating the project;
+  libraries can add entries at build time, so check the built app before any release).
 
 ## Controls in place
 
