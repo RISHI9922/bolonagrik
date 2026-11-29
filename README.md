@@ -13,9 +13,13 @@ speaks or types what is wrong in English, Hindi or Bengali, checks the words and
 the report. It runs as a web app with one Docker command and no API key, and is also available as an
 Android preview.
 
+**Pitch deck (12 slides, PDF):** [view on GitHub](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) · [download](https://raw.githubusercontent.com/RISHI9922/bolonagrik/main/docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) ·
+[photo credits](docs/pitch-deck/PHOTO_CREDITS.md)
+
 ## Try BoloNagrik on Android
 
 [![Download Android APK](https://img.shields.io/badge/Download-Android_APK-111111?style=for-the-badge&logo=android&logoColor=white)](https://github.com/RISHI9922/bolonagrik/releases/download/android-v1.2.2/BoloNagrik.apk)
+[![View pitch deck](https://img.shields.io/badge/View-Pitch_Deck-e0a22f?style=for-the-badge)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf)
 
 | | |
 | --- | --- |
@@ -50,7 +54,7 @@ blames its microphone permission; and finding your location needs Google Play se
 > There is **no sign-in**, so please enter only made-up details.
 
 [Android download](#try-bolonagrik-on-android) · [Run on the web](#run-bolonagrik-on-the-web) · [Screenshots](#screenshots) ·
-[Architecture](#system-architecture) · [Pitch deck (PDF)](docs/BoloNagrik_Pitch_Deck.pdf) ·
+[Architecture](#system-architecture) · [Pitch deck (PDF)](docs/pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf) ·
 [Security](docs/SECURITY.md) · [Testing](docs/TESTING.md)
 
 ## Run BoloNagrik on the web

@@ -1,5 +1,8 @@
 # Pitch deck content
 
+> The submission deck is now [pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf](pitch-deck/BoloNagrik_Final_Pitch_Deck.pdf).
+> This page describes the earlier nine-slide deck, kept as a fallback.
+
 The PDF is [BoloNagrik_Pitch_Deck.pdf](BoloNagrik_Pitch_Deck.pdf). Its editable source is
 [pitch-deck.html](pitch-deck.html); rebuild it with `npm run pitch:pdf`. Screenshots are taken with
 `scripts/capture-deck-screens.mjs`. The HTML is the single source of the slide text; this page is an
