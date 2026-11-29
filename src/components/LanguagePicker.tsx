@@ -43,11 +43,14 @@ export function LanguageButton({ disabled }: { disabled?: boolean }) {
       accessibilityLabel={`${t('language')}: ${nativeName(language)}`}
       accessibilityState={{ disabled }}
       disabled={disabled}
-      android_ripple={{ color: colors.ripple }}
       onPress={() => router.push('/language')}
-      style={[styles.button, disabled && styles.disabled]}>
-      <Icon name="language" size={20} color={colors.ink} />
-      <Txt variant="label">{nativeName(language)}</Txt>
+      style={({ pressed }) => [styles.button, (disabled || pressed) && styles.disabled]}>
+      <View style={styles.pill}>
+        <Icon name="language" size={size.iconSmall - space.xs} color={colors.ink} />
+        <Txt variant="small" weight="semibold">
+          {nativeName(language)}
+        </Txt>
+      </View>
     </Pressable>
   );
 }
@@ -60,7 +63,7 @@ export function LanguageList() {
   const { language, setLanguage, t } = usePreferences();
   return (
     <View style={styles.all}>
-      <View accessibilityRole="radiogroup" accessibilityLabel={t('language')}>
+      <View style={styles.choices} accessibilityRole="radiogroup" accessibilityLabel={t('language')}>
         {AVAILABLE_LANGUAGES.map((item) => {
           const selected = item.code === language;
           return (
@@ -73,16 +76,18 @@ export function LanguageList() {
               android_ripple={{ color: colors.ripple }}
               onPress={() => isAvailable(item.code) && setLanguage(item.code)}
               style={[styles.row, selected && styles.selected]}>
-              <View style={styles.fill}>
-                <Txt variant="heading" accessibilityRole="text">
-                  {item.nativeName}
-                </Txt>
-                <Txt variant="small" color={colors.textMuted}>
-                  {item.englishName}
-                </Txt>
+              <View style={styles.names}>
+                <Txt variant="label">{item.nativeName}</Txt>
+                {item.nativeName === item.englishName ? null : (
+                  <Txt variant="small" color={selected ? colors.ink : colors.textMuted}>
+                    {item.englishName}
+                  </Txt>
+                )}
               </View>
               <View style={styles.mark}>
-                {selected ? <Icon name="checkCircle" color={colors.ink} /> : null}
+                {selected ? (
+                  <Icon name="checkCircle" size={size.iconSmall} color={colors.ink} />
+                ) : null}
               </View>
             </Pressable>
           );
@@ -90,15 +95,17 @@ export function LanguageList() {
       </View>
 
       <View>
-        <Txt variant="label">{t('plannedLanguages')}</Txt>
-        <Txt variant="small" color={colors.textMuted}>
+        <Txt variant="small" weight="semibold">
+          {t('plannedLanguages')}
+        </Txt>
+        <Txt variant="caption" color={colors.textMuted}>
           {t('plannedNote')}
         </Txt>
         <View style={styles.planned} testID="planned-languages">
           {PLANNED_LANGUAGES.map((item) => (
             <View key={item.code} style={styles.plannedItem}>
               {/* Right-to-left names still line up with their English names. */}
-              <Txt color={colors.textMuted} style={styles.plannedName}>
+              <Txt variant="small" style={styles.plannedName}>
                 {item.nativeName}
               </Txt>
               <Txt variant="caption" color={colors.textMuted}>
@@ -113,33 +120,36 @@ export function LanguageList() {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   all: { gap: space.xl },
-  button: {
-    minHeight: size.touch,
-    minWidth: size.touch,
+  button: { minHeight: size.touch, minWidth: size.touch, justifyContent: 'center' },
+  pill: {
+    minHeight: size.pill,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
     paddingHorizontal: space.md,
-    borderWidth: size.outline,
-    borderColor: colors.ink,
+    paddingVertical: space.xs,
+    borderWidth: size.hairline,
+    borderColor: colors.divider,
     borderRadius: radius.full,
   },
   disabled: { opacity: 0.4 },
+  choices: { gap: space.sm },
   row: {
-    minHeight: size.button + space.lg,
+    minHeight: size.touch + space.sm,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
-    paddingHorizontal: space.md,
+    paddingHorizontal: space.lg,
     paddingVertical: space.sm,
-    borderBottomWidth: size.hairline,
-    borderBottomColor: colors.divider,
+    borderRadius: radius.control,
+    borderWidth: size.strong,
+    borderColor: colors.divider,
   },
-  selected: { backgroundColor: colors.selected, borderRadius: radius.control },
-  mark: { width: size.icon },
+  selected: { borderColor: colors.ink, backgroundColor: colors.surface },
+  names: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: space.md },
+  mark: { width: size.iconSmall },
   planned: { flexDirection: 'row', flexWrap: 'wrap', paddingTop: space.sm },
-  plannedItem: { width: '50%', paddingVertical: space.sm, paddingRight: space.sm },
+  plannedItem: { width: '50%', paddingVertical: space.xs, paddingRight: space.sm },
   plannedName: { textAlign: 'left' },
 });

@@ -1,4 +1,5 @@
 /** Domain types and constants shared by the app and the server. */
+import type { Attachment } from './attachment.ts';
 
 export const CATEGORIES = ['roads', 'garbage', 'streetlights', 'water', 'drainage', 'other'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -91,6 +92,8 @@ export interface Complaint extends Omit<ComplaintInput, 'clientRequestId' | 'evi
   status: TicketStatus;
   department: string | null;
   hasEvidence: boolean;
+  /** Photos saved on a phone. The web server keeps its single photo behind its own address. */
+  photos?: Attachment[];
 }
 
 export interface ComplaintPage {

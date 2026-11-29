@@ -1,0 +1,57 @@
+# Development set for the complaint rules: errors here may be studied and fixed.
+# Includes the examples the project owner gave. AI-written; not from real citizens.
+# id	expected (a+b = both problems)	severity	must_not	text
+bn-d01	drainage	medium	-	রাস্তায় জল জমে আছে।
+bn-d02	drainage	medium	-	ড্রেনের জল উপচে পড়ছে।
+bn-d03	water	medium	-	তিন দিন ধরে জল আসছে না।
+bn-d04	streetlights	medium	-	রাস্তার লাইট জ্বলছে না।
+bn-d05	roads	medium	-	রাস্তাটা ভেঙে গেছে, হাঁটা যায় না।
+bn-d06	roads	medium	-	স্টেশন রোডে বড় বড় গর্ত হয়েছে।
+bn-d07	garbage	medium	-	পাঁচ দিন ধরে জঞ্জাল পরিষ্কার হয়নি।
+bn-d08	water	medium	-	কলের লাইনে লিক হয়ে জল পড়ছে।
+bn-d09	water	medium	-	বাড়িতে পানি আসছে না।
+bn-d10	streetlights	medium	-	লাইট পোস্টের বাল্ব কেটে গেছে।
+bn-d11	drainage	medium	-	নালা আটকে গেছে।
+bn-d12	other	medium	streetlights	রাস্তার লাইট এখন ঠিক জ্বলছে।
+bn-d13	other	medium	water	জল ঠিকমতো আসছে, কোনো অসুবিধা নেই।
+bn-d14	drainage	medium	roads	রাস্তা ভালো আছে কিন্তু জল জমে থাকে।
+bn-d15	other	medium	-	পাড়ায় কাল থেকে বিদ্যুৎ নেই।
+bn-d16	other	high	-	ইলেকট্রিকের তার ছিঁড়ে রাস্তায় পড়ে আছে, শক লাগতে পারে।
+bn-d17	drainage	high	-	ম্যানহোলের ঢাকনা নেই, যে কেউ পড়ে যেতে পারে।
+bn-d18	roads+garbage	medium	-	রাস্তায় গর্ত আর চারদিকে আবর্জনা।
+hi-d01	drainage	medium	-	सड़क पर पानी जमा हुआ है।
+hi-d02	drainage	medium	-	नाली का पानी बाहर आ रहा है।
+hi-d03	water	medium	-	तीन दिनों से पानी नहीं आ रहा है।
+hi-d04	streetlights	medium	-	सड़क की लाइट काम नहीं कर रही है।
+hi-d05	roads	medium	-	सड़क पूरी टूट गई है, चलना मुश्किल है।
+hi-d06	roads	medium	-	स्टेशन रोड पर बड़े बड़े गड्ढे हो गए हैं।
+hi-d07	garbage	medium	-	पाँच दिन से सफ़ाई नहीं हुई, कचरा पड़ा है।
+hi-d08	water	medium	-	नल की लाइन लीक हो रही है और पानी बह रहा है।
+hi-d09	water	medium	-	घर में पानी की सप्लाई बंद है।
+hi-d10	streetlights	medium	-	खंभे का बल्ब फ्यूज़ हो गया है।
+hi-d11	drainage	medium	-	नाला जाम हो गया है।
+hi-d12	other	medium	streetlights	सड़क की लाइट अब ठीक जल रही है।
+hi-d13	other	medium	water	पानी ठीक से आ रहा है, कोई परेशानी नहीं।
+hi-d14	drainage	medium	roads	सड़क अच्छी है पर पानी भर जाता है।
+hi-d15	other	medium	-	मोहल्ले में कल से बिजली नहीं है।
+hi-d16	other	high	-	बिजली का तार टूट कर सड़क पर पड़ा है, करंट लग सकता है।
+hi-d17	drainage	high	-	मैनहोल का ढक्कन नहीं है, कोई भी गिर सकता है।
+hi-d18	roads+garbage	medium	-	सड़क पर गड्ढे हैं और चारों तरफ़ कचरा है।
+en-d01	drainage	medium	-	The road is completely waterlogged.
+en-d02	drainage	medium	-	The drainage system is overflowing.
+en-d03	water	medium	-	We haven't received water for three days.
+en-d04	streetlights	medium	-	The streetlight has stopped working.
+en-d05	roads	medium	-	The road is badly damaged and hard to walk on.
+en-d06	roads	medium	-	Huge potholes have formed on Station Road.
+en-d07	garbage	medium	-	Garbage has not been cleared for five days.
+en-d08	water	medium	-	The tap line is leaking and water is flowing out.
+en-d09	water	medium	-	Water supply to our house has stopped.
+en-d10	streetlights	medium	-	The bulb on the lamp post has fused.
+en-d11	drainage	medium	-	The drain is clogged.
+en-d12	other	medium	streetlights	The street light is working now.
+en-d13	other	medium	water	Water is coming properly, there is no problem.
+en-d14	drainage	medium	roads	The road is good but water logging happens.
+en-d15	other	medium	-	There is no power in our area since yesterday.
+en-d16	other	high	-	An electric wire has snapped and is lying on the road, someone may get a shock.
+en-d17	drainage	high	-	The manhole has no cover, anyone can fall in.
+en-d18	roads+garbage	medium	-	There are potholes on the road and garbage all around.

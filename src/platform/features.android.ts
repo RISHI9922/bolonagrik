@@ -1,11 +1,14 @@
-/** The Android app: saves on the phone only; no GPS yet, no saved audio, no browser. */
-import { Linking } from 'react-native';
+/** The Android app: saves on the phone only; GPS and photos stay there; no saved audio, no browser. */
+import { Linking, Platform } from 'react-native';
 
 import type { COPY as BrowserCopy, features as browserFeatures } from './features';
 
 export const features: typeof browserFeatures = {
-  gps: false,
+  gps: true,
+  autoLocate: true,
   openSettings: () => void Linking.openSettings(),
+  // The extra exists from Android 13; older phones are not offered the switch.
+  speechHints: Number(Platform.Version) >= 33,
 };
 
 export const COPY: typeof BrowserCopy = {

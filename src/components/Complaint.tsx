@@ -1,7 +1,7 @@
 /** How a saved complaint is presented, and the labels shared by several screens. */
 import { StyleSheet, View } from 'react-native';
 
-import type { Category, Complaint, ComplaintLocation, InputMethod, Severity } from '@shared/complaint';
+import type { Category, Complaint, ComplaintLocation, InputMethod } from '@shared/complaint';
 
 import type { StringKey } from '@/i18n/strings';
 import { COPY } from '@/platform/features';
@@ -48,21 +48,8 @@ export function StatusBadge({ status }: { status: Complaint['status'] }) {
   return (
     <View style={styles.badge} testID={`status-${status}`}>
       <View style={styles.dot} />
-      <Txt variant="label">{t(COPY.status)}</Txt>
-    </View>
-  );
-}
-
-export function SeverityText({ severity }: { severity: Severity }) {
-  const { t } = usePreferences();
-  const high = severity === 'high';
-  return (
-    <View>
-      <Txt variant="caption" color={colors.textMuted}>
-        {t('severity')}
-      </Txt>
-      <Txt weight={high ? 'bold' : 'regular'}>
-        {t(severity)}
+      <Txt variant="caption" weight="semibold" style={styles.badgeText}>
+        {t(COPY.status)}
       </Txt>
     </View>
   );
@@ -71,20 +58,21 @@ export function SeverityText({ severity }: { severity: Severity }) {
 const styles = StyleSheet.create({
   badge: {
     alignSelf: 'flex-start',
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
     paddingHorizontal: space.sm,
     paddingVertical: space.xs,
-    borderRadius: radius.full,
-    borderWidth: size.outline,
-    borderStyle: 'dashed',
-    borderColor: colors.ink,
+    borderRadius: radius.small,
+    backgroundColor: colors.surface,
   },
+  badgeText: { flexShrink: 1 },
   dot: {
     width: space.sm,
     height: space.sm,
     borderRadius: radius.full,
-    backgroundColor: colors.ink,
+    borderWidth: size.strong,
+    borderColor: colors.ink,
   },
 });

@@ -1,6 +1,6 @@
-/** Content structure: sections, rows, notices and full-screen states. */
+/** Content structure: cards, sections, rows, notices and full-screen states. */
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { colors, radius, size, space } from '@/theme/tokens';
 
@@ -9,12 +9,12 @@ import { Icon } from './Icon';
 import type { IconName } from './Icon';
 import { Txt } from './Txt';
 
-/** Tones differ by fill, line style and weight, never by colour. */
+/** Tones differ by icon, fill, edge and weight, never by colour. */
 const TONES = {
-  info: { icon: 'info', box: 'info' },
-  success: { icon: 'checkCircle', box: 'success' },
-  warning: { icon: 'warning', box: 'warning' },
-  error: { icon: 'warning', box: 'error' },
+  info: 'info',
+  success: 'checkCircle',
+  warning: 'warning',
+  error: 'warning',
 } as const;
 
 export function Notice({
@@ -26,17 +26,37 @@ export function Notice({
   children: string;
   testID?: string;
 }) {
-  const { icon, box } = TONES[tone];
   return (
     <View
       testID={testID}
       role={tone === 'error' ? 'alert' : undefined}
       accessibilityLiveRegion={tone === 'error' ? 'polite' : undefined}
-      style={[styles.notice, styles[box]]}>
-      <Icon name={icon} size={20} color={colors.ink} />
+      style={[styles.notice, styles[tone]]}>
+      <Icon name={TONES[tone]} size={size.iconSmall} color={colors.ink} />
       <Txt variant="small" weight={tone === 'error' ? 'semibold' : 'regular'} style={styles.fill}>
         {children}
       </Txt>
+    </View>
+  );
+}
+
+/** A quiet line of background information, such as the demonstration notice. */
+export function Note({ children, testID }: { children: string; testID?: string }) {
+  return (
+    <View testID={testID} style={styles.note}>
+      <Icon name="info" size={size.iconSmall} color={colors.textMuted} />
+      <Txt variant="small" color={colors.textMuted} style={styles.fill}>
+        {children}
+      </Txt>
+    </View>
+  );
+}
+
+/** One bordered group of related content. */
+export function Card({ children, testID }: { children: ReactNode; testID?: string }) {
+  return (
+    <View testID={testID} style={styles.card}>
+      {children}
     </View>
   );
 }
@@ -61,7 +81,11 @@ export function Section({
           <Txt variant="heading" style={styles.fill}>
             {title}
           </Txt>
-          {action ? <Button variant="text" {...action} /> : null}
+          {action ? (
+            <View style={styles.sectionAction}>
+              <Button variant="text" {...action} />
+            </View>
+          ) : null}
         </View>
       ) : null}
       {children}
@@ -80,6 +104,19 @@ export function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Short details side by side, wrapping onto new lines as needed. */
+export function DetailGrid({ items }: { items: { label: string; value: string }[] }) {
+  return (
+    <View style={styles.grid}>
+      {items.map((item) => (
+        <View key={item.label} style={styles.cell}>
+          <Detail {...item} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /** A tappable row: icon, title, optional detail and a chevron. */
 export function ListRow({
   icon,
@@ -87,24 +124,21 @@ export function ListRow({
   detail,
   onPress,
   testID,
-  expanded,
 }: {
   icon: IconName;
   title: string;
   detail?: string;
   onPress: () => void;
   testID?: string;
-  expanded?: boolean;
 }) {
   return (
     <Pressable
       testID={testID}
       accessibilityRole="button"
-      aria-expanded={expanded}
       android_ripple={{ color: colors.ripple }}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-      <Icon name={icon} color={colors.ink} />
+      <Icon name={icon} size={size.iconSmall} color={colors.ink} />
       <View style={styles.fill}>
         <Txt weight="semibold">{title}</Txt>
         {detail ? (
@@ -113,7 +147,51 @@ export function ListRow({
           </Txt>
         ) : null}
       </View>
-      <Icon name="next" color={colors.textMuted} />
+      <Icon name="next" size={size.iconSmall} color={colors.textMuted} />
+    </Pressable>
+  );
+}
+
+/** An on/off setting. The whole row is the switch, so there is one large target. */
+export function ToggleRow({
+  icon,
+  title,
+  detail,
+  value,
+  onToggle,
+  testID,
+}: {
+  icon: IconName;
+  title: string;
+  detail: string;
+  value: boolean;
+  onToggle: () => void;
+  testID?: string;
+}) {
+  return (
+    <Pressable
+      testID={testID}
+      role="switch"
+      aria-checked={value}
+      android_ripple={{ color: colors.ripple }}
+      onPress={onToggle}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+      <Icon name={icon} size={size.iconSmall} color={colors.ink} />
+      <View style={styles.fill}>
+        <Txt weight="semibold">{title}</Txt>
+        <Txt variant="small" color={colors.textMuted}>
+          {detail}
+        </Txt>
+      </View>
+      {/* Drawn only: the row receives the touch and tells the screen reader the state. */}
+      <View pointerEvents="none" aria-hidden importantForAccessibility="no-hide-descendants">
+        <Switch
+          value={value}
+          trackColor={{ false: colors.controlBorder, true: colors.ink }}
+          thumbColor={colors.onInk}
+          focusable={false}
+        />
+      </View>
     </Pressable>
   );
 }
@@ -142,7 +220,7 @@ export function StateView({
       accessibilityLiveRegion="polite"
       style={styles.state}>
       {busy ? <ActivityIndicator size="large" color={colors.ink} /> : null}
-      {icon && !busy ? <Icon name={icon} size={40} color={color} /> : null}
+      {icon && !busy ? <Icon name={icon} size={size.iconLarge} color={color} /> : null}
       <Txt center color={color}>
         {message}
       </Txt>
@@ -156,23 +234,32 @@ const styles = StyleSheet.create({
   notice: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: space.md,
+    gap: space.sm,
     padding: space.md,
     borderRadius: radius.control,
-    borderColor: colors.ink,
+    borderWidth: size.hairline,
   },
-  info: { backgroundColor: colors.surface },
-  success: { borderWidth: size.outline },
-  warning: { borderWidth: size.outline, borderStyle: 'dashed' },
-  error: { borderWidth: size.strong },
-  section: {
+  info: { backgroundColor: colors.surface, borderColor: colors.surface },
+  success: { borderColor: colors.divider },
+  warning: { borderColor: colors.controlBorder },
+  error: { borderColor: colors.ink, borderWidth: size.strong },
+  note: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
+  card: {
     gap: space.md,
-    paddingTop: space.lg,
+    padding: space.lg,
+    borderRadius: radius.control,
+    borderWidth: size.hairline,
+    borderColor: colors.divider,
   },
+  section: { gap: space.md, paddingTop: space.lg },
   ruled: { borderTopWidth: size.hairline, borderTopColor: colors.divider },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  // The action's touch area may reach past the line of the heading without moving it.
+  sectionAction: { marginVertical: -space.md, marginRight: -space.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: space.lg, rowGap: space.md },
+  cell: { flexGrow: 1, flexBasis: size.tile - space.xl },
   row: {
-    minHeight: size.button + space.sm,
+    minHeight: size.touch + space.sm,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,

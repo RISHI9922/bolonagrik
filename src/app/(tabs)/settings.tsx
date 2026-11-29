@@ -3,14 +3,14 @@ import { router } from 'expo-router';
 import { nativeName } from '@shared/languages';
 
 import { Screen } from '@/components/Screen';
-import { ListRow, Section } from '@/components/Surface';
+import { ListRow, Section, ToggleRow } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { COPY, features } from '@/platform/features';
 import { usePreferences } from '@/state/preferences';
 import { colors } from '@/theme/tokens';
 
 export default function SettingsScreen() {
-  const { language, t } = usePreferences();
+  const { language, speechHints, toggleSpeechHints, t } = usePreferences();
   return (
     <Screen tab title={t('tabSettings')}>
       <ListRow
@@ -25,9 +25,20 @@ export default function SettingsScreen() {
         <Txt variant="small" color={colors.textMuted}>
           {t('speechSettingNote')}
         </Txt>
+        {features.speechHints ? (
+          <ToggleRow
+            testID="settings-speech-hints"
+            icon="mic"
+            title={t('hintsSetting')}
+            detail={`${t(speechHints ? 'on' : 'off')} · ${t('hintsNote')}`}
+            value={speechHints}
+            onToggle={toggleSpeechHints}
+          />
+        ) : null}
       </Section>
       <Section title={t('privacy')}>
         <Txt variant="small">{t(COPY.micNotice)}</Txt>
+        {features.autoLocate ? <Txt variant="small">{t('privacyPhotosLocation')}</Txt> : null}
         {features.openSettings ? (
           <ListRow icon="settings" title={t('openSettings')} onPress={features.openSettings} />
         ) : null}

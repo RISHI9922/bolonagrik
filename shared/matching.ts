@@ -13,6 +13,11 @@ import {
   NEGATORS_AFTER,
   NEGATORS_BEFORE,
   NEGATION_TAIL_WORDS,
+  JOINING_WORDS,
+  RESOLVED_BLOCKERS,
+  RESOLVED_PHRASES,
+  RULED_OUT_AFTER,
+  RULED_OUT_BEFORE,
   SERVICE_WORDS,
   UNRESOLVED_WORDS,
 } from './lexicon.ts';
@@ -133,6 +138,43 @@ export function isAllClear(clauses: string[][], span: Span): boolean {
   while (clearCopulas.has(clause[index] ?? '')) index += 1;
   if (!clearWords.has(clause[index] ?? '')) return false;
   return clause.slice(index + 1).every((word) => clearEndings.has(word));
+}
+
+const joining = wordSet(JOINING_WORDS);
+
+/** The words of the same statement as `span`: its clause, cut at "and" and the like. */
+function statement(clause: string[], span: Span): { from: number; to: number } {
+  let from = span.start;
+  while (from > 0 && !joining.has(clause[from - 1]!)) from -= 1;
+  let to = span.end;
+  while (to < clause.length - 1 && !joining.has(clause[to + 1]!)) to += 1;
+  return { from, to };
+}
+
+/** How far after a mention its "working" or "dealt with" words may begin. */
+const RESOLVED_REACH = 4;
+
+/** "the drain has been cleared", "স্ট্রিট লাইট কাজ করছে": reported as working or dealt with. */
+export function isResolved(clauses: string[][], span: Span): boolean {
+  const clause = clauses[span.clause]!;
+  const { from, to } = statement(clause, span);
+  const part = [clause.slice(from, to + 1)];
+  if (RESOLVED_BLOCKERS.some((term) => findTerm(part, term).length > 0)) return false;
+  return RESOLVED_PHRASES.some((phrase) =>
+    findTerm(part, phrase).some((found) => {
+      const start = found.start + from;
+      return start >= span.start && start <= span.end + RESOLVED_REACH;
+    }),
+  );
+}
+
+/** "not the drain", "नाली की नहीं", "নর্দমার নয়": named only to be ruled out. */
+export function isRuledOut(clauses: string[][], span: Span): boolean {
+  const clause = clauses[span.clause]!;
+  const before = clause.slice(Math.max(0, span.start - 2), span.start).join(' ');
+  if (RULED_OUT_BEFORE.some((phrase) => before === normalise(phrase))) return true;
+  const after = clause.slice(span.end + 1).join(' ');
+  return RULED_OUT_AFTER.some((phrase) => after === normalise(phrase));
 }
 
 export const overlaps = (a: Span, b: Span) =>

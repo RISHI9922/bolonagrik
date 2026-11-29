@@ -1,0 +1,51 @@
+# Development set for the same failures: errors here may be studied and fixed.
+# Includes the owner's examples and the failure found on 29 November.
+# id	group	expected (+ = all of these)	must_not	details kind=words (; separated)	text
+en-e01	fine	other	streetlights	-	The streetlight is working fine.
+en-e02	fine	other	streetlights	-	The streetlight is working.
+en-e03	fine	other	water	-	The water is coming normally now.
+en-e04	fine	other	drainage	-	The blocked drain has been cleared.
+en-e05	fine	other	roads	-	The road has been fixed properly.
+en-e06	fine	other	garbage	-	The garbage has been removed, thank you.
+en-e07	absent	other	water	-	No leakage here.
+en-e08	absent	garbage	drainage	-	It is not the drain, it is the garbage.
+en-e09	control	streetlights	-	-	The streetlight is not working.
+en-e10	control	drainage	-	-	The drain has not been cleared.
+en-e11	control	roads	-	-	The road is not fine, it has potholes.
+en-e12	multi	roads+water	-	-	There are potholes and the pipe is leaking.
+en-e13	multi	drainage+water	-	-	The drain is blocked and there is no water for 2 days.
+en-e14	details	water	-	house=house number 15	House number 15 has no water.
+en-e15	details	roads	-	ward=ward no. 3;duration=for a month	The road in ward no. 3 is broken for a month.
+en-e16	details	garbage	-	duration=for three days;quantity=two bins	The two bins are full of garbage for three days.
+hi-e01	fine	other	streetlights	-	स्ट्रीट लाइट ठीक से काम कर रही है।
+hi-e02	fine	other	streetlights	-	स्ट्रीट लाइट जल रही है।
+hi-e03	fine	other	water	-	पानी अब सामान्य रूप से आ रहा है।
+hi-e04	fine	other	drainage	-	जाम नाली साफ़ कर दी गई है।
+hi-e05	fine	other	roads	-	सड़क अच्छे से बन गई है।
+hi-e06	fine	other	garbage	-	कचरा हटा दिया गया है, धन्यवाद।
+hi-e07	absent	other	water	-	यहाँ कोई रिसाव नहीं।
+hi-e08	absent	garbage	drainage	-	नाली की नहीं, कचरे की दिक्कत है।
+hi-e09	control	streetlights	-	-	स्ट्रीट लाइट काम नहीं कर रही।
+hi-e10	control	drainage	-	-	नाली साफ़ नहीं हुई।
+hi-e11	control	roads	-	-	सड़क ठीक नहीं है, गड्ढे हैं।
+hi-e12	multi	roads+water	-	-	गड्ढे हैं और पाइप लीक हो रहा है।
+hi-e13	multi	drainage+water	-	-	नाली जाम है और 2 दिन से पानी नहीं है।
+hi-e14	details	water	-	house=घर नंबर 15	घर नंबर 15 में पानी नहीं है।
+hi-e15	details	roads	-	ward=वार्ड नं. 3;duration=एक महीने से	वार्ड नं. 3 की सड़क एक महीने से टूटी है।
+hi-e16	details	garbage	-	duration=तीन दिन से;quantity=दो कूड़ेदान	दो कूड़ेदान तीन दिन से कचरे से भरे हैं।
+bn-e01	fine	other	streetlights	-	রাস্তার আলো ঠিকঠাক জ্বলছে।
+bn-e02	fine	other	streetlights	-	রাস্তার আলো জ্বলছে।
+bn-e03	fine	other	water	-	জল এখন স্বাভাবিকভাবে আসছে।
+bn-e04	fine	other	drainage	-	আটকে থাকা নর্দমা পরিষ্কার করা হয়েছে।
+bn-e05	fine	other	roads	-	রাস্তাটা সুন্দর করে সারানো হয়েছে।
+bn-e06	fine	other	garbage	-	আবর্জনা সরানো হয়েছে, ধন্যবাদ।
+bn-e07	absent	other	water	-	এখানে কোনো লিক নেই।
+bn-e08	absent	garbage	drainage	-	সমস্যা নর্দমার নয়, আবর্জনার।
+bn-e09	control	streetlights	-	-	রাস্তার আলো কাজ করছে না।
+bn-e10	control	drainage	-	-	নর্দমা পরিষ্কার হয়নি।
+bn-e11	control	roads	-	-	রাস্তা ঠিক নেই, গর্ত আছে।
+bn-e12	multi	roads+water	-	-	গর্ত আছে আর পাইপ লিক করছে।
+bn-e13	multi	drainage+water	-	-	ড্রেন বন্ধ আর ২ দিন ধরে জল নেই।
+bn-e14	details	water	-	house=১৫ নম্বর বাড়ি	১৫ নম্বর বাড়িতে জল নেই।
+bn-e15	details	roads	-	ward=৩ নং ওয়ার্ড;duration=এক মাস	৩ নং ওয়ার্ডের রাস্তা এক মাস ধরে ভাঙা।
+bn-e16	details	garbage	-	duration=তিন দিন;quantity=দুটো ডাস্টবিন	দুটো ডাস্টবিন তিন দিন ধরে আবর্জনায় ভর্তি।

@@ -96,6 +96,9 @@ describe('android speech session', () => {
     await t.session.start();
     t.say('pothole', false);
     t.session.stop();
+    // Words are still unfinished, so the longer limit applies.
+    t.wait(3000);
+    assert.equal(t.state().status, 'finishing');
     t.wait(3000);
     assert.equal(t.state().status, 'done');
     assert.equal(t.state().result!.transcript, 'pothole');

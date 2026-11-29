@@ -14,7 +14,7 @@ import { StateView } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { COPY } from '@/platform/features';
 import { usePreferences } from '@/state/preferences';
-import { colors, size, space } from '@/theme/tokens';
+import { colors, radius, size, space } from '@/theme/tokens';
 
 function ComplaintRow({ complaint }: { complaint: Complaint }) {
   const { language, t } = usePreferences();
@@ -30,7 +30,9 @@ function ComplaintRow({ complaint }: { complaint: Complaint }) {
         })
       }
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-      <Icon name={complaint.category} color={colors.ink} />
+      <View style={styles.tile}>
+        <Icon name={complaint.category} size={size.iconSmall} color={colors.ink} />
+      </View>
       <View style={styles.body}>
         <Txt weight="semibold">{t(complaint.category)}</Txt>
         <Txt variant="small" numberOfLines={2}>
@@ -45,7 +47,7 @@ function ComplaintRow({ complaint }: { complaint: Complaint }) {
         </Txt>
         <StatusBadge status={complaint.status} />
       </View>
-      <Icon name="next" color={colors.textMuted} />
+      <Icon name="next" size={size.iconSmall} color={colors.textMuted} />
     </Pressable>
   );
 }
@@ -136,6 +138,14 @@ const styles = StyleSheet.create({
     paddingVertical: space.md,
     borderBottomWidth: size.hairline,
     borderBottomColor: colors.divider,
+  },
+  tile: {
+    width: size.pill,
+    height: size.pill,
+    borderRadius: radius.small,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   body: { flex: 1, gap: space.xs },
   pressed: { backgroundColor: colors.surface },

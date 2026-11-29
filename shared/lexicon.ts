@@ -67,6 +67,9 @@ export const CATEGORY_TERMS: Record<Exclude<Category, 'other'>, WeightedTerms> =
         'स्ट्रीट लाइट', 'स्ट्रीट लाइटें', 'स्ट्रीट लाइटों', 'स्ट्रीटलाइट', 'स्ट्रीटलाइटें',
         'बत्ती बंद', 'खंभे की लाइट',
         'রাস্তার আলো', 'রাস্তার বাতি', 'স্ট্রিট লাইট', 'ল্যাম্প পোস্ট', 'বাতি জ্বলছে না',
+        'রাস্তার লাইট', 'রাস্তার বাল্ব', 'লাইট পোস্ট',
+        'सड़क की लाइट', 'सड़क की बत्ती', 'रास्ते की लाइट', 'लाइट पोस्ट', 'खंभे का बल्ब', 'खंभे की बत्ती',
+        'road light', 'road lights', 'light post', 'light pole', 'pole light',
       ],
     },
     {
@@ -80,7 +83,7 @@ export const CATEGORY_TERMS: Record<Exclude<Category, 'other'>, WeightedTerms> =
       weight: 3,
       problem: true,
       terms: [
-        'water leak', 'water leaks', 'water leakage', 'leaking pipe', 'leaking pipes',
+        'water leak', 'water leaks', 'water leakage', 'leaking pipe', 'leaking pipes', 'পাইপ লিক', 'পাইপ ফুটো',
         'pipe leak', 'pipe leaks', 'pipe burst', 'burst pipe', 'burst pipes', 'paani leak',
         'jol porche', 'पाइप लीक', 'पाइप फट', 'पाइप फटा', 'पाइप फटी', 'पाइप टूटा',
         'জল পড়ছে', 'পাইপ ফেটে', 'পাইপ ফেটেছে', 'পাইপ ফাটা',
@@ -115,7 +118,7 @@ export const CATEGORY_TERMS: Record<Exclude<Category, 'other'>, WeightedTerms> =
         'drain', 'drains', 'drainage', 'sewer', 'sewers', 'sewage', 'gutter', 'gutters',
         'manhole', 'manholes', 'naali', 'nali', 'naala', 'nala', 'nardama',
         'नाली', 'नालियाँ', 'नालियां', 'नालियों', 'नाला', 'नाले', 'नालों', 'सीवर', 'गटर',
-        'मैनहोल', 'নর্দমা', 'ড্রেন', 'ম্যানহোল',
+        'मैनहोल', 'নর্দমা', 'নালা', 'ড্রেন', 'ম্যানহোল',
       ],
     },
     {
@@ -134,6 +137,20 @@ export const HIGH_SEVERITY_TERMS = [
   'खतरा', 'खतरे', 'खतरनाक', 'दुर्घटना', 'दुर्घटनाएं', 'हादसा', 'हादसे', 'चोट', 'चोटें', 'करंट',
   'आग', 'खुला मैनहोल',
   'বিপদ', 'বিপজ্জনক', 'বিপদজনক', 'দুর্ঘটনা', 'আহত', 'শক', 'আগুন', 'খোলা ম্যানহোল',
+  // An uncovered manhole, and warnings that someone can be hurt.
+  'manhole has no cover', 'manhole cover is missing', 'manhole without a cover', 'can fall',
+  'may fall', 'get a shock', 'मैनहोल का ढक्कन नहीं', 'मैनहोल पर ढक्कन नहीं', 'गिर सकता', 'गिर सकती',
+  'गिर सकते', 'करंट लग', 'ম্যানহোলের ঢাকনা নেই', 'পড়ে যেতে পারে', 'শক লাগতে',
+];
+
+/**
+ * Electricity faults other than street lighting have no category of their own. A passing mention
+ * of a road or of water must not claim such a report.
+ */
+export const ELECTRICITY_TERMS = [
+  'electric wire', 'electric wires', 'electricity', 'power cut', 'no power', 'transformer',
+  'bijli', 'बिजली का तार', 'बिजली के तार', 'बिजली नहीं', 'ट्रांसफार्मर', 'ট্রান্সফর্মার',
+  'বিদ্যুৎ', 'বিদ্যুতের তার', 'ইলেকট্রিকের তার', 'কারেন্টের তার', 'কারেন্ট নেই',
 ];
 
 /** "fire station" is a place, not a fire. */
@@ -196,13 +213,60 @@ export const UNRESOLVED_WORDS = [
 
 /** "the road is fine": such a mention is not a complaint about the road. */
 export const ALL_CLEAR_WORDS = [
-  'fine', 'ok', 'okay', 'good', 'working', 'clean', 'normal', 'ठीक', 'सही', 'theek', 'thik',
-  'ঠিক', 'ভালো',
+  'fine', 'ok', 'okay', 'good', 'working', 'clean', 'normal', 'properly', 'ठीक', 'सही', 'theek',
+  'thik', 'ঠিক', 'ঠিকমতো', 'ভালো',
 ];
-export const ALL_CLEAR_COPULAS = ['is', 'are', 'looks', 'seems', 'बिल्कुल', 'বেশ'];
+export const ALL_CLEAR_COPULAS = [
+  'is', 'are', 'looks', 'seems', 'coming', 'अब', 'बिल्कुल', 'এখন', 'বেশ',
+];
 export const ALL_CLEAR_ENDINGS = [
   'here', 'now', 'today', 'है', 'हैं', 'hai', 'hain', 'আছে', 'এখানে',
+  // "ठीक से आ रहा है", "ঠিক জ্বলছে": working as it should.
+  'से', 'आ', 'रहा', 'रही', 'जल', 'আসছে', 'জ্বলছে',
 ];
+
+/* --- Resolved or working -------------------------------------------------- */
+
+/** Saying that something works or has been dealt with: not a complaint about it. */
+export const RESOLVED_PHRASES = [
+  'has been fixed', 'have been fixed', 'is fixed', 'was fixed', 'been repaired', 'was repaired',
+  'is repaired', 'been cleared', 'was cleared', 'been cleaned', 'was cleaned', 'been removed',
+  'was removed', 'been restored', 'is restored', 'been filled', 'collected on time',
+  'is working', 'are working', 'working fine', 'working well', 'working properly', 'working now',
+  'working nicely', 'working normally', 'works fine', 'works well', 'works properly',
+  'coming normally', 'coming properly',
+  'काम कर रही', 'काम कर रहा', 'काम कर रहे', 'साफ कर दी', 'साफ कर दिया', 'साफ हो गई',
+  'साफ हो गया', 'हटा दिया', 'हटा दी', 'भर दिए', 'भर दिया गया', 'अच्छे से बन', 'चालू हो गई',
+  'चालू हो गया', 'ठीक हो गया', 'ठीक हो गई', 'ठीक कर दिया', 'ठीक कर दी', 'सामान्य रूप से आ',
+  'ठीक से आ', 'ठीक से जल', 'अच्छी तरह जल', 'सही चल', 'समय पर उठाया', 'जल रही है', 'जल रहे हैं',
+  'পরিষ্কার করা হয়েছে', 'সরানো হয়েছে', 'সারানো হয়েছে', 'ভরাট করা হয়েছে', 'মেরামত করা হয়েছে',
+  'চালু হয়েছে', 'ঠিক হয়ে গেছে', 'কাজ করছে', 'ঠিকঠাক জ্বলছে', 'ভালোভাবে জ্বলছে', 'আলো জ্বলছে',
+  'স্বাভাবিকভাবে আসছে', 'ঠিকমতো আসছে', 'ঠিকঠাক চলছে', 'তোলা হচ্ছে',
+];
+
+/** With any of these in the same part of the sentence, it is still a complaint or a request. */
+export const RESOLVED_BLOCKERS = [
+  'not', 'no', 'never', 'nothing', 'still', 'please', 'should', 'need', 'needs', 'must', 'when',
+  'if', 'until', 'nahi', 'nahin', 'only', 'sometimes', 'rarely', 'during the day', 'all day',
+  'सिर्फ', 'कभी', 'दिन में', 'जाए', 'जाएं', 'जाये', 'दें', 'दीजिए', 'হোক', 'যাক', 'শুধু', 'মাঝে মাঝে', 'দিনের বেলা', 'সারাদিন',
+  'नहीं', 'नही', 'कृपया', 'चाहिए', 'करो', 'करें', 'कीजिए', 'कब', 'अब भी', 'अभी भी', 'तक',
+  'না', 'নেই', 'নাই', 'হয়নি', 'করেনি', 'আসেনি', 'করুন', 'দয়া', 'কবে', 'এখনো', 'এখনও', 'যদি',
+];
+
+/** The problem has come back: nothing in the report counts as dealt with. */
+export const RELAPSE_WORDS = [
+  'again', 'dobara', 'phir', 'दोबारा', 'दुबारा', 'फिर', 'বারবার', 'আবার', 'ফের',
+];
+
+/** A new statement may begin here even without punctuation. */
+export const JOINING_WORDS = ['and', 'so', 'और', 'আর', 'এবং'];
+
+/**
+ * "it is not the drain, it is the garbage": the first thing named is ruled out. English words come
+ * before the term; Hindi and Bengali words end the clause after it.
+ */
+export const RULED_OUT_BEFORE = ['not the', 'not about', 'not a'];
+export const RULED_OUT_AFTER = ['की नहीं', 'का नहीं', 'की बात नहीं', 'নয়'];
 
 /* --- Landmarks ------------------------------------------------------------ */
 

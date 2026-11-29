@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import type { PressableProps } from 'react-native';
 
 import { colors, radius, size, space } from '@/theme/tokens';
@@ -12,8 +13,16 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   variant?: 'primary' | 'secondary' | 'text';
   icon?: IconName;
   busy?: boolean;
-  /** Share a row equally with sibling buttons. */
-  grow?: boolean;
+  /** Share a `ButtonRow` equally with sibling buttons; longer labels need more width each. */
+  grow?: boolean | 'medium' | 'wide';
+}
+
+/**
+ * Buttons side by side with equal widths while each still has room for its label
+ * at the current text size, and stacked at full width when it does not.
+ */
+export function ButtonRow({ children }: { children: ReactNode }) {
+  return <View style={styles.row}>{children}</View>;
 }
 
 export function Button({
@@ -25,11 +34,15 @@ export function Button({
   grow,
   ...props
 }: ButtonProps) {
+  const { fontScale } = useWindowDimensions();
   const inactive = Boolean(disabled || busy);
-  const foreground = variant === 'primary' ? colors.onInk : colors.ink;
+  const foreground =
+    disabled && !busy ? colors.textMuted : variant === 'primary' ? colors.onInk : colors.ink;
+  const width = grow === 'wide' ? size.pairWide : grow === 'medium' ? size.pairMedium : size.pair;
+  const basis = width * Math.min(fontScale, 2);
   return (
     // The wrapper clips the Android ripple to the rounded corners.
-    <View style={[styles.clip, grow && styles.grow]}>
+    <View style={[styles.clip, grow ? [styles.shared, { flexBasis: basis }] : null]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled: inactive, busy }}
@@ -39,11 +52,12 @@ export function Button({
         style={({ pressed }) => [
           styles.base,
           styles[variant],
+          grow ? styles.fill : null,
           pressed && styles.pressed,
-          inactive && styles.inactive,
+          disabled && !busy && (variant === 'text' ? null : styles.disabled),
         ]}>
-        {busy ? <ActivityIndicator color={foreground} /> : null}
-        {icon && !busy ? <Icon name={icon} size={20} color={foreground} /> : null}
+        {busy ? <ActivityIndicator size="small" color={foreground} /> : null}
+        {icon && !busy ? <Icon name={icon} size={size.iconSmall} color={foreground} /> : null}
         <Txt variant="label" color={foreground} center style={styles.label}>
           {label}
         </Txt>
@@ -53,8 +67,12 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  clip: { borderRadius: radius.control, overflow: 'hidden' },
-  grow: { flex: 1 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch', gap: space.sm },
+  // Never wider than its row, however large the text; the label wraps instead.
+  clip: { maxWidth: '100%', borderRadius: radius.control, overflow: 'hidden' },
+  shared: { flexGrow: 1 },
+  // Buttons that share a row are as tall as the tallest of them.
+  fill: { flexGrow: 1 },
   base: {
     minHeight: size.button,
     minWidth: size.touch,
@@ -62,15 +80,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: space.sm,
-    paddingHorizontal: space.lg,
+    paddingHorizontal: space.md,
     paddingVertical: space.sm,
     borderRadius: radius.control,
-    borderWidth: size.outline,
+    borderWidth: size.hairline,
   },
   primary: { backgroundColor: colors.ink, borderColor: colors.ink },
-  secondary: { backgroundColor: colors.background, borderColor: colors.ink },
-  text: { minHeight: size.touch, borderColor: 'transparent', paddingHorizontal: space.sm },
+  secondary: { backgroundColor: colors.background, borderColor: colors.divider },
+  text: { borderColor: 'transparent', paddingHorizontal: space.sm },
   label: { flexShrink: 1 },
-  pressed: { opacity: 0.8 },
-  inactive: { opacity: 0.4 },
+  pressed: { opacity: 0.75 },
+  disabled: { backgroundColor: colors.surface, borderColor: colors.divider },
 });

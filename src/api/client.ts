@@ -1,4 +1,5 @@
 /** The only module that talks to the server. Screens never call fetch directly. */
+import type { Attachment } from '@shared/attachment';
 import type { Complaint, ComplaintInput, ComplaintPage } from '@shared/complaint';
 
 import { ApiError } from '@/api/api-error';
@@ -54,7 +55,8 @@ async function json<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   /** Safe to retry: the same clientRequestId never creates a second ticket. */
-  submit: (input: ComplaintInput) =>
+  /** The second argument is for photos kept on a phone; the web form sends its photo inside the input. */
+  submit: (input: ComplaintInput, _photos?: Attachment[]) =>
     json<Complaint>('/complaints', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

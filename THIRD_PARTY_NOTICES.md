@@ -23,4 +23,5 @@ licence, and the built app includes parts of them.
 Full licence texts are inside each package in `node_modules` after installation (`LICENSE`, and
 `LICENSE_FONT` for fonts). This list covers the main components, not every transitive dependency.
 
-The app icon and splash images in `assets/images/` come from the Expo template.
+The Android icon, splash image and logo in `assets/images/` were drawn for this project. The web
+favicon comes from the Expo template.

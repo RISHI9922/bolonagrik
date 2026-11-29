@@ -23,12 +23,16 @@ interface Preferences {
   /** False until the citizen has passed the first-launch language choice. */
   welcomed: boolean;
   finishWelcome: () => void;
+  /** Test setting: ask the phone's recogniser to favour civic words. */
+  speechHints: boolean;
+  toggleSpeechHints: () => void;
   t: Translate;
 }
 
 const PreferencesContext = createContext<Preferences | null>(null);
 const LANGUAGE_KEY = 'bolonagrik.language';
 const WELCOMED_KEY = 'bolonagrik.welcomed';
+const HINTS_KEY = 'bolonagrik.speechHints';
 
 function storedLanguage(): Language {
   const saved = storage.persistent.get(LANGUAGE_KEY) ?? '';
@@ -43,6 +47,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     storage.persistent.set(LANGUAGE_KEY, language);
     if (typeof document !== 'undefined') document.documentElement.lang = language;
   }, [language]);
+
+  // Off unless switched on: hints change what a recogniser hears.
+  const [speechHints, setSpeechHints] = useState(() => storage.persistent.get(HINTS_KEY) === '1');
+  const toggleSpeechHints = useCallback(() => {
+    setSpeechHints((on) => {
+      storage.persistent.set(HINTS_KEY, on ? '0' : '1');
+      return !on;
+    });
+  }, []);
 
   const finishWelcome = useCallback(() => {
     storage.persistent.set(WELCOMED_KEY, '1');
@@ -62,9 +75,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       speechLocale: SPEECH_LOCALES[language],
       welcomed,
       finishWelcome,
+      speechHints,
+      toggleSpeechHints,
       t,
     }),
-    [language, welcomed, finishWelcome, t],
+    [language, welcomed, finishWelcome, speechHints, toggleSpeechHints, t],
   );
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
 }

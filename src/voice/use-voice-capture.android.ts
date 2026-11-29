@@ -54,13 +54,13 @@ export function useVoiceCapture(): VoiceCapture {
     status.current = state.status;
   }, [state.status]);
 
-  const start = useCallback((locale: SpeechLocale) => {
+  const start = useCallback((locale: SpeechLocale, hints?: string[]) => {
     session.current?.cancel();
     setState(INITIAL_CAPTURE);
     reportSupport(locale);
     session.current = createAndroidSession(
       engine,
-      { locale, continuous: CONTINUOUS },
+      { locale, continuous: CONTINUOUS, hints },
       (changes) => setState((previous) => ({ ...previous, ...changes })),
     );
     void session.current.start();

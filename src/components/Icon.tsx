@@ -1,4 +1,5 @@
 import { SymbolView } from 'expo-symbols';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import { colors, size as sizes } from '@/theme/tokens';
 
@@ -11,6 +12,8 @@ const ICONS = {
   checkCircle: { ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' },
   next: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
   location: { ios: 'location.fill', android: 'my_location', web: 'my_location' },
+  camera: { ios: 'camera.fill', android: 'photo_camera', web: 'photo_camera' },
+  gallery: { ios: 'photo.on.rectangle', android: 'photo_library', web: 'photo_library' },
   language: { ios: 'globe', android: 'translate', web: 'translate' },
   keyboard: { ios: 'keyboard', android: 'keyboard', web: 'keyboard' },
   sample: { ios: 'text.quote', android: 'description', web: 'description' },
@@ -39,5 +42,16 @@ export function Icon({
   size?: number;
   color?: string;
 }) {
-  return <SymbolView name={ICONS[name]} size={size} tintColor={color} />;
+  const { fontScale } = useWindowDimensions();
+  // On Android an icon is a character in a font, which the system text size would
+  // enlarge beyond its box and cut off. Icons are drawn at their set size.
+  const glyph = Platform.OS === 'android' ? size / fontScale : size;
+  return (
+    <SymbolView
+      name={ICONS[name]}
+      size={glyph}
+      tintColor={color}
+      style={{ width: size, height: size }}
+    />
+  );
 }

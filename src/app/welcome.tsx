@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AVAILABLE_LANGUAGES } from '@shared/languages';
 
+import { Brand } from '@/components/Brand';
 import { Button } from '@/components/Button';
 import { LanguageList } from '@/components/LanguagePicker';
 import { Screen } from '@/components/Screen';
@@ -11,7 +12,7 @@ import { Txt } from '@/components/Txt';
 import { STRINGS } from '@/i18n/strings';
 import type { Language } from '@shared/complaint';
 import { usePreferences } from '@/state/preferences';
-import { colors, space } from '@/theme/tokens';
+import { colors, size, space } from '@/theme/tokens';
 
 export default function WelcomeScreen() {
   const { language, finishWelcome, t } = usePreferences();
@@ -23,16 +24,17 @@ export default function WelcomeScreen() {
 
   return (
     <Screen footer={<Button testID="welcome-continue" label={t('continue')} onPress={proceed} />}>
-      <View style={styles.heading}>
-        <Txt variant="caption" color={colors.textMuted}>
-          BoloNagrik · बोलो नागरिक
+      <View style={styles.brand}>
+        <Brand height={size.logoLarge} />
+        <Txt variant="small" color={colors.textMuted}>
+          बोलो नागरिक
         </Txt>
-        {/* Asked in every available language, since none has been chosen yet. */}
-        {AVAILABLE_LANGUAGES.map((item) => (
-          <Txt
-            key={item.code}
-            variant={item.code === language ? 'title' : 'body'}
-            color={item.code === language ? colors.ink : colors.textMuted}>
+      </View>
+      {/* Asked in every available language, since none has been chosen yet. */}
+      <View style={styles.heading}>
+        <Txt variant="title">{STRINGS[language].chooseLanguage}</Txt>
+        {AVAILABLE_LANGUAGES.filter((item) => item.code !== language).map((item) => (
+          <Txt key={item.code} variant="small" color={colors.textMuted}>
             {STRINGS[item.code as Language].chooseLanguage}
           </Txt>
         ))}
@@ -42,4 +44,7 @@ export default function WelcomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({ heading: { gap: space.xs } });
+const styles = StyleSheet.create({
+  brand: { gap: space.sm, paddingTop: space.sm },
+  heading: { gap: space.xs },
+});

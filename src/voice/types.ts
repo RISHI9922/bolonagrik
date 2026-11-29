@@ -34,7 +34,8 @@ export interface VoiceCapture extends CaptureState {
   recognitionSupported: boolean;
   /** False where audio capture is skipped to leave the microphone to recognition. */
   keepsAudio: boolean;
-  start: (locale: SpeechLocale) => void;
+  /** `hints` are words to favour, where the platform's recogniser accepts them. */
+  start: (locale: SpeechLocale, hints?: string[]) => void;
   stop: () => void;
   cancel: () => void;
 }

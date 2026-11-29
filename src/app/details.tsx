@@ -1,5 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { CATEGORIES, LIMITS, SEVERITIES } from '@shared/complaint';
 
@@ -7,11 +8,11 @@ import { Button } from '@/components/Button';
 import { DEPARTMENT_LABELS } from '@/components/Complaint';
 import { Field, OptionList, Segmented } from '@/components/Form';
 import { Screen } from '@/components/Screen';
-import { Detail, Notice } from '@/components/Surface';
+import { Detail, Note } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { useDraft } from '@/state/draft';
 import { usePreferences } from '@/state/preferences';
-import { colors } from '@/theme/tokens';
+import { colors, space } from '@/theme/tokens';
 
 export default function DetailsScreen() {
   const { t } = usePreferences();
@@ -42,7 +43,7 @@ export default function DetailsScreen() {
       step={2}
       title={t('detailsTitle')}
       footer={<Button testID="confirm-details" label={t('continue')} onPress={proceed} />}>
-      <Notice>{t('suggestionNote')}</Notice>
+      <Note>{t('suggestionNote')}</Note>
 
       <OptionList
         label={t('category')}
@@ -50,22 +51,26 @@ export default function DetailsScreen() {
         value={draft.category}
         onChange={(category) => update({ category })}
       />
-      <Txt testID="category-reason" variant="small" color={colors.textMuted}>
-        {categoryReason}
-      </Txt>
-      <Detail label={t('department')} value={t(DEPARTMENT_LABELS[draft.category])} />
-
-      <Segmented
-        label={t('severity')}
-        options={SEVERITIES.map((value) => ({ value, label: t(value) }))}
-        value={draft.severity}
-        onChange={(severity) => update({ severity })}
-      />
-      {suggestion.severityMatches.length ? (
-        <Txt variant="small" color={colors.textMuted}>
-          {because(suggestion.severityMatches)}
+      <View style={styles.about}>
+        <Txt testID="category-reason" variant="small" color={colors.textMuted}>
+          {categoryReason}
         </Txt>
-      ) : null}
+        <Detail label={t('department')} value={t(DEPARTMENT_LABELS[draft.category])} />
+      </View>
+
+      <View style={styles.about}>
+        <Segmented
+          label={t('severity')}
+          options={SEVERITIES.map((value) => ({ value, label: t(value) }))}
+          value={draft.severity}
+          onChange={(severity) => update({ severity })}
+        />
+        {suggestion.severityMatches.length ? (
+          <Txt variant="small" color={colors.textMuted}>
+            {because(suggestion.severityMatches)}
+          </Txt>
+        ) : null}
+      </View>
 
       <Field
         testID="landmark-input"
@@ -89,3 +94,5 @@ export default function DetailsScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ about: { gap: space.sm } });

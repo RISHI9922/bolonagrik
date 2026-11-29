@@ -14,7 +14,7 @@ export function errorMessage(error: unknown, t: Translate): string {
     case 409:
       return t('errAlready', { id: (error as ApiError).details?.ticketId ?? '' });
     case 422:
-      return t('errInvalid');
+      return t((error as ApiError).details?.photos ? 'photoSubmitMissing' : 'errInvalid');
     case 429:
       return t('errRate');
     default:

@@ -273,7 +273,7 @@ describe('voice reporting', () => {
   it('does not open the microphone when the recording page is loaded directly', async () => {
     const { page, context } = await open('words');
     await page.goto(`${app.url}/record`);
-    await text(page, 'Not recording', { exact: true }).waitFor();
+    await text(page, 'The microphone stays off until you tap it.').waitFor();
     await page.waitForTimeout(500);
     assert.equal(await page.evaluate(() => window.__starts ?? 0), 0);
     await context.close();

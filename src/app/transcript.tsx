@@ -7,6 +7,7 @@ import { nativeName } from '@shared/languages';
 import { AudioPlayer } from '@/components/AudioPlayer';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Form';
+import { PlaceSuggestions } from '@/components/PlaceSuggestions';
 import { Screen } from '@/components/Screen';
 import { Detail, Notice, Section } from '@/components/Surface';
 import { useDraft } from '@/state/draft';
@@ -22,6 +23,14 @@ export default function TranscriptScreen() {
   const typed = draft.inputMethod === 'typed';
   const tooShort = draft.transcript.trim().length < LIMITS.transcriptMin;
   const locale = draft.recognitionLocale?.slice(0, 2);
+
+  const change = (transcript: string) =>
+    update({
+      transcript,
+      transcriptConfirmed: false,
+      detailsConfirmed: false,
+      locationConfirmed: false,
+    });
 
   function proceed() {
     setAttempted(true);
@@ -64,15 +73,11 @@ export default function TranscriptScreen() {
         autoFocus={typed}
         maxLength={LIMITS.transcriptMax}
         value={draft.transcript}
-        onChangeText={(transcript) =>
-          update({
-            transcript,
-            transcriptConfirmed: false,
-            detailsConfirmed: false,
-            locationConfirmed: false,
-          })
-        }
+        onChangeText={change}
       />
+      {draft.inputMethod === 'speech' ? (
+        <PlaceSuggestions transcript={draft.transcript} onChange={change} />
+      ) : null}
 
       {draft.audioUrl ? (
         <Section title={t('yourRecording')}>

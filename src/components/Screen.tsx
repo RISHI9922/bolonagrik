@@ -17,6 +17,7 @@ import type { RefreshControlProps } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useIsOffline } from '@/platform/connectivity';
+import { useKeyboardHeight } from '@/platform/keyboard';
 import { usePreferences } from '@/state/preferences';
 import { colors, layout, radius, size, space } from '@/theme/tokens';
 
@@ -64,9 +65,18 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const { width, height, fontScale } = useWindowDimensions();
   const gutter = { paddingHorizontal: layout.gutter(width) };
-  // A fixed footer would crowd out the content on short screens or with large text.
-  const pinned = height >= layout.compactHeight && fontScale < 1.5;
+  // A fixed footer would crowd out the content while the keyboard is open, on a short
+  // screen or with large text; the actions then scroll with the page.
+  const keyboard = useKeyboardHeight();
+  const pinned = !keyboard && height >= layout.pinHeight && fontScale <= layout.pinFontScale;
   const bottom = tab ? space.none : insets.bottom;
+  // With large text the step number moves above the title, where it has room.
+  const stepInBar = fontScale <= layout.pinFontScale;
+  const stepLabel = step ? (
+    <Txt variant="small" color={colors.textMuted}>
+      {t('step', { n: step })}
+    </Txt>
+  ) : null;
 
   const actions = footer ? <View style={styles.actions}>{footer}</View> : null;
 
@@ -74,7 +84,8 @@ export function Screen({
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       {/* Android draws edge to edge, so the window does not resize for the keyboard. */}
       <KeyboardAvoidingView style={styles.fill} behavior="padding">
-        {back || language ? (
+        {/* One compact bar: back, where you are in the report, and the language. */}
+        {back || step || language ? (
           <View style={[styles.column, styles.appBar, gutter]}>
             {back ? (
               <Pressable
@@ -87,7 +98,7 @@ export function Screen({
                 <Icon name="back" />
               </Pressable>
             ) : null}
-            <View style={styles.fill} />
+            <View style={styles.fill}>{stepInBar ? stepLabel : null}</View>
             {language ? <LanguageButton disabled={language === 'disabled'} /> : null}
           </View>
         ) : null}
@@ -100,7 +111,7 @@ export function Screen({
             </View>
           </View>
         ) : null}
-        {header ? <View style={[styles.column, gutter]}>{header}</View> : null}
+        {header ? <View style={[styles.column, styles.header, gutter]}>{header}</View> : null}
         <ScrollView
           style={styles.fill}
           keyboardShouldPersistTaps="handled"
@@ -108,8 +119,8 @@ export function Screen({
           contentContainerStyle={[
             styles.column,
             styles.content,
+            !step && !header && styles.contentTop,
             gutter,
-            { paddingBottom: space.xl + (footer && pinned ? space.none : bottom) },
           ]}>
           {offline ? (
             <View accessibilityLiveRegion="polite" role="status">
@@ -120,11 +131,7 @@ export function Screen({
           ) : null}
           {title ? (
             <View>
-              {step ? (
-                <Txt variant="caption" color={colors.textMuted}>
-                  {t('step', { n: step })}
-                </Txt>
-              ) : null}
+              {stepInBar ? null : stepLabel}
               <Txt variant="title">{title}</Txt>
             </View>
           ) : null}
@@ -135,7 +142,10 @@ export function Screen({
           <View style={[styles.footer, { paddingBottom: space.md + bottom }]}>
             <View style={[styles.column, gutter]}>{actions}</View>
           </View>
-        ) : null}
+        ) : (
+          // Keeps scrolled content from showing through the system navigation bar.
+          <View style={{ height: keyboard ? space.none : bottom }} />
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -145,25 +155,40 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   fill: { flex: 1 },
   column: { width: '100%', maxWidth: layout.maxWidth, alignSelf: 'center' },
-  appBar: { minHeight: size.appBar, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  appBar: {
+    minHeight: size.appBar,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    paddingVertical: space.xs,
+  },
   // Pulled out so that the arrow itself lines up with the gutter.
   back: {
     width: size.touch,
     height: size.touch,
     marginLeft: -(size.touch - size.icon) / 2,
+    marginRight: -space.xs,
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  progress: { flexDirection: 'row', gap: space.xs },
-  segment: { flex: 1, height: space.xs, borderRadius: radius.full, backgroundColor: colors.divider },
+  // The space below keeps scrolled text from touching the bar.
+  progress: { flexDirection: 'row', gap: space.xs, marginBottom: space.sm },
+  header: { paddingBottom: space.sm },
+  segment: {
+    flex: 1,
+    height: size.progress,
+    borderRadius: radius.full,
+    backgroundColor: colors.divider,
+  },
   segmentDone: { backgroundColor: colors.ink },
-  content: { flexGrow: 1, gap: space.lg, paddingTop: space.lg },
+  content: { flexGrow: 1, gap: space.lg, paddingTop: space.sm, paddingBottom: space.xl },
   footer: {
     paddingTop: space.md,
     borderTopWidth: size.hairline,
     borderTopColor: colors.divider,
     backgroundColor: colors.background,
   },
+  contentTop: { paddingTop: space.lg },
   actions: { gap: space.sm },
 });

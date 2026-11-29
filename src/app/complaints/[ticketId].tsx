@@ -10,14 +10,15 @@ import { useLoad } from '@/api/use-load';
 import {
   DEPARTMENT_LABELS,
   INPUT_LABELS,
-  SeverityText,
   StatusBadge,
   formatCoordinates,
   formatTime,
 } from '@/components/Complaint';
+import { SavedPhoto } from '@/components/PhotoEvidence';
 import { Screen } from '@/components/Screen';
-import { Detail, Notice, Section, StateView } from '@/components/Surface';
+import { Card, Detail, DetailGrid, Notice, Section, StateView } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
+import { COPY } from '@/platform/features';
 import { usePreferences } from '@/state/preferences';
 import { radius } from '@/theme/tokens';
 
@@ -74,15 +75,21 @@ export default function ComplaintScreen() {
 
   return (
     <Screen back language title={t(complaint.category)}>
-      <Txt testID="detail-ticket-id" variant="heading" selectable accessibilityRole="text">
-        {complaint.ticketId}
-      </Txt>
-      <StatusBadge status={complaint.status} />
-      <Notice tone="warning">{t('successNote')}</Notice>
+      <Card>
+        <Txt testID="detail-ticket-id" variant="label" selectable accessibilityRole="text">
+          {complaint.ticketId}
+        </Txt>
+        <StatusBadge status={complaint.status} />
+      </Card>
+      <Notice tone="warning">{t(COPY.successNote)}</Notice>
       <Section>
         <Detail label={t('submittedAt')} value={formatTime(complaint.createdAt, language)} />
-        <SeverityText severity={complaint.severity} />
-        <Detail label={t('department')} value={t(DEPARTMENT_LABELS[complaint.category])} />
+        <DetailGrid
+          items={[
+            { label: t('severity'), value: t(complaint.severity) },
+            { label: t('department'), value: t(DEPARTMENT_LABELS[complaint.category]) },
+          ]}
+        />
       </Section>
       <Section title={t('description')}>
         <Txt selectable>{complaint.description}</Txt>
@@ -93,10 +100,14 @@ export default function ComplaintScreen() {
             value={nativeName(complaint.recognitionLocale.slice(0, 2))}
           />
         ) : null}
-        {complaint.originalTranscript ? (
+        {/* Earlier wordings are shown only where they differ from what is above. */}
+        {complaint.originalTranscript &&
+        complaint.originalTranscript !== complaint.confirmedTranscript ? (
           <Detail label={t('originalComplaint')} value={complaint.originalTranscript} />
         ) : null}
-        <Detail label={t('confirmedText')} value={complaint.confirmedTranscript} />
+        {complaint.confirmedTranscript !== complaint.description ? (
+          <Detail label={t('confirmedText')} value={complaint.confirmedTranscript} />
+        ) : null}
       </Section>
       <Section title={t('location')}>
         {location.addressText ? <Detail label={t('address')} value={location.addressText} /> : null}
@@ -108,7 +119,16 @@ export default function ComplaintScreen() {
           />
         ) : null}
       </Section>
-      {complaint.hasEvidence ? <Evidence ticketId={complaint.ticketId} /> : null}
+      {complaint.photos?.length ? (
+        // Saved on this phone: shown straight from the app's private folder.
+        <Section title={t('photoEvidence')}>
+          {complaint.photos.map((photo, index) => (
+            <SavedPhoto key={photo.id} photo={photo} number={index + 1} />
+          ))}
+        </Section>
+      ) : complaint.hasEvidence ? (
+        <Evidence ticketId={complaint.ticketId} />
+      ) : null}
     </Screen>
   );
 }

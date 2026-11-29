@@ -7,16 +7,21 @@ import { CATEGORIES, DEPARTMENTS, LIMITS } from './complaint.ts';
 import type { Category, Severity } from './complaint.ts';
 import {
   CATEGORY_TERMS,
+  CLAUSE_BREAK_WORDS,
+  ELECTRICITY_TERMS,
   HAZARD_EXCEPTIONS,
   HIGH_SEVERITY_TERMS,
   LANDMARK_POSTPOSITIONS,
   LANDMARK_STOPWORDS,
   LOW_SEVERITY_TERMS,
+  RELAPSE_WORDS,
 } from './lexicon.ts';
 import {
   findTerm,
   isAllClear,
   isNegated,
+  isResolved,
+  isRuledOut,
   joinedByOr,
   normalise,
   overlaps,
@@ -67,10 +72,24 @@ function findAll(clauses: string[][]): Match[] {
 }
 
 /**
+ * "repaired but broken again", "working but it keeps going off": the words after "again", or after
+ * a "but" that names nothing of its own, point back to the thing said to be fine.
+ */
+function returns(transcript: string): boolean {
+  const words = normalise(transcript).match(/[\p{L}\p{M}\p{N}\u200c\u200d]+/gu) ?? [];
+  if (RELAPSE_WORDS.some((word) => findTerm([words], word).length > 0)) return true;
+  const contrast = new Set(CLAUSE_BREAK_WORDS.map(normalise));
+  const turn = words.findIndex((word) => contrast.has(word));
+  if (turn < 0) return false;
+  const rest = [words.slice(turn + 1)];
+  return !findAll(rest).some((match) => match.group !== 'high' && match.group !== 'low');
+}
+
+/**
  * Keeps only mentions that report something: drops hazards that are really place
  * names, problems the citizen says are absent, and things they say are fine.
  */
-function reportedMatches(clauses: string[][]): Match[] {
+function reportedMatches(clauses: string[][], transcript: string): Match[] {
   const matches = findAll(clauses);
   const places = HAZARD_EXCEPTIONS.flatMap((term) => findTerm(clauses, term));
   const problems = matches
@@ -86,8 +105,12 @@ function reportedMatches(clauses: string[][]): Match[] {
   const fine = matches
     .filter((match) => !match.problem && match.group !== 'low')
     .flatMap((match) => match.spans)
-    .filter((span) => isAllClear(clauses, span));
-  const ignored = [...absent, ...fine];
+    .filter((span) => !returns(transcript) && isAllClear(clauses, span));
+  const open = returns(transcript);
+  const settled = matches
+    .flatMap((match) => match.spans)
+    .filter((span) => (!open && isResolved(clauses, span)) || isRuledOut(clauses, span));
+  const ignored = [...absent, ...fine, ...settled];
 
   return matches
     .map((match) => ({
@@ -183,8 +206,14 @@ export function detectScript(text: string): Script {
 }
 
 export function understandComplaint(transcript: string): Suggestion {
-  const matches = reportedMatches(toClauses(transcript));
-  const category = suggestCategory(matches);
+  const matches = reportedMatches(toClauses(transcript), transcript);
+  const clauses = toClauses(transcript);
+  const electrical = ELECTRICITY_TERMS.some((term) => findTerm(clauses, term).length > 0);
+  // Only a weak word ("road", "water") besides an electricity fault: say "other".
+  const strong = matches.some((match) => match.weight >= 3);
+  const category = suggestCategory(
+    electrical && !strong ? matches.filter((match) => match.weight === 0) : matches,
+  );
   return {
     ...category,
     ...suggestSeverity(matches),

@@ -9,12 +9,12 @@ import { Button } from '@/components/Button';
 import { StatusBadge, formatTime, locationSummary } from '@/components/Complaint';
 import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
-import { Detail, Notice, Section, StateView } from '@/components/Surface';
+import { Card, Detail, Notice, Section, StateView } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { COPY } from '@/platform/features';
 import { useDraft } from '@/state/draft';
 import { usePreferences } from '@/state/preferences';
-import { colors, space } from '@/theme/tokens';
+import { colors, size, space } from '@/theme/tokens';
 
 export default function SuccessScreen() {
   const { ticketId } = useLocalSearchParams<{ ticketId: string }>();
@@ -66,20 +66,24 @@ export default function SuccessScreen() {
       {complaint.status === 'ready' ? (
         <>
           <View style={styles.heading}>
-            <Icon name="checkCircle" size={48} />
-            <Txt variant="title">{t(COPY.successTitle)}</Txt>
-          </View>
-          <View>
-            <Txt variant="caption" color={colors.textMuted}>
-              {t(COPY.reference)}
-            </Txt>
-            <Txt testID="ticket-id" variant="title" selectable accessibilityRole="text">
-              {complaint.data.ticketId}
+            <Icon name="checkCircle" size={size.iconLarge} />
+            <Txt variant="title" center>
+              {t(COPY.successTitle)}
             </Txt>
           </View>
+          <Card>
+            <View>
+              <Txt variant="caption" color={colors.textMuted}>
+                {t(COPY.reference)}
+              </Txt>
+              <Txt testID="ticket-id" variant="heading" selectable accessibilityRole="text">
+                {complaint.data.ticketId}
+              </Txt>
+            </View>
+            <StatusBadge status={complaint.data.status} />
+          </Card>
           <Notice tone="warning">{t(COPY.successNote)}</Notice>
           <Section>
-            <StatusBadge status={complaint.data.status} />
             <Detail label={t('category')} value={t(complaint.data.category)} />
             <Detail label={t('description')} value={complaint.data.description} />
             <Detail label={t('location')} value={locationSummary(complaint.data.location, t)} />
@@ -94,4 +98,4 @@ export default function SuccessScreen() {
   );
 }
 
-const styles = StyleSheet.create({ heading: { gap: space.sm, alignItems: 'flex-start' } });
+const styles = StyleSheet.create({ heading: { gap: space.sm, alignItems: 'center' } });

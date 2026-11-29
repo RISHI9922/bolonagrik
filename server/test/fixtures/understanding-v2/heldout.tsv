@@ -1,0 +1,76 @@
+# Second held-out set, for negation, "it works" statements, several problems and spoken details.
+# Written and checksummed BEFORE any change for these failures. Errors are not to be inspected.
+# AI-written (same author as the rules); not from real citizens.
+# id	group	expected (+ = all of these)	must_not	details kind=words (; separated)	text
+en-v01	fine	other	streetlights	-	The street lamps on our road are glowing properly now.
+en-v02	fine	other	water	-	Water supply has been restored and is fine.
+en-v03	fine	other	drainage	-	The drain was cleaned yesterday and it is working well.
+en-v04	fine	other	garbage	-	Garbage is being collected on time these days.
+en-v05	fine	other	roads	-	The potholes on our street have all been repaired.
+en-v06	fine	other	streetlights	-	I just want to say the new street light works nicely.
+en-v07	absent	other	water	-	There is no water leak anywhere in our lane.
+en-v08	absent	other	roads	-	We do not have any potholes here.
+en-v09	absent	drainage	garbage	-	This is not about garbage, the sewer line is choked.
+en-v10	absent	streetlights	roads	-	Nothing is wrong with the road, only the street light is off.
+en-v11	control	streetlights	-	-	The street light has not been working since last week.
+en-v12	control	water	-	-	Water is not coming properly to our flats.
+en-v13	control	drainage	-	-	The drain is not cleaned and it smells.
+en-v14	control	roads	-	-	The road repair was never done and the pothole is still there.
+en-v15	multi	garbage+water	-	-	Garbage is lying around and there is no water in the taps either.
+en-v16	multi	roads+drainage	-	-	The road is broken and the manhole next to it is open.
+en-v17	multi	streetlights+garbage	-	-	Two street lights are out and the dustbin is overflowing.
+en-v18	multi	water+drainage	-	-	The pipeline is leaking and the drain nearby is blocked.
+en-v19	details	water	-	duration=five days;house=house number 27	House number 27 has had no water for five days.
+en-v20	details	roads	-	ward=ward number 9;quantity=three potholes	There are three potholes in ward number 9.
+en-v21	details	streetlights	-	duration=since Tuesday;quantity=four street lights	Since Tuesday four street lights are not working.
+en-v22	details	garbage	-	duration=two weeks;ward=ward 14	In ward 14 the garbage has not been lifted for two weeks.
+en-v23	details	drainage	-	house=flat number 302	The drain outside flat number 302 is blocked.
+en-v24	details	water	-	duration=since yesterday morning;house=plot number 7	Plot number 7 has dirty water since yesterday morning.
+hi-v01	fine	other	streetlights	-	हमारी सड़क की स्ट्रीट लाइटें अब अच्छी तरह जल रही हैं।
+hi-v02	fine	other	water	-	पानी की सप्लाई चालू हो गई है और सब ठीक है।
+hi-v03	fine	other	drainage	-	कल नाली साफ़ कर दी गई और अब सही चल रही है।
+hi-v04	fine	other	garbage	-	आजकल कचरा समय पर उठाया जा रहा है।
+hi-v05	fine	other	roads	-	हमारी गली के सारे गड्ढे भर दिए गए हैं।
+hi-v06	fine	other	streetlights	-	बताना था कि नई स्ट्रीट लाइट बढ़िया काम कर रही है।
+hi-v07	absent	other	water	-	हमारी गली में कहीं पानी का रिसाव नहीं है।
+hi-v08	absent	other	roads	-	यहाँ कोई गड्ढा नहीं है।
+hi-v09	absent	drainage	garbage	-	बात कचरे की नहीं है, सीवर लाइन जाम है।
+hi-v10	absent	streetlights	roads	-	सड़क में कोई खराबी नहीं, बस स्ट्रीट लाइट बंद है।
+hi-v11	control	streetlights	-	-	पिछले हफ़्ते से स्ट्रीट लाइट नहीं जल रही।
+hi-v12	control	water	-	-	हमारे फ्लैट में पानी ठीक से नहीं आ रहा।
+hi-v13	control	drainage	-	-	नाली साफ़ नहीं हुई है और बदबू आती है।
+hi-v14	control	roads	-	-	सड़क की मरम्मत कभी नहीं हुई, गड्ढा अब भी है।
+hi-v15	multi	garbage+water	-	-	कचरा बिखरा पड़ा है और नल में पानी भी नहीं है।
+hi-v16	multi	roads+drainage	-	-	सड़क टूटी है और पास का मैनहोल खुला है।
+hi-v17	multi	streetlights+garbage	-	-	दो स्ट्रीट लाइट बंद हैं और कूड़ेदान भर गया है।
+hi-v18	multi	water+drainage	-	-	पाइपलाइन लीक हो रही है और पास की नाली जाम है।
+hi-v19	details	water	-	duration=पाँच दिन;house=मकान नंबर 27	मकान नंबर 27 में पाँच दिन से पानी नहीं है।
+hi-v20	details	roads	-	ward=वार्ड नंबर 9;quantity=तीन गड्ढे	वार्ड नंबर 9 में तीन गड्ढे हैं।
+hi-v21	details	streetlights	-	duration=मंगलवार से;quantity=चार स्ट्रीट लाइट	मंगलवार से चार स्ट्रीट लाइट बंद हैं।
+hi-v22	details	garbage	-	duration=दो हफ़्ते;ward=वार्ड 14	वार्ड 14 में दो हफ़्ते से कचरा नहीं उठा।
+hi-v23	details	drainage	-	house=फ्लैट नंबर 302	फ्लैट नंबर 302 के बाहर की नाली जाम है।
+hi-v24	details	water	-	duration=कल सुबह से;house=प्लॉट नंबर 7	प्लॉट नंबर 7 में कल सुबह से गंदा पानी आ रहा है।
+bn-v01	fine	other	streetlights	-	আমাদের রাস্তার বাতিগুলো এখন ভালোভাবে জ্বলছে।
+bn-v02	fine	other	water	-	জল সরবরাহ আবার চালু হয়েছে, সব ঠিক আছে।
+bn-v03	fine	other	drainage	-	কাল নর্দমা পরিষ্কার করা হয়েছে, এখন ঠিকঠাক চলছে।
+bn-v04	fine	other	garbage	-	আজকাল সময়মতো আবর্জনা তোলা হচ্ছে।
+bn-v05	fine	other	roads	-	আমাদের গলির সব গর্ত ভরাট করা হয়েছে।
+bn-v06	fine	other	streetlights	-	জানাতে চাই নতুন স্ট্রিট লাইটটা দারুণ কাজ করছে।
+bn-v07	absent	other	water	-	আমাদের গলিতে কোথাও জল লিক হচ্ছে না।
+bn-v08	absent	other	roads	-	এখানে কোনো গর্ত নেই।
+bn-v09	absent	drainage	garbage	-	ব্যাপারটা আবর্জনার নয়, নর্দমার লাইন আটকে আছে।
+bn-v10	absent	streetlights	roads	-	রাস্তায় কোনো সমস্যা নেই, শুধু রাস্তার আলো বন্ধ।
+bn-v11	control	streetlights	-	-	গত সপ্তাহ থেকে রাস্তার আলো জ্বলছে না।
+bn-v12	control	water	-	-	আমাদের ফ্ল্যাটে জল ঠিকমতো আসছে না।
+bn-v13	control	drainage	-	-	ড্রেন পরিষ্কার হয়নি আর দুর্গন্ধ বেরোচ্ছে।
+bn-v14	control	roads	-	-	রাস্তা কখনো সারানো হয়নি, গর্তটা এখনো আছে।
+bn-v15	multi	garbage+water	-	-	আবর্জনা ছড়িয়ে আছে আর কলে জলও নেই।
+bn-v16	multi	roads+drainage	-	-	রাস্তা ভাঙা আর পাশের ম্যানহোল খোলা।
+bn-v17	multi	streetlights+garbage	-	-	দুটো রাস্তার আলো বন্ধ আর ডাস্টবিন উপচে পড়ছে।
+bn-v18	multi	water+drainage	-	-	পাইপলাইন লিক করছে আর পাশের নর্দমা বন্ধ।
+bn-v19	details	water	-	duration=পাঁচ দিন;house=বাড়ি নম্বর ২৭	বাড়ি নম্বর ২৭ এ পাঁচ দিন ধরে জল নেই।
+bn-v20	details	roads	-	ward=৯ নম্বর ওয়ার্ড;quantity=তিনটে গর্ত	৯ নম্বর ওয়ার্ডে তিনটে গর্ত আছে।
+bn-v21	details	streetlights	-	duration=মঙ্গলবার থেকে;quantity=চারটে রাস্তার আলো	মঙ্গলবার থেকে চারটে রাস্তার আলো বন্ধ।
+bn-v22	details	garbage	-	duration=দুই সপ্তাহ;ward=ওয়ার্ড ১৪	ওয়ার্ড ১৪ তে দুই সপ্তাহ ধরে আবর্জনা তোলা হয়নি।
+bn-v23	details	drainage	-	house=ফ্ল্যাট নম্বর ৩০২	ফ্ল্যাট নম্বর ৩০২ এর বাইরের ড্রেন বন্ধ।
+bn-v24	details	water	-	duration=কাল সকাল থেকে;house=প্লট নম্বর ৭	প্লট নম্বর ৭ এ কাল সকাল থেকে নোংরা জল আসছে।

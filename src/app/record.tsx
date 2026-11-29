@@ -1,16 +1,19 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { civicHints } from '@shared/hints';
 import { nativeName } from '@shared/languages';
 
-import { Button } from '@/components/Button';
+import { Button, ButtonRow } from '@/components/Button';
 import { ConfirmDialog } from '@/components/Dialog';
+import { PhotoEvidence } from '@/components/PhotoEvidence';
 import { Screen, goBack } from '@/components/Screen';
-import { Notice, Section } from '@/components/Surface';
+import { Card, Notice } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { MicButton } from '@/components/Voice';
 import type { StringKey } from '@/i18n/strings';
+import { canAttach } from '@/platform/attachments';
 import { COPY, features } from '@/platform/features';
 import { useDraft } from '@/state/draft';
 import { usePreferences } from '@/state/preferences';
@@ -33,12 +36,13 @@ const RECOGNITION_ERRORS: Record<RecognitionError, StringKey> = {
   other: 'errRecognition',
 };
 
+/** One line under the microphone says what it is doing now. */
 const STATUS: Record<CaptureStatus, StringKey> = {
-  idle: 'notRecording',
+  idle: 'micIdleHint',
   requesting: 'requestingMic',
   recording: 'recording',
   finishing: 'finishing',
-  done: 'notRecording',
+  done: 'recordingStopped',
   error: 'notRecording',
 };
 
@@ -46,11 +50,12 @@ const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 export default function RecordScreen() {
-  const { language, speechLocale, t } = usePreferences();
+  const { language, speechLocale, speechHints, t } = usePreferences();
   const { draft, start: startDraft } = useDraft();
   const capture = useVoiceCapture();
   const { start, status, result, recognitionSupported } = capture;
   const [confirming, setConfirming] = useState(false);
+  const [attaching, setAttaching] = useState(false);
   const recording = status === 'recording';
   const busy = status === 'requesting' || status === 'finishing';
   const active = recording || busy;
@@ -74,11 +79,13 @@ export default function RecordScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result, recognitionSupported, startDraft]);
 
+  const listen = () => start(speechLocale, speechHints ? civicHints(speechLocale) : undefined);
+
   /** The only way the microphone opens: an explicit tap on this screen. */
   function press() {
     if (recording) capture.stop();
     else if (existing) setConfirming(true);
-    else start(speechLocale);
+    else listen();
   }
 
   /** Switches to typing without losing anything already written or heard. */
@@ -109,7 +116,7 @@ export default function RecordScreen() {
       step={1}
       title={t('recordTitle')}
       footer={
-        <View style={styles.row}>
+        <ButtonRow>
           <Button
             testID="cancel-recording"
             grow
@@ -124,12 +131,11 @@ export default function RecordScreen() {
             testID="type-instead"
             grow
             variant={unavailable ? 'primary' : 'secondary'}
-            icon="keyboard"
             label={t('typeInstead')}
             disabled={status === 'finishing'}
             onPress={typeInstead}
           />
-        </View>
+        </ButtonRow>
       }>
       {/* The microphone comes first, so it stays in view at every text size. */}
       <View style={styles.stage}>
@@ -139,47 +145,36 @@ export default function RecordScreen() {
             testID={recording ? 'stop-recording' : 'record-mic'}
             state={recording ? 'listening' : busy ? 'processing' : 'idle'}
             level={measured ? capture.levels.at(-1) : undefined}
-            disabled={busy}
+            disabled={busy || attaching}
             label={t(action)}
             onPress={press}
           />
         </View>
-        <Txt variant="label" center>
-          {t(action)}
-        </Txt>
+        {/* While starting or finishing, the line below is the only message. */}
+        {busy ? null : (
+          <Txt variant="heading" center accessibilityRole="text">
+            {t(action)}
+          </Txt>
+        )}
         <View style={styles.status} accessibilityLiveRegion="polite">
           {recording ? <View style={styles.dot} /> : null}
-          {/* Quiet until the microphone has been used, so the action reads first. */}
+          {busy ? <ActivityIndicator size="small" color={colors.ink} /> : null}
+          {status === 'done' ? <View style={styles.square} /> : null}
           <Txt
             testID="capture-status"
-            variant={status === 'idle' ? 'small' : 'heading'}
+            variant="small"
+            weight={status === 'idle' ? 'regular' : 'semibold'}
             color={status === 'idle' ? colors.textMuted : colors.ink}
-            accessibilityRole="text">
+            center
+            style={styles.statusText}>
             {t(STATUS[status])}
           </Txt>
+          {status === 'idle' ? null : (
+            <Txt testID="duration" variant="small" color={colors.textMuted}>
+              {clock(capture.elapsedSeconds)} / {clock(MAX_RECORDING_SECONDS)}
+            </Txt>
+          )}
         </View>
-        {status === 'idle' ? null : (
-          <Txt testID="duration" variant="small" color={colors.textMuted}>
-            {clock(capture.elapsedSeconds)} / {clock(MAX_RECORDING_SECONDS)}
-          </Txt>
-        )}
-        {status === 'idle' ? (
-          <Txt variant="small" center color={colors.textMuted}>
-            {t('micIdleHint')}
-          </Txt>
-        ) : null}
-      </View>
-
-      {/* Guidance makes way for the live words while the microphone is open. */}
-      <View style={styles.intro}>
-        {active ? null : (
-          <Txt color={colors.textMuted} center>
-            {t('recordHint')}
-          </Txt>
-        )}
-        <Txt testID="speech-language" variant="small" color={colors.textMuted} center>
-          {t('speechFollows', { name: nativeName(language) })}
-        </Txt>
       </View>
 
       {capture.error ? (
@@ -198,7 +193,10 @@ export default function RecordScreen() {
           ) : null}
         </View>
       ) : null}
-      {!recognitionSupported ? <Notice tone="warning">{t(COPY.noRecognition)}</Notice> : null}
+      {/* Not repeated under an error that has just said the same thing. */}
+      {!recognitionSupported && capture.error !== 'unsupported' ? (
+        <Notice tone="warning">{t(COPY.noRecognition)}</Notice>
+      ) : null}
       {capture.recognitionError ? (
         <Notice testID="recognition-error" tone="warning">
           {t(RECOGNITION_ERRORS[capture.recognitionError])}
@@ -210,13 +208,32 @@ export default function RecordScreen() {
         </Notice>
       ) : null}
 
+      {/* The words as they arrive, right under the microphone. */}
       {recognitionSupported && (active || captured) ? (
-        <Section title={t('liveTranscript')}>
+        <Card>
+          <Txt variant="small" weight="semibold">
+            {t('liveTranscript')}
+          </Txt>
           <Txt testID="live-transcript" accessibilityLiveRegion="polite">
             {captured ? `${capture.finalText} ${capture.interimText}`.trim() : t('listening')}
           </Txt>
-        </Section>
+        </Card>
       ) : null}
+
+      {/* Guidance, in one place; it makes way for the live words while listening. */}
+      <View style={styles.guide}>
+        {active ? null : (
+          <Txt variant="small" center>
+            {t('recordHint')}
+          </Txt>
+        )}
+        <Txt testID="speech-language" variant="caption" color={colors.textMuted} center>
+          {t('speechFollows', { name: nativeName(language) })}
+        </Txt>
+      </View>
+
+      {/* The camera would interrupt listening, so photos wait until the microphone is closed. */}
+      {canAttach && !active ? <PhotoEvidence onBusyChange={setAttaching} /> : null}
 
       <Txt variant="caption" color={colors.textMuted}>
         {t(COPY.micNotice)}
@@ -234,7 +251,7 @@ export default function RecordScreen() {
         }}
         onReplace={() => {
           setConfirming(false);
-          start(speechLocale);
+          listen();
         }}
       />
     </Screen>
@@ -242,15 +259,23 @@ export default function RecordScreen() {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: space.sm },
-  intro: { gap: space.xs },
-  stage: { alignItems: 'center', gap: space.sm, paddingVertical: space.sm },
-  status: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  guide: { gap: space.xs },
+  stage: { alignItems: 'center', gap: space.sm },
+  status: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.sm,
+  },
+  statusText: { flexShrink: 1 },
+  // A round dot while listening and a square once stopped, so they differ by shape.
   dot: {
-    width: space.md,
-    height: space.md,
+    width: space.sm,
+    height: space.sm,
     borderRadius: radius.full,
     backgroundColor: colors.ink,
   },
+  square: { width: space.sm, height: space.sm, backgroundColor: colors.ink },
   problem: { gap: space.sm },
 });

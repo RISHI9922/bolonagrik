@@ -1,0 +1,93 @@
+# Held-out complaint understanding set. Written and checksummed BEFORE the first measurement.
+# Errors on this set are not to be inspected or tuned against. AI-written; not from real citizens.
+# id	expected (a+b = both problems)	severity	must_not	text
+en-h01	roads	medium	-	The tar has come off our lane and it is full of craters.
+en-h02	roads	high	-	A biker fell down because of the broken road outside the bank.
+en-h03	roads	low	-	There is a small pothole next to the post office.
+en-h04	garbage	medium	-	Nobody has picked up the trash from our street since Friday.
+en-h05	garbage	medium	-	A heap of rubbish is lying beside the temple.
+en-h06	garbage	medium	-	The dustbin near the park is overflowing with waste.
+en-h07	streetlights	medium	-	Three lamp posts on this stretch have stopped working.
+en-h08	streetlights	medium	-	Our lane stays dark because the street light is fused.
+en-h09	water	medium	-	We have had no water supply for two days.
+en-h10	water	medium	-	A pipe has burst and drinking water is being wasted.
+en-h11	water	medium	-	Tap water is coming muddy and yellow.
+en-h12	drainage	medium	-	Sewage is flowing onto the road from a choked drain.
+en-h13	drainage	high	-	The manhole is open near the school gate and children can fall in.
+en-h14	drainage	medium	-	Rain water has collected and the whole street is waterlogged.
+en-h15	other	medium	-	The transformer is making noise and there is no electricity in our block.
+en-h16	other	medium	-	The park bench is broken.
+en-h17	other	high	-	A live wire is hanging from the pole and it is very dangerous.
+en-h18	other	medium	streetlights	The streetlight is working fine, there is nothing to repair.
+en-h19	drainage	medium	roads	The road is fine but the drain is blocked.
+en-h20	garbage	medium	roads	There is no pothole here, the problem is garbage dumped on the corner.
+en-h21	other	medium	roads	There is no pothole on our road any more.
+en-h22	water	medium	drainage	The drain is clean but the water pipe is leaking.
+en-h23	roads+streetlights	medium	-	The road is full of potholes and the street lights are also off.
+en-h24	garbage+drainage	medium	-	Garbage is stuck in the drain and it is overflowing.
+en-h25	water+roads	medium	-	A leaking pipeline has damaged the road surface.
+en-h26	streetlights	medium	-	The light on the pole outside house number 15 does not switch on at night.
+en-h27	roads	medium	-	Footpath slabs are broken in front of the ration shop.
+en-h28	drainage	medium	-	The gutter behind our building stinks and has not been cleaned.
+en-h29	garbage	medium	-	Kachra gaadi has not come to our colony.
+en-h30	water	medium	-	Water is not coming in the taps since morning.
+hi-h01	roads	medium	-	हमारी गली की सड़क पूरी तरह उखड़ गई है।
+hi-h02	roads	high	-	टूटी सड़क की वजह से कल एक ऑटो पलट गया और लोग घायल हो गए।
+hi-h03	roads	low	-	डाकघर के पास एक छोटा सा गड्ढा है।
+hi-h04	garbage	medium	-	शुक्रवार से कोई हमारी गली का कचरा उठाने नहीं आया।
+hi-h05	garbage	medium	-	मंदिर के बगल में कूड़े का अंबार लगा है।
+hi-h06	garbage	medium	-	पार्क के पास का कूड़ेदान भर कर बाहर गिर रहा है।
+hi-h07	streetlights	medium	-	इस रास्ते के तीन बिजली के खंभों की बत्ती नहीं जलती।
+hi-h08	streetlights	medium	-	स्ट्रीट लाइट खराब होने से गली में अंधेरा रहता है।
+hi-h09	water	medium	-	दो दिन से नल में पानी नहीं आ रहा।
+hi-h10	water	medium	-	पाइप फट गया है और पीने का पानी बह रहा है।
+hi-h11	water	medium	-	नल से गंदा और पीला पानी आ रहा है।
+hi-h12	drainage	medium	-	जाम नाली से गंदा पानी सड़क पर बह रहा है।
+hi-h13	drainage	high	-	स्कूल के गेट के पास मैनहोल खुला पड़ा है, बच्चे गिर सकते हैं।
+hi-h14	drainage	medium	-	बारिश का पानी भर गया है और पूरी गली डूबी हुई है।
+hi-h15	other	medium	-	ट्रांसफार्मर से आवाज़ आ रही है और हमारे ब्लॉक में बिजली नहीं है।
+hi-h16	other	medium	-	पार्क की बेंच टूटी हुई है।
+hi-h17	other	high	-	खंभे से करंट वाला तार लटक रहा है, बहुत खतरा है।
+hi-h18	other	medium	streetlights	स्ट्रीट लाइट ठीक है, कोई दिक्कत नहीं।
+hi-h19	drainage	medium	roads	सड़क ठीक है लेकिन नाली बंद पड़ी है।
+hi-h20	garbage	medium	roads	यहाँ गड्ढा नहीं है, दिक्कत कोने पर फेंके गए कचरे की है।
+hi-h21	other	medium	roads	हमारी सड़क पर अब कोई गड्ढा नहीं है।
+hi-h22	water	medium	drainage	नाली साफ़ है पर पानी की पाइप से रिसाव हो रहा है।
+hi-h23	roads+streetlights	medium	-	सड़क पर गड्ढे हैं और स्ट्रीट लाइट भी बंद है।
+hi-h24	garbage+drainage	medium	-	नाली में कचरा फँसा है और पानी ऊपर आ रहा है।
+hi-h25	water+roads	medium	-	पाइपलाइन के रिसाव से सड़क धँस गई है।
+hi-h26	streetlights	medium	-	मकान नंबर 15 के बाहर खंभे की बत्ती रात को नहीं जलती।
+hi-h27	roads	medium	-	राशन की दुकान के सामने फुटपाथ की टाइलें टूटी हैं।
+hi-h28	drainage	medium	-	हमारी इमारत के पीछे का गटर बदबू मार रहा है, साफ़ नहीं हुआ।
+hi-h29	garbage	medium	-	हमारी कॉलोनी में कचरे की गाड़ी नहीं आई।
+hi-h30	water	medium	-	सुबह से टंकी में पानी नहीं चढ़ा।
+bn-h01	roads	medium	-	আমাদের গলির পিচ উঠে গিয়ে রাস্তা খানাখন্দে ভরে গেছে।
+bn-h02	roads	high	-	ভাঙা রাস্তার জন্য কাল একটা টোটো উল্টে গিয়ে লোক আহত হয়েছে।
+bn-h03	roads	low	-	পোস্ট অফিসের কাছে একটা ছোট গর্ত আছে।
+bn-h04	garbage	medium	-	শুক্রবার থেকে কেউ আমাদের পাড়ার ময়লা নিতে আসেনি।
+bn-h05	garbage	medium	-	মন্দিরের পাশে আবর্জনার স্তূপ জমে আছে।
+bn-h06	garbage	medium	-	পার্কের কাছের ডাস্টবিন উপচে ময়লা বাইরে পড়ছে।
+bn-h07	streetlights	medium	-	এই রাস্তার তিনটে ল্যাম্প পোস্টের আলো জ্বলে না।
+bn-h08	streetlights	medium	-	রাস্তার বাতি খারাপ বলে গলিটা অন্ধকার থাকে।
+bn-h09	water	medium	-	দুই দিন ধরে কলে জল আসছে না।
+bn-h10	water	medium	-	পাইপ ফেটে খাওয়ার জল নষ্ট হচ্ছে।
+bn-h11	water	medium	-	কল থেকে ঘোলা হলুদ জল বেরোচ্ছে।
+bn-h12	drainage	medium	-	বন্ধ ড্রেন থেকে নোংরা জল রাস্তায় উঠে আসছে।
+bn-h13	drainage	high	-	স্কুলের গেটের কাছে ম্যানহোল খোলা, বাচ্চারা পড়ে যেতে পারে।
+bn-h14	drainage	medium	-	বৃষ্টির জল জমে পুরো গলি ডুবে আছে।
+bn-h15	other	medium	-	ট্রান্সফর্মার থেকে শব্দ হচ্ছে আর আমাদের ব্লকে কারেন্ট নেই।
+bn-h16	other	medium	-	পার্কের বেঞ্চটা ভাঙা।
+bn-h17	other	high	-	খুঁটি থেকে কারেন্টের তার ঝুলছে, খুব বিপজ্জনক।
+bn-h18	other	medium	streetlights	রাস্তার আলো ঠিক আছে, কোনো সমস্যা নেই।
+bn-h19	drainage	medium	roads	রাস্তা ঠিক আছে কিন্তু নর্দমা বন্ধ হয়ে আছে।
+bn-h20	garbage	medium	roads	এখানে গর্ত নেই, সমস্যা হল মোড়ে ফেলা আবর্জনা।
+bn-h21	other	medium	roads	আমাদের রাস্তায় এখন আর কোনো গর্ত নেই।
+bn-h22	water	medium	drainage	নর্দমা পরিষ্কার কিন্তু জলের পাইপ থেকে জল চুঁইয়ে পড়ছে।
+bn-h23	roads+streetlights	medium	-	রাস্তায় গর্ত আর রাস্তার আলোও বন্ধ।
+bn-h24	garbage+drainage	medium	-	ড্রেনে আবর্জনা আটকে জল উপচে পড়ছে।
+bn-h25	water+roads	medium	-	পাইপলাইন ফুটো হয়ে রাস্তা বসে গেছে।
+bn-h26	streetlights	medium	-	১৫ নম্বর বাড়ির বাইরের খুঁটির আলো রাতে জ্বলে না।
+bn-h27	roads	medium	-	রেশন দোকানের সামনে ফুটপাথের টালি ভাঙা।
+bn-h28	drainage	medium	-	আমাদের বাড়ির পেছনের নালা থেকে দুর্গন্ধ আসছে, পরিষ্কার হয়নি।
+bn-h29	garbage	medium	-	আমাদের পাড়ায় ময়লার গাড়ি আসেনি।
+bn-h30	water	medium	-	সকাল থেকে ট্যাঙ্কে জল ওঠেনি।

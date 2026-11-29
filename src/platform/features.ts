@@ -6,8 +6,12 @@ import type { StringKey } from '@/i18n/strings';
 
 export const features = {
   gps: true,
+  /** Reads the position when the location screen opens, if permission was already given. */
+  autoLocate: false,
   /** Opens the system settings for this app, where the platform allows it. */
   openSettings: null as (() => void) | null,
+  /** Whether the speech engine accepts words to favour. */
+  speechHints: false,
 };
 
 /** Messages whose wording depends on the platform. */

@@ -6,21 +6,22 @@ import { SPEECH_LOCALES } from '@shared/complaint';
 import { nativeName } from '@shared/languages';
 import { SAMPLES } from '@shared/samples';
 
-import { Button } from '@/components/Button';
+import { Brand } from '@/components/Brand';
+import { Button, ButtonRow } from '@/components/Button';
 import { ConfirmDialog } from '@/components/Dialog';
 import { LanguageSwitcher } from '@/components/LanguagePicker';
 import { Screen } from '@/components/Screen';
-import { ListRow, Notice } from '@/components/Surface';
+import { Card, ListRow, Note, Notice } from '@/components/Surface';
 import { Txt } from '@/components/Txt';
 import { MicButton } from '@/components/Voice';
 import { STRINGS } from '@/i18n/strings';
 import { useDraft } from '@/state/draft';
 import { usePreferences } from '@/state/preferences';
-import { colors, layout, radius, size, space } from '@/theme/tokens';
+import { colors, layout, space } from '@/theme/tokens';
 
 export default function HomeScreen() {
   const { language, welcomed, t } = usePreferences();
-  const { draft, start, clear } = useDraft();
+  const { draft, start, discard } = useDraft();
   const { width, height } = useWindowDimensions();
   const [showSamples, setShowSamples] = useState(false);
   /** An action waiting for permission to discard the unsent report. */
@@ -30,7 +31,10 @@ export default function HomeScreen() {
 
   // Landscape phones put the words and the microphone side by side.
   const wide = width > height && height < layout.compactHeight;
-  const unsent = Boolean(draft?.transcript.trim());
+  const photoCount = draft?.photos.length ?? 0;
+  const hasWords = Boolean(draft?.transcript.trim());
+  // Words or photos that have not been saved yet.
+  const unsent = hasWords || photoCount > 0;
   // The tagline is always bilingual: English plus Hindi, or the chosen language.
   const secondTagline = STRINGS[language === 'en' ? 'hi' : language].tagline;
 
@@ -59,28 +63,32 @@ export default function HomeScreen() {
       tab
       header={
         <View style={styles.header}>
-          <View style={styles.brand}>
-            <Txt variant="heading">BoloNagrik</Txt>
-            <Txt variant="caption" color={colors.textMuted}>
-              बोलो नागरिक
-            </Txt>
-          </View>
+          <Brand />
           <LanguageSwitcher />
         </View>
       }>
       {unsent ? (
-        <View style={styles.draft} testID="draft-banner">
-          <Txt variant="label">{t('draftTitle')}</Txt>
-          <Txt variant="small" color={colors.textMuted} numberOfLines={2}>
-            {draft!.transcript}
-          </Txt>
-          <View style={styles.draftActions}>
+        <Card testID="draft-banner">
+          <View>
+            <Txt variant="label">{t('draftTitle')}</Txt>
+            {hasWords ? (
+              <Txt variant="small" color={colors.textMuted} numberOfLines={2}>
+                {draft!.transcript}
+              </Txt>
+            ) : null}
+            {photoCount ? (
+              <Txt variant="small" color={colors.textMuted}>
+                {t('photoCount', { n: photoCount })}
+              </Txt>
+            ) : null}
+          </View>
+          <ButtonRow>
             <Button
               testID="draft-continue"
               grow
               variant="secondary"
               label={t('draftContinue')}
-              onPress={() => router.push('/transcript')}
+              onPress={() => router.push(hasWords ? '/transcript' : '/record')}
             />
             <Button
               testID="draft-discard"
@@ -88,13 +96,13 @@ export default function HomeScreen() {
               label={t('draftDiscard')}
               onPress={() => setPending(() => () => undefined)}
             />
-          </View>
-        </View>
+          </ButtonRow>
+        </Card>
       ) : null}
 
       <View style={[styles.hero, wide && styles.heroWide]}>
         <View style={[styles.tagline, wide && styles.half]}>
-          <Txt variant={height < layout.compactHeight + 120 ? 'title' : 'display'} center>
+          <Txt variant="title" center>
             Your Voice. Your City.
           </Txt>
           <Txt center color={colors.textMuted}>
@@ -112,39 +120,45 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      <Notice testID="demo-banner">{t('demoShort')}</Notice>
-
-      <View>
-        <ListRow
+      <ButtonRow>
+        <Button
           testID="type-instead"
+          grow="wide"
+          variant="secondary"
           icon="keyboard"
-          title={t('typeInstead')}
+          label={t('typeInstead')}
           onPress={() => guard(typeComplaint)}
         />
-        <ListRow
+        <Button
           testID="try-sample"
+          grow="wide"
+          variant="secondary"
           icon="sample"
-          title={t('trySample')}
-          expanded={showSamples}
+          label={t('trySample')}
+          aria-expanded={showSamples}
           onPress={() => setShowSamples((open) => !open)}
         />
-      </View>
+      </ButtonRow>
 
       {showSamples ? (
         <View style={styles.samples}>
           <Notice tone="warning">{t('samplesNote')}</Notice>
-          {SAMPLES.map((sample) => (
-            <ListRow
-              key={sample.id}
-              testID={`sample-${sample.id}`}
-              icon="sample"
-              title={`${nativeName(sample.language)} · ${t(sample.category)}`}
-              detail={sample.text}
-              onPress={() => guard(() => pickSample(sample))}
-            />
-          ))}
+          <View>
+            {SAMPLES.map((sample) => (
+              <ListRow
+                key={sample.id}
+                testID={`sample-${sample.id}`}
+                icon="sample"
+                title={`${nativeName(sample.language)} · ${t(sample.category)}`}
+                detail={sample.text}
+                onPress={() => guard(() => pickSample(sample))}
+              />
+            ))}
+          </View>
         </View>
       ) : null}
+
+      <Note testID="demo-banner">{t('demoShort')}</Note>
 
       <ConfirmDialog
         visible={pending !== null}
@@ -156,7 +170,7 @@ export default function HomeScreen() {
         onReplace={() => {
           const action = pending;
           setPending(null);
-          clear();
+          discard();
           action?.();
         }}
       />
@@ -166,19 +180,10 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   header: { gap: space.md, paddingTop: space.md },
-  brand: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.sm },
-  draft: {
-    gap: space.sm,
-    padding: space.md,
-    borderRadius: radius.control,
-    borderWidth: size.hairline,
-    borderColor: colors.controlBorder,
-  },
-  draftActions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  hero: { gap: space.xl, paddingVertical: space.lg },
+  hero: { gap: space.lg, paddingVertical: space.sm },
   heroWide: { flexDirection: 'row', alignItems: 'center' },
   half: { flex: 1 },
   tagline: { gap: space.xs },
   voice: { alignItems: 'center', gap: space.sm },
-  samples: { gap: space.sm },
+  samples: { gap: space.md },
 });

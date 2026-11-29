@@ -1,38 +1,75 @@
 import { Redirect, router } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { LIMITS } from '@shared/complaint';
 import type { ComplaintLocation } from '@shared/complaint';
 
 import { Button } from '@/components/Button';
-import { formatCoordinates } from '@/components/Complaint';
 import { Checkbox, Field } from '@/components/Form';
+import { LocationCard } from '@/components/LocationCard';
+import type { AddressState } from '@/components/LocationCard';
 import { Screen } from '@/components/Screen';
-import { Detail, Notice, Section } from '@/components/Surface';
-import { Txt } from '@/components/Txt';
-import type { StringKey } from '@/i18n/strings';
+import { Note } from '@/components/Surface';
 import { features } from '@/platform/features';
-import { readCurrentLocation } from '@/platform/location';
+import { describeLocation, hasLocationPermission, readCurrentLocation } from '@/platform/location';
 import type { LocationError } from '@/platform/location';
 import { useDraft } from '@/state/draft';
 import { usePreferences } from '@/state/preferences';
-import { colors } from '@/theme/tokens';
-
-const ERRORS: Record<LocationError, StringKey> = {
-  denied: 'gpsDenied',
-  unavailable: 'gpsUnavailable',
-  unsupported: 'gpsUnsupported',
-};
 
 export default function LocationScreen() {
   const { t } = usePreferences();
-  const { draft, update } = useDraft();
+  const { draft, update, setPosition } = useDraft();
   const [locating, setLocating] = useState(false);
+  const [address, setAddress] = useState<AddressState>('none');
   const [error, setError] = useState<LocationError | null>(null);
+  /** A reading that arrives after the person has moved on is ignored. */
+  const request = useRef(0);
+  const busy = useRef(false);
+
+  const locate = useCallback(async () => {
+    if (busy.current) return;
+    busy.current = true;
+    const mine = ++request.current;
+    setLocating(true);
+    setError(null);
+    setAddress('none');
+    const result = await readCurrentLocation();
+    busy.current = false;
+    if (mine !== request.current) return;
+    setLocating(false);
+    if (!result.ok) return setError(result.error);
+    // The position is shown at once; its address follows if the phone can find one.
+    setPosition(result.coordinates, null);
+    if (!features.autoLocate) return;
+    setAddress('searching');
+    const found = await describeLocation(result.coordinates);
+    if (mine !== request.current) return;
+    setAddress(found ? 'found' : 'not-found');
+    if (found) setPosition(result.coordinates, found);
+  }, [setPosition]);
+
+  const needsReading = Boolean(draft?.detailsConfirmed && !draft.location.coordinates);
+
+  // Read the position on arrival, but only where permission has already been given.
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (arrived.current || !features.autoLocate || !needsReading) return;
+    arrived.current = true;
+    void hasLocationPermission().then((granted) => {
+      if (granted) void locate();
+    });
+  }, [needsReading, locate]);
+
+  useEffect(
+    () => () => {
+      request.current += 1;
+    },
+    [],
+  );
 
   if (!draft?.detailsConfirmed) return <Redirect href="/" />;
 
-  const { location, locationConfirmed } = draft;
+  const { location, locationConfirmed, detectedAddress } = draft;
   const { coordinates } = location;
   const hasPlace = Boolean(coordinates || location.addressText.trim() || location.landmark.trim());
 
@@ -40,13 +77,12 @@ export default function LocationScreen() {
   const change = (changes: Partial<ComplaintLocation>) =>
     update({ location: { ...location, ...changes }, locationConfirmed: false });
 
-  async function locate() {
-    setLocating(true);
-    setError(null);
-    const result = await readCurrentLocation();
+  /** Stops any reading in progress, so that it cannot change a confirmed place. */
+  function settle() {
+    request.current += 1;
+    busy.current = false;
     setLocating(false);
-    if (result.ok) change({ coordinates: result.coordinates });
-    else setError(result.error);
+    setAddress('none');
   }
 
   return (
@@ -59,41 +95,37 @@ export default function LocationScreen() {
         <Button
           testID="confirm-location"
           label={t('continue')}
-          disabled={!hasPlace || !locationConfirmed || locating}
-          onPress={() => router.push('/review')}
+          disabled={!hasPlace || !locationConfirmed}
+          onPress={() => {
+            settle();
+            router.push('/review');
+          }}
         />
       }>
       {features.gps ? (
-        <>
-          <Button
-            testID="use-gps"
-            variant="secondary"
-            icon="location"
-            label={t(locating ? 'locating' : 'useGps')}
-            busy={locating}
-            onPress={locate}
-          />
-          {error ? (
-            <Notice testID="gps-error" tone="warning">
-              {t(ERRORS[error])}
-            </Notice>
-          ) : null}
-        </>
-      ) : (
-        <Txt color={colors.textMuted}>{t('locationManual')}</Txt>
-      )}
-      {coordinates ? (
-        <Section title={t('gpsReading')}>
-          <Detail
-            label={t('accuracy', { m: Math.round(coordinates.accuracyMeters) })}
-            value={formatCoordinates(location)}
-          />
-          <Button
-            variant="text"
-            label={t('removeGps')}
-            onPress={() => change({ coordinates: null })}
-          />
-        </Section>
+        <LocationCard
+          locating={locating}
+          coordinates={coordinates}
+          error={error}
+          address={address}
+          detectedAddress={detectedAddress}
+          addressText={location.addressText}
+          onLocate={locate}
+          onRemove={() => {
+            settle();
+            update({
+              location: {
+                ...location,
+                coordinates: null,
+                // An address that came from this reading leaves with it.
+                addressText: location.addressText === detectedAddress ? '' : location.addressText,
+              },
+              detectedAddress: null,
+              locationConfirmed: false,
+            });
+          }}
+          onUseAddress={() => change({ addressText: detectedAddress ?? '' })}
+        />
       ) : null}
 
       <Field
@@ -101,6 +133,9 @@ export default function LocationScreen() {
         label={t('address')}
         placeholder={t('addressPlaceholder')}
         maxLength={LIMITS.addressMax}
+        // Room for a detected address, and more as it needs it.
+        multiline
+        compact
         value={location.addressText}
         onChangeText={(addressText) => change({ addressText })}
       />
@@ -121,7 +156,7 @@ export default function LocationScreen() {
           onChange={(checked) => update({ locationConfirmed: checked })}
         />
       ) : (
-        <Notice>{t('locationNeeded')}</Notice>
+        <Note>{t('locationNeeded')}</Note>
       )}
     </Screen>
   );

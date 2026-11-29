@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 import type { TextInputProps } from 'react-native';
 
-import { colors, fontFamily, radius, size, space } from '@/theme/tokens';
+import { colors, fontFamily, radius, size, space, textLineHeight, type } from '@/theme/tokens';
 
 import { Icon } from './Icon';
 import type { IconName } from './Icon';
@@ -13,14 +13,27 @@ export interface FieldProps extends TextInputProps {
   label: string;
   hint?: string;
   error?: string;
+  /** A text area of about two lines instead of four. */
+  compact?: boolean;
 }
 
-export function Field({ label, hint, error, multiline, style, value, ...props }: FieldProps) {
+export function Field({
+  label,
+  hint,
+  error,
+  compact,
+  multiline,
+  style,
+  value,
+  ...props
+}: FieldProps) {
   const [focused, setFocused] = useState(false);
   const { fontScale } = useWindowDimensions();
   return (
     <View style={styles.group}>
-      <Txt variant="label">{label}</Txt>
+      <Txt variant="small" weight="semibold">
+        {label}
+      </Txt>
       <TextInput
         accessibilityLabel={label}
         placeholderTextColor={colors.textMuted}
@@ -38,17 +51,21 @@ export function Field({ label, hint, error, multiline, style, value, ...props }:
         }}
         style={[
           styles.input,
-          { fontFamily: fontFamily('body', 'regular', value || props.placeholder) },
-          // A text area keeps about four lines visible at larger text sizes.
-          multiline && { minHeight: size.textArea * Math.min(fontScale, 2) },
-          focused && styles.focused,
-          error ? styles.invalid : null,
+          {
+            fontFamily: fontFamily('body', 'regular', value || props.placeholder),
+            lineHeight: textLineHeight('body', value || props.placeholder || ''),
+          },
+          // A minimum only: the box grows with its text, and with the text size.
+          multiline && {
+            minHeight: (compact ? size.textAreaSmall : size.textArea) * Math.min(fontScale, 2),
+          },
+          (focused || Boolean(error)) && styles.emphasised,
           style,
         ]}
       />
       {error ? (
         <View style={styles.errorLine}>
-          <Icon name="warning" size={18} />
+          <Icon name="warning" size={size.iconSmall} />
           <Txt variant="small" weight="semibold" accessibilityLiveRegion="polite" style={styles.fill}>
             {error}
           </Txt>
@@ -80,7 +97,7 @@ function spaceKey(choose: () => void): object {
   };
 }
 
-/** Equal-width single choice, for two to four short options. */
+/** A single choice among two to four short options; wraps when they cannot share a line. */
 export function Segmented<T extends string>({
   label,
   showLabel = true,
@@ -96,9 +113,62 @@ export function Segmented<T extends string>({
 }) {
   return (
     <View style={styles.group}>
-      {showLabel ? <Txt variant="label">{label}</Txt> : null}
+      {showLabel ? (
+        <Txt variant="small" weight="semibold">
+          {label}
+        </Txt>
+      ) : null}
       <View style={styles.segments} accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option, index) => {
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <Pressable
+              key={option.value}
+              testID={`choice-${option.value}`}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected }}
+              aria-checked={selected}
+              android_ripple={{ color: colors.ripple }}
+              onPress={() => onChange(option.value)}
+              {...spaceKey(() => onChange(option.value))}
+              style={styles.segment}>
+              <View style={[styles.pill, selected && styles.pillSelected]}>
+                <Txt
+                  variant="small"
+                  weight="semibold"
+                  center
+                  color={selected ? colors.onInk : colors.ink}>
+                  {option.label}
+                </Txt>
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** Single choice from a longer list: tiles in two columns, or one when space is short. */
+export function OptionList<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: (Option<T> & { icon: IconName })[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  const { fontScale } = useWindowDimensions();
+  return (
+    <View style={styles.group}>
+      <Txt variant="small" weight="semibold">
+        {label}
+      </Txt>
+      <View style={styles.tiles} accessibilityRole="radiogroup" accessibilityLabel={label}>
+        {options.map((option) => {
           const selected = option.value === value;
           return (
             <Pressable
@@ -111,57 +181,15 @@ export function Segmented<T extends string>({
               onPress={() => onChange(option.value)}
               {...spaceKey(() => onChange(option.value))}
               style={[
-                styles.segment,
-                index > 0 && styles.segmentDivider,
-                selected && styles.segmentSelected,
+                styles.tile,
+                { flexBasis: size.tile * Math.min(fontScale, 2) },
+                selected && styles.tileSelected,
               ]}>
-              <Txt variant="label" center color={selected ? colors.onInk : colors.ink}>
+              <Icon name={option.icon} size={size.iconSmall} color={colors.ink} />
+              <Txt variant="small" weight={selected ? 'semibold' : 'regular'} style={styles.fill}>
                 {option.label}
               </Txt>
-            </Pressable>
-          );
-        })}
-      </View>
-    </View>
-  );
-}
-
-/** Single choice from a longer list: one full-width row each. */
-export function OptionList<T extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: (Option<T> & { icon: IconName })[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <View style={styles.group}>
-      <Txt variant="label">{label}</Txt>
-      <View style={styles.list} accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {options.map((option, index) => {
-          const selected = option.value === value;
-          return (
-            <Pressable
-              key={option.value}
-              testID={`choice-${option.value}`}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: selected }}
-              aria-checked={selected}
-              android_ripple={{ color: colors.ripple }}
-              onPress={() => onChange(option.value)}
-              {...spaceKey(() => onChange(option.value))}
-              style={[styles.option, index > 0 && styles.optionDivider, selected && styles.selected]}>
-              <Icon name={option.icon} color={colors.ink} />
-              <Txt weight={selected ? 'semibold' : 'regular'} style={styles.fill}>
-                {option.label}
-              </Txt>
-              <View style={styles.mark}>
-                {selected ? <Icon name="check" color={colors.ink} /> : null}
-              </View>
+              {selected ? <Icon name="check" size={size.iconSmall} color={colors.ink} /> : null}
             </Pressable>
           );
         })}
@@ -191,8 +219,8 @@ export function Checkbox({
       onPress={() => onChange(!checked)}
       {...spaceKey(() => onChange(!checked))}
       style={styles.checkRow}>
-      <View style={[styles.box, checked && styles.segmentSelected]}>
-        {checked ? <Icon name="check" size={18} color={colors.onInk} /> : null}
+      <View style={[styles.box, checked && styles.boxChecked]}>
+        {checked ? <Icon name="check" size={size.iconSmall - space.xs} color={colors.onInk} /> : null}
       </View>
       <Txt style={styles.fill}>{label}</Txt>
     </Pressable>
@@ -203,67 +231,71 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   group: { gap: space.sm },
   input: {
-    minHeight: size.button,
+    minHeight: size.input,
     borderWidth: size.hairline,
     borderColor: colors.controlBorder,
     borderRadius: radius.control,
     paddingHorizontal: space.md,
     paddingVertical: space.md,
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: type.body.fontSize,
     color: colors.ink,
     backgroundColor: colors.background,
   },
-  focused: { borderColor: colors.ink, borderWidth: 2 },
-  invalid: { borderColor: colors.ink, borderWidth: size.strong, borderStyle: 'dashed' },
+  // A dark edge marks the field being typed in, and one that needs correcting.
+  emphasised: { borderColor: colors.ink },
   errorLine: { flexDirection: 'row', alignItems: 'flex-start', gap: space.xs },
   segments: {
     flexDirection: 'row',
-    borderWidth: size.hairline,
-    borderColor: colors.controlBorder,
+    flexWrap: 'wrap',
     borderRadius: radius.control,
-    overflow: 'hidden',
+    backgroundColor: colors.surface,
+    paddingHorizontal: space.xs / 2,
   },
   segment: {
-    flex: 1,
+    flexGrow: 1,
+    minWidth: size.touch,
     minHeight: size.touch,
+    paddingHorizontal: space.xs / 2,
+    paddingVertical: space.xs,
+  },
+  pill: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: space.xs,
-    paddingVertical: space.sm,
+    paddingHorizontal: space.md,
+    paddingVertical: space.xs,
+    borderRadius: radius.small,
   },
-  segmentDivider: { borderLeftWidth: size.hairline, borderLeftColor: colors.controlBorder },
-  segmentSelected: { backgroundColor: colors.ink, borderColor: colors.ink },
-  list: {
-    borderWidth: size.hairline,
-    borderColor: colors.controlBorder,
-    borderRadius: radius.control,
-    overflow: 'hidden',
-  },
-  option: {
-    minHeight: size.button,
+  pillSelected: { backgroundColor: colors.ink },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  tile: {
+    flexGrow: 1,
+    minHeight: size.touch,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
+    gap: space.sm,
     paddingHorizontal: space.md,
     paddingVertical: space.sm,
+    borderRadius: radius.control,
+    borderWidth: size.strong,
+    borderColor: colors.divider,
   },
-  optionDivider: { borderTopWidth: size.hairline, borderTopColor: colors.divider },
-  selected: { backgroundColor: colors.selected },
-  mark: { width: size.icon, alignItems: 'center' },
+  tileSelected: { borderColor: colors.ink, backgroundColor: colors.surface },
   checkRow: {
     minHeight: size.touch,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
+    paddingVertical: space.xs,
   },
   box: {
-    width: size.icon,
-    height: size.icon,
-    borderWidth: 2,
-    borderColor: colors.ink,
-    borderRadius: space.xs,
+    width: size.checkbox,
+    height: size.checkbox,
+    borderRadius: radius.small - space.xs / 2,
+    borderWidth: size.strong,
+    borderColor: colors.controlBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  boxChecked: { backgroundColor: colors.ink, borderColor: colors.ink },
 });

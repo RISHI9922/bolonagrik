@@ -1,4 +1,12 @@
-import type { LocationResult } from './location';
+import type { Coordinates } from '@shared/complaint';
+
+import type { LocationResult } from './location-logic';
+
+export type { LocationError, LocationResult } from './location-logic';
+
+/** The browser reads the position only when asked, and has no address lookup of its own. */
+export const hasLocationPermission = async () => false;
+export const describeLocation = async (_point: Coordinates): Promise<string | null> => null;
 
 /** Returns exactly what the device reports, including its stated accuracy. */
 export function readCurrentLocation(): Promise<LocationResult> {

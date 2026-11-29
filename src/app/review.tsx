@@ -8,10 +8,13 @@ import { ApiError, api } from '@/api/client';
 import { errorMessage } from '@/api/error-message';
 import { AudioPlayer } from '@/components/AudioPlayer';
 import { Button } from '@/components/Button';
-import { INPUT_LABELS, SeverityText, formatCoordinates } from '@/components/Complaint';
+import { INPUT_LABELS, formatCoordinates } from '@/components/Complaint';
 import { Checkbox } from '@/components/Form';
+import { PhotoEvidence } from '@/components/PhotoEvidence';
 import { Screen } from '@/components/Screen';
-import { Detail, Notice, Section } from '@/components/Surface';
+import { Detail, DetailGrid, Note, Notice, Section } from '@/components/Surface';
+import { Txt } from '@/components/Txt';
+import { canAttach } from '@/platform/attachments';
 import { canPickPhoto, pickPhoto } from '@/platform/photo';
 import { COPY } from '@/platform/features';
 import { useDraft } from '@/state/draft';
@@ -47,6 +50,7 @@ export default function ReviewScreen() {
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [attaching, setAttaching] = useState(false);
   const inFlight = useRef(false);
 
   const ready = draft?.transcriptConfirmed && draft.detailsConfirmed && draft.locationConfirmed;
@@ -68,12 +72,12 @@ export default function ReviewScreen() {
   }
 
   async function submit() {
-    if (inFlight.current || !consent) return;
+    if (inFlight.current || !consent || attaching) return;
     inFlight.current = true;
     setSending(true);
     setFailure(null);
     try {
-      const saved = await api.submit(toInput(draft!, language));
+      const saved = await api.submit(toInput(draft!, language), draft!.photos);
       // Success is shown only for a ticket the server has stored and returned.
       // It sits on top of the tabs, so going back leads home, not into the form.
       if (router.canDismiss()) router.dismissAll();
@@ -107,7 +111,7 @@ export default function ReviewScreen() {
           <Button
             testID="submit"
             label={t(sending ? 'submitting' : failure ? 'retry' : COPY.submit)}
-            disabled={!consent}
+            disabled={!consent || attaching}
             busy={sending}
             onPress={submit}
           />
@@ -131,20 +135,25 @@ export default function ReviewScreen() {
           ) : null}
         </>
       ) : null}
-      <Notice>{t('demoShort')}</Notice>
+      <Note>{t('demoShort')}</Note>
 
       <Section title={t('confirmedText')} action={edit('/transcript')}>
+        <Txt selectable>{draft.transcript}</Txt>
         <Detail label={t('inputMethod')} value={t(INPUT_LABELS[draft.inputMethod])} />
-        {draft.originalTranscript ? (
+        {/* The words as first captured are shown only where they were changed. */}
+        {draft.originalTranscript && draft.originalTranscript !== draft.transcript ? (
           <Detail label={t('originalComplaint')} value={draft.originalTranscript} />
         ) : null}
-        <Detail label={t('confirmedText')} value={draft.transcript} />
         {draft.audioUrl ? <AudioPlayer uri={draft.audioUrl} label={t('yourRecording')} /> : null}
       </Section>
 
       <Section title={t('detailsTitle')} action={edit('/details')}>
-        <Detail label={t('category')} value={t(draft.category)} />
-        <SeverityText severity={draft.severity} />
+        <DetailGrid
+          items={[
+            { label: t('category'), value: t(draft.category) },
+            { label: t('severity'), value: t(draft.severity) },
+          ]}
+        />
         <Detail label={t('description')} value={draft.description} />
       </Section>
 
@@ -162,6 +171,7 @@ export default function ReviewScreen() {
       </Section>
 
       {/* Offered only where photos can actually be attached. */}
+      {canAttach ? <PhotoEvidence onBusyChange={setAttaching} /> : null}
       {canPickPhoto ? (
         <Section title={t('photo')}>
           {evidence ? (

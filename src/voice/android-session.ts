@@ -11,6 +11,8 @@ export interface EngineEvents {
   /** The recogniser is ready and the microphone is open. */
   start: null;
   result: { isFinal: boolean; results: { transcript: string }[] };
+  /** A segment ended and the recogniser had nothing to report for it. */
+  nomatch: null;
   error: { error: string };
   end: null;
   /** Input loudness, roughly -2 (silent) to 10. */
@@ -22,6 +24,8 @@ export interface EngineOptions {
   continuous: boolean;
   interimResults: boolean;
   volumeChangeEventOptions: { enabled: boolean; intervalMillis: number };
+  /** Words to favour (Android 13 and newer; the phone's service may ignore them). */
+  contextualStrings?: string[];
 }
 
 export interface SpeechEngine {
@@ -49,13 +53,18 @@ const SPEECH_ERRORS: Record<string, RecognitionError> = {
   'service-not-allowed': 'service',
 };
 
+/** After Stop: how long to wait for the recogniser when every word heard is already final. */
 const FINISH_TIMEOUT_MS = 3000;
+/** The longer limit used while words may still be on their way. */
+const PENDING_FINISH_TIMEOUT_MS = 6000;
+/** A speech service that says nothing at all for this long is not coming. */
+const START_TIMEOUT_MS = 10_000;
 
 const join = (...parts: string[]) => parts.map((part) => part.trim()).filter(Boolean).join(' ');
 
 export function createAndroidSession(
   engine: SpeechEngine,
-  { locale, continuous }: { locale: SpeechLocale; continuous: boolean },
+  { locale, continuous, hints }: { locale: SpeechLocale; continuous: boolean; hints?: string[] },
   publish: (changes: Partial<CaptureState>) => void,
 ) {
   let closed = false;
@@ -73,6 +82,8 @@ export function createAndroidSession(
   let speechError: RecognitionError | null = null;
   let ticker: ReturnType<typeof setInterval> | undefined;
   let finishTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastTimer: ReturnType<typeof setTimeout> | undefined;
+  let startTimer: ReturnType<typeof setTimeout> | undefined;
   const removers: (() => void)[] = [];
 
   const emit = (changes: Partial<CaptureState>) => {
@@ -84,6 +95,8 @@ export function createAndroidSession(
     closed = true;
     clearInterval(ticker);
     clearTimeout(finishTimer);
+    clearTimeout(lastTimer);
+    clearTimeout(startTimer);
     removers.splice(0).forEach((remove) => remove());
     if (listened) engine.abort();
   }
@@ -91,6 +104,12 @@ export function createAndroidSession(
   function fail(error: CaptureError) {
     emit({ status: 'error', error });
     close();
+  }
+
+  /** Moves unfinished words into the transcript, once. */
+  function keepInterim() {
+    committed = join(committed, interim);
+    interim = '';
   }
 
   /** Ends the session, keeping every word that was recognised. */
@@ -123,12 +142,20 @@ export function createAndroidSession(
     beganAt = Date.now();
     live = false;
     listened = true;
+    clearTimeout(startTimer);
+    startTimer = setTimeout(() => {
+      // Without this the screen would wait for ever. Words already heard are kept.
+      if (live || stopping) return;
+      speechError = 'service';
+      finish();
+    }, START_TIMEOUT_MS);
     try {
       engine.start({
         lang: locale,
         continuous,
         interimResults: true,
         volumeChangeEventOptions: { enabled: true, intervalMillis: 120 },
+        ...(hints?.length ? { contextualStrings: hints } : {}),
       });
     } catch {
       speechError = 'service';
@@ -145,11 +172,19 @@ export function createAndroidSession(
       engine.on('result', ({ isFinal, results }) => {
         live = true;
         const words = results[0]?.transcript ?? '';
-        if (isFinal) {
+        if (!isFinal) interim = words;
+        else if (words.trim()) {
           committed = join(committed, words);
           interim = '';
-        } else interim = words;
+        } // An empty final must not erase what was already heard.
+        else keepInterim();
         quickEnds = 0;
+        emit({ finalText: committed, interimText: interim });
+      }),
+      engine.on('nomatch', () => {
+        live = true;
+        // The next partial result belongs to a new segment and would overwrite these words.
+        keepInterim();
         emit({ finalText: committed, interimText: interim });
       }),
       engine.on('volumechange', ({ value }) => {
@@ -168,8 +203,7 @@ export function createAndroidSession(
         // An "end" with nothing before it belongs to a session already aborted.
         if (!live && !stopping) return;
         // Words heard but never marked final were still spoken, so they are kept.
-        committed = join(committed, interim);
-        interim = '';
+        keepInterim();
         if (stopping || deviceError || speechError) return finish();
         emit({ finalText: committed, interimText: '' });
         // Recognition ends after a pause. Restart, but never in a tight loop.
@@ -205,7 +239,11 @@ export function createAndroidSession(
     clearInterval(ticker);
     emit({ status: 'finishing' });
     // The recogniser normally answers with its last words and then "end".
-    finishTimer = setTimeout(finish, FINISH_TIMEOUT_MS);
+    finishTimer = setTimeout(() => {
+      // Nothing final yet, or words still unfinished: a slow recogniser may still answer.
+      if (committed && !interim) finish();
+    }, FINISH_TIMEOUT_MS);
+    lastTimer = setTimeout(finish, PENDING_FINISH_TIMEOUT_MS);
     engine.stop();
   }
 

@@ -121,7 +121,7 @@ describe('on-phone complaint storage', () => {
       before.close();
       const after = new DatabaseSync(file);
       assert.equal((await open(after).get(saved.ticketId)).ticketId, saved.ticketId);
-      assert.equal(after.prepare('PRAGMA user_version').get()!.user_version, 1);
+      assert.equal(after.prepare('PRAGMA user_version').get()!.user_version, 2);
       after.close();
     } finally {
       rmSync(folder, { recursive: true, force: true });
