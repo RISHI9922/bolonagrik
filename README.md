@@ -94,6 +94,7 @@ package, not only the source.
   attached to the English spelling. Nothing changes without a tap, and Undo restores your words.
 - When the speech service never answers, the message wrongly blames its microphone permission.
 - Speech recognition makes mistakes, and its accuracy has not been measured on phones.
+- Finding your location uses Google Play services; without them, type the place.
 - Words spoken while recognition restarts after a pause can be lost.
 - Final words can take up to 6 seconds after Stop.
 - Category and severity come from keyword rules; a report with several problems gets one category.
