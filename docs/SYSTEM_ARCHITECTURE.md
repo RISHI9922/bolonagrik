@@ -11,6 +11,9 @@ browsers provide a microphone, speech recognition and GPS without any API key.
 
 ## Components
 
+Data-flow diagrams for the web app and the Android code are in the
+[README](../README.md#system-architecture). This view lists the files.
+
 ```
 ┌─ Browser ──────────────────────────────────────────────────────────────────┐
 │ src/app/          tabs and report screens (Expo Router, single-page export)│
@@ -94,6 +97,9 @@ reported as *not confirmed as saved* and can be retried safely. There is no serv
 queue or offline reload.
 
 ## Android: local-first (not verified on a device)
+
+This describes the code in this repository (version 1.1.0). No APK is published, and its speech
+library writes recognised words to the system log ([security notes](SECURITY.md)).
 
 Metro picks `*.android.ts` over the default file, so the web build contains none of this.
 
