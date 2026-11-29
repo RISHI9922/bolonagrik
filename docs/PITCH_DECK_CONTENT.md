@@ -11,11 +11,11 @@ outline. Updated 29 November 2026.
 | 2 | Problem | Typed reporting may exclude some people | Marked as our hypothesis |
 | 3 | Solution | Speak, check words, check suggestions, confirm place, consent and submit | Implemented |
 | 4 | Workflow | Five real screens, with typed words | Tested in a browser |
-| 5 | Users and market | Urban population, urban internet subscriptions, Census 2011 languages; our estimate | Sources on the slide; estimate labelled |
+| 5 | Users and market | Urban population, urban internet subscriptions, Census 2011 languages; addressable-market estimate and first market | Sources on the slide; estimate labelled |
 | 6 | Architecture | Browser app, Node server in Docker, SQLite; outside speech service; Android | Android marked unverified |
 | 7 | Speech and fallbacks | What happens when speech, microphone, location or submission fail, or a service becomes expensive or unavailable; accuracy limits | Tested or unverified per row |
 | 8 | Testing, security, privacy, limits | Results of 28 November, protections, open gaps | Tested and open |
-| 9 | Launch and roadmap | Pilot plan; accounts, OTP, JWT, PostgreSQL, row-level security, multilingual speech model | Proposed, not built |
+| 9 | Launch and roadmap | First users, pilot and growth plan; accounts, OTP, JWT, PostgreSQL, row-level security, multilingual speech model | Proposed, not built |
 
 ## Figures used
 
